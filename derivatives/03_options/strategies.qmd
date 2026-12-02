@@ -1,0 +1,178 @@
+---
+title: "Option Strategies"
+subtitle: "Spreads, straddles, collars, and reading P&L diagrams"
+---
+
+## What a Strategy Actually Is
+
+An options strategy is just a portfolio of two or more options (sometimes combined with the underlying). What gets called a "strategy" is rarely anything mysterious — it is a particular combination of long and short positions designed to produce a specific payoff shape at expiration.
+
+The reason strategies matter is that the basic single-option positions (long call, long put, short call, short put) only give four payoff shapes, and most market views don't fit cleanly into any of them. By combining options, I can construct payoffs that match more nuanced views: "I think the stock will go up, but only modestly," or "I think volatility is too low," or "I want to hedge my long stock position cheaply."
+
+This page works through the strategies I think matter most, with the P&L diagrams, the trade construction, and the Greek profile for each. The diagrams are at expiration — they assume all options settle on the same date.
+
+## The Building-Block Diagrams
+
+Before I get to combinations, here are the four primitive payoffs at expiration, drawn schematically:
+
+- **Long call**: flat below strike, slopes up at 45° above strike. Net of premium, breakeven is at $K + \text{premium}$.
+- **Long put**: slopes down at 45° below strike, flat above strike. Breakeven is $K - \text{premium}$.
+- **Short call**: mirror of long call. Profit capped at premium received; loss potentially unbounded above.
+- **Short put**: mirror of long put. Profit capped at premium; loss bounded below (because stocks can't go below zero), but can be very large.
+
+Every strategy below is some combination of these four shapes plus, sometimes, the underlying itself.
+
+## Covered Call
+
+**Construction**: long stock + short call (usually OTM).
+
+The covered call is one of the most common option strategies among retail and institutional investors who hold stock. By selling a call against the stock, the investor collects premium upfront in exchange for capping the upside at the strike.
+
+::: {.practitioner-note}
+**Numerical example**
+
+I own 100 shares of a stock at $\$100$. I sell one 1-month call at strike $\$105$ for a premium of $\$2$.
+
+- If $S_T \leq \$105$: call expires worthless. I keep the stock and the $\$2$ premium. P&L on the option leg: $+\$200$ (per contract). Total P&L vs. just owning stock: better by $\$200$.
+- If $S_T = \$110$: call exercised. I deliver the stock at $\$105$, missing the $\$5$ above strike. I keep the $\$2$ premium. Net cap: $\$5 + \$2 = \$7$ per share above the entry price.
+
+Maximum gain: $K - S_0 + \text{premium} = 105 - 100 + 2 = \$7$. Maximum loss: $S_0 - 0 - \text{premium}$, the same downside as owning the stock outright minus the premium received.
+:::
+
+**Greek profile**: long stock has delta $+1$, short call has delta around $-0.3$ to $-0.5$ depending on moneyness. Net delta is positive but reduced. Negative gamma (from the short call). Negative vega. Positive theta — the position collects premium daily.
+
+The covered call is a *yield enhancement* strategy on a stock holding. It outperforms long stock when the stock drifts sideways or rises modestly. It underperforms when the stock rallies hard or falls sharply.
+
+## Protective Put
+
+**Construction**: long stock + long put.
+
+The protective put is the simplest hedge. It puts a floor under the stock position by buying the right to sell at a fixed price.
+
+::: {.practitioner-note}
+**Numerical example**
+
+I own 100 shares at $\$100$. I buy a 1-month put at strike $\$95$ for $\$1$.
+
+- If $S_T = \$120$: put expires worthless. P&L = $\$120 - 100 - 1 = +\$19$ per share.
+- If $S_T = \$80$: put has payoff $\$95 - 80 = \$15$. P&L = $(80 - 100) + 15 - 1 = -\$6$ per share.
+
+The put caps my downside at $\$5$ + premium = $\$6$ per share, no matter how far the stock falls.
+:::
+
+The protective put is essentially insurance. The premium is the cost of the policy; the strike is the deductible. Like all insurance, it is expensive in calm markets (low realized volatility means most "policies" pay nothing) and cheap relative to its protection in volatile ones.
+
+**Greek profile**: net delta around $+0.6$ to $+0.8$ (long stock plus negative-delta put). Positive gamma. Positive vega. Negative theta.
+
+## Bull Call Spread
+
+**Construction**: long lower-strike call + short higher-strike call (same expiration).
+
+A bull call spread is a directional bet with capped upside. The trader expects the stock to rise but not above the higher strike, and uses the short call to subsidize the long call's premium.
+
+::: {.practitioner-note}
+**Numerical example**
+
+Stock at $\$100$. Buy 1-month $\$100$ call for $\$3$. Sell 1-month $\$110$ call for $\$1$. Net cost: $\$2$.
+
+- If $S_T \leq \$100$: both calls worthless. Loss = $\$2$ (the net premium paid).
+- If $S_T = \$105$: long call payoff $\$5$, short call worthless. Net P&L = $5 - 2 = +\$3$.
+- If $S_T \geq \$110$: long call payoff is $S_T - 100$, short call payoff is $-(S_T - 110)$. Net = $\$10$. P&L = $10 - 2 = +\$8$.
+
+Max profit: $\$8$. Max loss: $\$2$. Breakeven: $\$102$. Risk-reward: 4-to-1.
+:::
+
+**Greek profile**: positive delta but smaller than a naked long call. Lower vega and theta exposure than a naked call because the short option offsets some of each.
+
+The bull call spread is the canonical "I have a directional view but want defined risk and lower cost" strategy. It is also a way of explicitly betting on a specific *range* — the trader wants the stock between the two strikes.
+
+The mirror image — a bear put spread — works analogously for a bearish view.
+
+## Long Straddle
+
+**Construction**: long call + long put, both at the same strike (usually ATM), same expiration.
+
+The straddle is the canonical volatility bet. It profits if the stock moves substantially in *either* direction. It loses if the stock sits still.
+
+::: {.practitioner-note}
+**Numerical example**
+
+Stock at $\$100$. Buy 1-month $\$100$ call for $\$3$. Buy 1-month $\$100$ put for $\$3$. Total cost: $\$6$.
+
+- If $S_T = \$100$: both options expire worthless. Loss = $\$6$.
+- If $S_T = \$110$: call worth $\$10$, put worthless. P&L = $10 - 6 = +\$4$.
+- If $S_T = \$90$: put worth $\$10$, call worthless. P&L = $10 - 6 = +\$4$.
+
+Breakevens: $\$100 \pm \$6 = \$94$ and $\$106$. The stock has to move more than $\$6$ in either direction to profit.
+:::
+
+**Greek profile**: delta near zero (the call's positive delta offsets the put's negative delta when both are ATM). Strongly positive gamma and vega. Strongly negative theta.
+
+The straddle is the cleanest expression of a long-volatility view. The trader is saying: "I don't know which way the stock will move, but I think it will move more than the market is currently pricing." If implied volatility is too low, the straddle is a good buy. If implied vol is too high, the straddle is overpriced — and a short straddle would be the trade (with all the dangers that come with negative gamma).
+
+## Long Strangle
+
+**Construction**: long OTM call + long OTM put.
+
+A strangle is like a straddle, but with strikes set further apart (call above the current stock price, put below). The strangle is cheaper than the straddle because both options are OTM, but it requires a larger move to break even.
+
+A 1-month $\$110$ call and $\$90$ put on a stock at $\$100$ might cost $\$1$ each. Total cost $\$2$. Breakevens: $\$108$ and $\$92$. Compared to a straddle costing $\$6$ with breakevens $\$94$ and $\$106$, the strangle is cheaper but needs more movement.
+
+The trade-off is the basic question of straddle vs. strangle: how much movement am I betting on, and how willing am I to pay for the larger breakeven cushion?
+
+## Collar
+
+**Construction**: long stock + short OTM call + long OTM put.
+
+A collar combines a covered call with a protective put. It caps both the upside and the downside of the stock position. Often, the call premium received roughly offsets the put premium paid, making the collar nearly costless.
+
+::: {.practitioner-note}
+**Numerical example**
+
+Long 100 shares at $\$100$. Sell 1-month $\$110$ call for $\$1.50$. Buy 1-month $\$90$ put for $\$1.20$. Net premium: $+\$0.30$.
+
+- Below $\$90$: put exercised. Effective sale at $\$90$. Loss capped at $\$10 - 0.30 = \$9.70$ per share.
+- Between $\$90$ and $\$110$: both options expire. P&L = $S_T - 100 + 0.30$.
+- Above $\$110$: call exercised. Effective sale at $\$110$. Gain capped at $\$10 + 0.30 = \$10.30$ per share.
+:::
+
+The collar is what corporate executives use when they want to lock in gains on stock holdings without selling (which would have tax consequences and signal pessimism). It is also widely used in pension funds and insurance portfolios that have to keep equity exposure but cannot tolerate large drawdowns.
+
+**Greek profile**: delta reduced from full long-stock exposure. Gamma and vega close to neutral if the strikes are equidistant. Theta close to neutral.
+
+## Iron Condor
+
+**Construction**: short OTM call + long further-OTM call + short OTM put + long further-OTM put.
+
+The iron condor is a four-legged strategy that profits if the underlying stays within a defined range. It collects premium upfront and pays off only if both the short options expire worthless. The long options on either side cap the maximum loss.
+
+It is the textbook trade for a *range-bound* view: "I think the stock will trade between $X$ and $Y$ for the next month." The risk-reward is typically poor on a per-trade basis (often 1-to-3 or worse), but the probability of profit is high. The trade is monetizing the time decay (theta) on the short options at the cost of taking some volatility risk (negative gamma and vega) on the position as a whole.
+
+This is the strategy I see most commonly recommended to retail traders, and the one I am most skeptical of. It looks attractive because of the high win rate, but the losses on the rare bad trades are larger than the small gains on the frequent good ones, so the long-run P&L is sensitive to whether the implied volatility you're collecting actually exceeds realized. Most retail iron-condor sellers are systematically short volatility without realizing it.
+
+## Reading a P&L Diagram
+
+The single most useful skill in option strategies is reading a payoff diagram fast. The conventions:
+
+- The **x-axis** is the underlying price at expiration.
+- The **y-axis** is the strategy's profit or loss (net of premium).
+- Each **kink** in the diagram is a strike price.
+- The **slope** between kinks is the position's delta in that range. Flat slope = zero net delta. 45° upward = +1 delta (long stock). 45° downward = $-1$ delta (short stock).
+
+Once I started reading diagrams this way — slope by slope, kink by kink — every strategy could be reconstructed from its diagram alone. This is a more reliable mental tool than memorizing names.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **Strategies are payoff shapes, not magic.** Each name (covered call, straddle, iron condor) is just a particular combination of long and short positions chosen to produce a specific shape. The shape is what matters.
+
+2. **Every strategy has a clean Greek profile.** Long-vol strategies (straddles, strangles) are long gamma and long vega and short theta. Short-vol strategies (iron condors, short straddles, covered calls in some sense) are the opposite. Once I see a strategy as its Greek decomposition, the trade is much easier to evaluate.
+
+3. **Defined-risk strategies are not free risk reduction.** Bull call spreads, iron condors, collars — they all reduce one risk by accepting another. The reduction is real, but so is the trade-off.
+
+## My Take
+
+What strikes me most about studying option strategies is how often the marketing of the strategy diverges from the math. Covered calls are sold as "yield enhancement" but are actually a structurally short-volatility position. Iron condors are sold as "high-probability income" but are picking up small premiums in exchange for occasional large losses. Protective puts are sold as "insurance" but are also a long-volatility position whose value declines if implied vol falls.
+
+The math always wins. A strategy's P&L over the long run depends on its Greek decomposition and the volatility environment, not on the name it goes by. The strategies that make money long-term are the ones whose Greek profile is consistent with what the volatility market is mispricing — and that requires having a view on volatility, not just on direction. Most retail option strategies fail because the trader has a directional view but is implicitly making a volatility bet, and isn't tracking which side of the volatility trade they ended up on.

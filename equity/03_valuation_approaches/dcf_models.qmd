@@ -1,0 +1,214 @@
+---
+title: "DCF Models"
+subtitle: "Discounted cash flow, dividend discount models, FCFE/FCFF, and the limits of long-range forecasting"
+---
+
+## The Foundational Idea
+
+A DCF is just present value applied to projected cash flows. Same equation as the [bond pricing chapter](../../fixed_income/02_pricing/pricing.qmd):
+
+$$
+V = \sum_{t=1}^{N} \frac{CF_t}{(1+r)^t} + \frac{TV_N}{(1+r)^N}
+$$
+
+where $V$ is the value, $CF_t$ are the cash flows in each year, $r$ is the discount rate, and $TV_N$ is the **terminal value** at the end of the explicit forecast period.
+
+The structural difference from bond pricing: the cash flows in equity are *projected*, not contracted. A bond has a known schedule of payments. A stock has expected free cash flows that depend on revenue growth, margin assumptions, capital expenditure plans, working capital needs, and dozens of other inputs that are estimates, not contracts. The DCF is honest about the present-value math — it's the inputs that are uncertain.
+
+This page works through the major DCF variants — Dividend Discount Models, FCFE, FCFF — what each one is computing, and the structural problems that affect all of them.
+
+## Dividend Discount Models
+
+The simplest DCF is the **Dividend Discount Model (DDM)**. The idea: a stock is worth the present value of all the dividends it will ever pay.
+
+$$
+V = \sum_{t=1}^{\infty} \frac{D_t}{(1+r)^t}
+$$
+
+For a company expected to grow dividends at a constant rate forever (the "Gordon Growth Model"), this simplifies to:
+
+$$
+V = \frac{D_1}{r - g}
+$$
+
+where $D_1$ is next year's dividend, $r$ is the discount rate (cost of equity), and $g$ is the perpetual growth rate.
+
+::: {.practitioner-note}
+**Gordon Growth Model — a worked example**
+
+A utility company is expected to pay $4 in dividends next year, growing at 3% per year forever. The required return on equity (cost of equity) is 9%.
+
+$$V = \frac{4}{0.09 - 0.03} = \frac{4}{0.06} = \$66.67$$
+
+The stock should be worth about $66.67 per share. If it trades at $80, it's overvalued by this model. If it trades at $50, undervalued.
+
+The model is highly sensitive to the assumptions. If we change $g$ from 3% to 4%:
+
+$$V = \frac{4}{0.09 - 0.04} = \frac{4}{0.05} = \$80.00$$
+
+A 1 percentage point change in the assumed growth rate moves the value by 20%. If we change $r$ from 9% to 8%:
+
+$$V = \frac{4}{0.08 - 0.03} = \frac{4}{0.05} = \$80.00$$
+
+Same effect. The DCF is mathematically exact but practically extremely sensitive to small changes in assumptions. This sensitivity is the central problem with the method — and the reason most rigorous DCF analysis uses sensitivity tables rather than point estimates.
+:::
+
+The DDM works for companies that pay regular, predictable dividends — utilities, consumer staples, mature financials. It works poorly for companies that don't pay dividends (most growth companies), companies with variable payout policies (most US tech), and companies whose dividends don't reflect underlying cash generation.
+
+## Free Cash Flow to Equity (FCFE)
+
+For companies that don't pay regular dividends but do generate cash for shareholders, the better measure is **Free Cash Flow to Equity** — the cash available to shareholders after all operating expenses, taxes, capital expenditure, working capital changes, and debt service.
+
+$$
+\text{FCFE} = \text{Net Income} + \text{Depreciation} - \text{CapEx} - \Delta \text{Working Capital} + \text{Net Borrowing}
+$$
+
+The DCF then discounts FCFE at the cost of equity:
+
+$$
+V_{equity} = \sum_{t=1}^{\infty} \frac{\text{FCFE}_t}{(1+r_e)^t}
+$$
+
+Conceptually, FCFE measures what the company *could* distribute to shareholders, even if it doesn't actually distribute that much (it might choose to hold excess cash or buy back shares instead). FCFE is therefore a more economically meaningful measure than dividends for non-dividend-paying companies.
+
+## Free Cash Flow to Firm (FCFF)
+
+A different approach values the *entire firm* (debt and equity together) and then subtracts debt to get equity value. **Free Cash Flow to Firm** measures cash available to all capital providers:
+
+$$
+\text{FCFF} = \text{EBIT} \times (1-t) + \text{Depreciation} - \text{CapEx} - \Delta \text{Working Capital}
+$$
+
+The DCF discounts FCFF at the **Weighted Average Cost of Capital (WACC)**, which blends the cost of equity and cost of debt:
+
+$$
+\text{WACC} = \frac{E}{V}r_e + \frac{D}{V}r_d(1-t)
+$$
+
+The resulting enterprise value, minus debt outstanding, gives equity value.
+
+The advantage of FCFF: it doesn't require modeling debt issuance and repayment explicitly, since both are captured in the firm-level cash flows. The disadvantage: it requires modeling the firm's capital structure carefully to get WACC right.
+
+::: {.practitioner-note}
+**FCFF DCF — a simplified worked example**
+
+A company with the following projected cash flows:
+
+| Year | FCFF |
+|:---:|:---:|
+| 1 | $80M |
+| 2 | $90M |
+| 3 | $100M |
+| 4 | $110M |
+| 5 | $120M |
+
+Terminal year: FCFF growing at 2.5% perpetually after year 5.
+WACC: 10%.
+
+Present value of explicit forecast (years 1-5):
+
+$$\sum_{t=1}^{5} \frac{FCFF_t}{(1.10)^t} = \frac{80}{1.10} + \frac{90}{1.21} + \frac{100}{1.331} + \frac{110}{1.464} + \frac{120}{1.611}$$
+
+$$= 72.7 + 74.4 + 75.1 + 75.1 + 74.5 = \$371.8M$$
+
+Terminal value at end of year 5:
+
+$$TV_5 = \frac{FCFF_6}{r - g} = \frac{120 \times 1.025}{0.10 - 0.025} = \frac{123}{0.075} = \$1,640M$$
+
+Present value of terminal value:
+
+$$\frac{TV_5}{(1.10)^5} = \frac{1640}{1.611} = \$1,018M$$
+
+Total enterprise value: $371.8M + $1,018M = $1,390M.
+
+If the company has $200M of net debt, equity value: $1,190M.
+
+If the company has 50M shares outstanding, fair value per share: $23.80.
+
+Notice the structural feature: the **terminal value accounts for 73% of total enterprise value** ($1,018M of $1,390M). This is normal for DCF analyses. Most of the value comes not from the explicit forecast period but from the assumed perpetual cash flows after that period — meaning the result is overwhelmingly sensitive to the terminal growth and discount rate assumptions.
+:::
+
+## The Terminal Value Problem
+
+The dominance of terminal value in DCF results — typically 60-80% of total value — is the most consequential structural feature of the method. It means that almost everything depends on assumptions about what happens *beyond* the forecast horizon.
+
+The Gordon Growth formula for terminal value:
+
+$$
+TV_N = \frac{CF_{N+1}}{r - g}
+$$
+
+is mathematically simple but practically dangerous. The result is highly sensitive to the choice of $g$ (terminal growth rate). A change from 2% to 3% in $g$ can move the entire valuation by 20% or more.
+
+Practitioners use various rules of thumb to constrain terminal growth:
+
+- $g$ should not exceed the long-run nominal GDP growth rate (otherwise the company would eventually exceed the entire economy)
+- $g$ should not exceed the discount rate $r$ (otherwise the formula explodes)
+- $g$ for mature companies should typically be below 3% in current rate environments
+
+These constraints help avoid clearly unreasonable terminal values, but they don't reduce the underlying sensitivity. A reasonable terminal growth assumption might be in the 2-3% range, and the difference between those values can move the valuation meaningfully.
+
+::: {.misconception}
+**DCF doesn't produce "the" value — it produces a sensitivity table**
+
+A common framing of DCF analysis is that you compute "the" intrinsic value of the stock. This framing is actively misleading.
+
+Any honest DCF produces a *range* of possible values depending on the assumptions used. A typical sensitivity table varies the discount rate (say, 8% to 12%) and terminal growth (1% to 4%) and shows the resulting enterprise values at each combination. The result is often a 2x to 3x range of values, all "internally consistent" but reflecting different assumptions.
+
+The right interpretation: DCF tells you how the company's value depends on specific assumptions about discount rates and growth. It doesn't tell you what the company is worth in some absolute sense. Two analysts using different defensible assumptions will produce very different valuations from the same financial statements.
+
+This is why presenting a DCF as a single number to compare against the current price is intellectually dishonest. The honest version specifies the key assumptions, shows their sensitivity, and identifies the assumptions that would have to be true to justify the current market price. Often the question becomes: "is the market's implied growth rate reasonable for this business?" — which is a more tractable analytical question than "what is this stock really worth?"
+:::
+
+## Forecasting Free Cash Flow
+
+The mechanics of FCF forecasting deserve their own treatment because this is where the analytical work actually happens. The basic structure:
+
+1. **Revenue forecast**: build from the bottom up where possible (units × price, or by segment), or from the top down (total addressable market × market share assumptions).
+
+2. **Operating margin forecast**: typically based on historical margins adjusted for expected scale economies, competitive pressure, or business mix changes.
+
+3. **CapEx forecast**: depends on the company's growth investment plans and maintenance capex requirements.
+
+4. **Working capital forecast**: typically scales with revenue at historical ratios.
+
+Each step involves judgment calls. Most DCF analysis fails not because the math is wrong but because the inputs are wrong. A mediocre analyst with bad input forecasts produces precisely calculated nonsense.
+
+The discipline of good FCF forecasting:
+
+- **Triangulate inputs against multiple sources**: company guidance, industry data, peer comparisons, historical patterns
+- **Stress-test assumptions**: what does FCF look like if revenue grows 0% instead of 8%? What if margins compress 200bp?
+- **Distinguish growth from maintenance capex**: a company growing rapidly should have CapEx well above depreciation; a stable company should have CapEx roughly equal to depreciation
+- **Be especially careful about non-cash charges**: stock-based compensation is real economic cost even though it doesn't appear in cash flows
+
+## Cost of Equity
+
+The discount rate in equity DCF is the **cost of equity** — the rate of return investors require to hold the stock. The standard estimation is via CAPM (covered in the [portfolio management foundations chapter](../../portfolio_management/01_foundations/foundations.qmd)):
+
+$$r_e = R_f + \beta \times (R_m - R_f)$$
+
+The components and their typical estimates:
+
+- **Risk-free rate**: usually the 10-year Treasury yield. In late 2024, around 4.0-4.5%.
+- **Beta**: estimated from regression of the stock's returns against the market over 2-5 years. Industry-typical betas range from 0.5 (utilities) to 2.0+ (small biotech).
+- **Equity risk premium**: the long-run expected excess return of equities over the risk-free rate. Most practitioners use 5-7%.
+
+A typical large-cap stock with beta around 1.0 produces a cost of equity around 9-12%, depending on the specific assumptions. The structural sensitivity here is large — moving cost of equity from 9% to 11% can change a DCF result by 25-30%.
+
+## What I Took Away From This Page
+
+Three things stuck with me:
+
+1. **DCF is theoretically grounded but practically fragile.** The math is exact; the inputs are estimates. Small changes in growth or discount rate assumptions produce large changes in valuations. The method is best used to establish ranges, not point estimates.
+
+2. **Terminal value dominates.** Most DCF results are 60-80% terminal value, meaning the analysis is overwhelmingly about what happens beyond the forecast horizon. This makes terminal growth assumptions the most consequential choice in the model.
+
+3. **Most DCF mistakes are input mistakes.** The math is straightforward; the analytical work is in getting the cash flow forecasts and discount rate right. A perfect DCF on bad inputs produces precise nonsense.
+
+## My Take
+
+DCF is the textbook valuation method, but in practice I find it most useful as a *check* on other methods rather than as a primary tool. The reason is that DCF requires the analyst to specify so many assumptions — long-term growth, discount rate, capital expenditure, working capital, terminal multiples — that the resulting valuation can support almost any view depending on which assumptions you choose to emphasize.
+
+The disciplined use of DCF, in my view, isn't to compute a single "intrinsic value" and compare it to the price. It's to ask: *what does the market price imply about future cash flows, growth, and discount rates?* Reverse-engineering the DCF from the current price often produces a more useful question — is the market's implied 5% perpetual growth rate plausible for this business? Is the implied cost of equity reasonable for this risk profile? These are tractable analytical questions, where as "what is this stock really worth?" usually isn't.
+
+This is why the next page on relative valuation matters so much. In practice, most equity analysts use multiples as the primary valuation tool, supplementing with DCF for the major positions. The reasons aren't theoretical — DCF is theoretically purer — but practical: multiples are faster, easier to communicate, and more honestly reflect the limits of what we can forecast about the future.

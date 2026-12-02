@@ -1,0 +1,173 @@
+---
+title: "6. Beyond the Plain Bond"
+subtitle: "Securitization, MBS, ABS, CDOs, and what 2008 was about"
+---
+
+## Why Securitization Exists
+
+A plain bond is a single issuer's claim against a single set of assets and cash flows. Most of fixed income is not plain bonds. Trillions of dollars of debt outstanding are **securitized** — packaged from pools of underlying loans into bonds whose payments are derived from those pools rather than from any single issuer's promise.
+
+Securitization is one of the most important structural innovations in modern finance, and one of the most misunderstood. It expanded credit availability dramatically over the past 50 years, lowered borrowing costs for consumers and corporations, and produced the most catastrophic financial crisis in 80 years when it was applied to subprime mortgages without adequate safeguards. Both of those statements are true. Working through how securitization actually functions — and how it can fail — is one of the central exercises in understanding modern fixed income.
+
+This chapter covers the major securitized products: mortgage-backed securities (MBS), asset-backed securities (ABS), collateralized debt obligations (CDOs), and the structural innovations that 2008 exposed.
+
+## The Basic Securitization Mechanism
+
+The mechanics of securitization are simpler than the products that result from them. The basic structure has four steps:
+
+1. **Originator** makes loans to borrowers (a bank originates mortgages; a credit card company originates credit card receivables; an auto lender originates car loans).
+
+2. **Pool** the loans together. Thousands of individual loans get bundled into a single pool with predictable aggregate cash flows.
+
+3. **Sell the pool to a special-purpose entity (SPE)**, which is a legally separate vehicle that owns the loans. The originator gets cash for the sale and removes the loans from its balance sheet.
+
+4. **Issue bonds backed by the pool.** The SPE sells bonds to investors. The bonds' payments come directly from the cash flows of the underlying loan pool — the principal and interest borrowers pay on their mortgages, credit cards, or auto loans flow through the SPE to the bondholders.
+
+The key innovation is the separation between the originator and the bondholders. The bonds are not the originator's debt — they are debt of the SPE, secured by the underlying loan pool. Even if the originator goes bankrupt, the bonds continue to be paid as long as the underlying loans pay. This is called **bankruptcy remoteness**, and it is the legal foundation of the entire securitization industry.
+
+::: {.practitioner-note}
+**Why securitization lowers borrowing costs**
+
+Consider a regional bank that wants to make $100M of mortgages. Without securitization, the bank funds the mortgages with deposits and bank capital. The bank holds the mortgages on its balance sheet for 30 years (or until they prepay).
+
+With securitization, the bank originates the mortgages, sells them into a pool, and the pool issues bonds to investors. The bank gets $100M of cash back immediately, which it can use to make more mortgages. The investors who buy the bonds are diversified institutional investors — pension funds, insurance companies, money managers — many of whom would not lend directly to individual homeowners but are happy to buy a diversified pool of mortgage exposure.
+
+The net effect: the bank can originate more loans with the same capital base, and the underlying borrowers benefit from lower rates because more capital is competing to fund their loans. Securitization, properly done, is a genuine economic innovation that expands credit availability.
+
+The qualifier "properly done" is doing a lot of work in that sentence — and is the focus of much of this chapter.
+:::
+
+## Mortgage-Backed Securities (MBS)
+
+The largest securitized product is the **mortgage-backed security** — bonds backed by pools of residential or commercial mortgages. The US MBS market is roughly $13 trillion in size, second only to the Treasury market in dollar amounts outstanding.
+
+There are two major MBS subcategories:
+
+**Agency MBS** are issued by US government-sponsored enterprises — primarily Fannie Mae, Freddie Mac, and Ginnie Mae. The credit quality is essentially government-guaranteed (Ginnie Mae explicitly; Fannie/Freddie implicitly). The bonds carry no meaningful credit risk, but they carry **prepayment risk** — the risk that borrowers refinance or pay off their mortgages early, returning principal to investors at unpredictable times.
+
+**Non-agency MBS** (also called private-label MBS) are issued without government guarantees. These carry both credit risk and prepayment risk. The non-agency MBS market was the epicenter of the 2008 crisis.
+
+## Prepayment Risk
+
+The single most important risk feature of MBS is prepayment risk, and it is worth understanding because it is structurally different from anything in plain bonds.
+
+A residential mortgage borrower has the right to prepay their loan at any time without penalty. They typically do so for two reasons:
+
+1. **Refinancing**: when interest rates fall, borrowers refinance into lower-rate mortgages. The old mortgage gets paid off; the new mortgage starts at the lower rate.
+2. **Moving**: when a homeowner sells their house, the mortgage is typically paid off in full from the sale proceeds.
+
+For an MBS investor, prepayment is a problem in both directions:
+
+- When rates *fall*, prepayments *accelerate* (refinancing wave). The investor gets principal returned faster than expected, and has to reinvest at the new lower rates.
+- When rates *rise*, prepayments *slow*. The investor is locked into the lower-rate MBS even as new bonds are issued at higher yields.
+
+This is **negative convexity**, and it is the defining feature of MBS. Plain bonds have positive convexity (favorable asymmetric response to rate changes). MBS have negative convexity (unfavorable asymmetric response).
+
+::: {.misconception}
+**MBS are not "bonds" in the simple sense**
+
+A common framing of MBS is that they are bonds backed by mortgages — straightforward. But this misses what makes them economically distinctive.
+
+A 30-year MBS does not pay like a 30-year bond. Its actual cash flow timing depends on borrower behavior, which depends on interest rate paths that are themselves uncertain. The "weighted average life" of an MBS — the duration-equivalent measure — is typically 7-10 years for a 30-year MBS, but it varies enormously based on prepayment speeds.
+
+This makes MBS a complex instrument. Pricing an MBS requires modeling the underlying borrowers' likely behavior across thousands of possible interest rate paths. The OAS (option-adjusted spread) framework I mentioned in [chapter 3](../03_yields_and_curves/yields_and_curves.qmd) is the standard tool, and it requires substantial computational machinery. The yield quoted on an MBS is meaningful only with reference to a specific prepayment assumption — different assumptions produce different yields.
+
+This is the part of fixed income where "the math is the easy part" most clearly applies. The pricing equation is the same as for any bond. The hard part is figuring out what the cash flows actually are.
+:::
+
+## CMOs and Tranche Structures
+
+A simple MBS pays all investors pro-rata from the underlying mortgage pool — every investor takes the same risk and gets the same cash flows. **Collateralized mortgage obligations (CMOs)** divide the cash flows differently, creating tranches with different risk profiles from the same underlying pool.
+
+The basic CMO structure:
+
+- **Senior tranches** receive principal payments first. They are paid down quickly and have shorter weighted average lives.
+- **Mezzanine tranches** receive principal after the senior tranches are fully paid. They have longer lives and more uncertainty about timing.
+- **Subordinated tranches** receive cash flows last. They take the credit risk and prepayment risk that the senior tranches avoid.
+
+This **waterfall** structure allows the same underlying pool to produce bonds with different risk-return profiles. Senior tranches can carry triple-A ratings even when the underlying pool has substantial credit risk, because the subordinated tranches absorb losses first. Subordinated tranches offer higher yields in exchange for taking concentrated risk.
+
+The structure works mathematically, but it has a subtle property that became consequential in 2008: the senior tranches' "safety" depends entirely on the assumption that losses won't exceed the subordinated tranches' capacity to absorb them. If losses are larger than expected, the senior tranches start taking losses too — and at that point, the structure fails dramatically.
+
+## Asset-Backed Securities (ABS)
+
+ABS use the same securitization mechanism as MBS but with non-mortgage collateral. The major ABS sub-categories:
+
+- **Auto ABS**: pools of car loans (and increasingly auto leases)
+- **Credit card ABS**: pools of credit card receivables
+- **Student loan ABS**: pools of student loans
+- **Equipment finance ABS**: pools of business equipment loans
+- **CLOs**: pools of corporate loans (covered separately below)
+
+Each has different cash flow characteristics. Auto ABS amortize quickly (typical loans are 4-6 years). Credit card ABS pay interest from a revolving pool with no fixed maturity. Student loan ABS have very long lives because the underlying loans have long terms.
+
+The general structural principles are the same — pools of loans, SPE issuance, tranched bonds — but the specifics of cash flows, prepayment behavior, and credit risk vary considerably across types.
+
+## Collateralized Debt Obligations (CDOs) and the 2008 Story
+
+**CDOs** are securitizations of bonds rather than loans. The underlying collateral is a pool of corporate bonds, MBS tranches, or even other CDO tranches (the latter are "CDO-squared" structures). The same waterfall mechanics apply — senior, mezzanine, and subordinated tranches with different risk profiles.
+
+CDOs of MBS were at the center of the 2008 financial crisis. Here is the dynamic, in a stripped-down version that captures what went wrong:
+
+1. Subprime mortgages were originated to borrowers who, in retrospect, could not realistically repay them. Lending standards had eroded substantially during the 2003-2006 housing boom.
+
+2. These mortgages were pooled into MBS. The senior tranches of these MBS pools were rated AAA based on historical mortgage default data — even though the underlying loans had risk profiles much worse than historical averages.
+
+3. The lower-rated tranches of the subprime MBS (BBB and below) were collected and packaged into **CDOs**. The senior tranches of these CDOs were also rated AAA — by applying the same waterfall logic to a pool that was already concentrated risk.
+
+4. The senior tranches of these CDOs were then collected into **CDO-squared** structures, with senior tranches again rated AAA.
+
+5. When subprime mortgage losses materialized at much higher rates than the rating agencies had assumed, losses flowed up through the waterfall. The mezzanine and subordinated tranches at every level were wiped out. The senior tranches that had been rated AAA started taking losses too. The "diversification" assumption in the pooling — that defaults would be uncorrelated — turned out to be false; subprime defaults were highly correlated, especially regionally.
+
+6. Banks holding these structures faced massive write-downs. Counterparty exposure (through CDS protection sold by AIG and others) created cascading effects. Money market funds that held subprime-related paper "broke the buck." Lehman Brothers, with substantial subprime exposure, failed.
+
+::: {.misconception}
+**The 2008 crisis was not about securitization being inherently bad**
+
+A common popular framing is that the 2008 crisis proved securitization is inherently dangerous. The more accurate framing is that securitization was *misapplied* to a particular kind of underlying asset (subprime mortgages) under particular structural conditions (excessive layering, conflicted credit ratings, opaque market structure).
+
+Plain mortgage securitization — agency MBS — sailed through 2008 essentially intact. Auto ABS and credit card ABS continued functioning. Even much non-agency prime MBS performed reasonably well. The catastrophic failures were concentrated in subprime MBS, CDOs of subprime, and CDO-squared structures.
+
+The lesson isn't "don't securitize." It's that the fundamental case for securitization — pooling diversified credit risks to create higher-quality aggregate exposure — depends on the underlying loans being reasonably underwritten and the diversification being real. When the underlying loans were essentially designed to fail, no amount of structural cleverness could rescue the resulting securities.
+
+This is the lesson that shapes how I read modern securitization. The asset class is genuinely useful when the underlying loans are well-underwritten and the structural protections are real. It can produce catastrophic outcomes when those conditions fail.
+:::
+
+## CLOs — Today's Equivalent Question
+
+The modern equivalent of the pre-2008 CDO market is the **CLO market** — collateralized loan obligations backed by pools of corporate leveraged loans. The CLO market has grown to roughly $1.5 trillion globally, larger now than the entire pre-2008 CDO market at its peak.
+
+The structural similarities to pre-2008 CDOs are real:
+
+- Pools of below-investment-grade credit (corporate leveraged loans rather than subprime mortgages)
+- Tranching to create senior AAA-rated bonds from sub-investment-grade collateral
+- Significant complexity in waterfall mechanics
+- Heavy concentration of holdings in a relatively small number of institutional investors (mostly bank balance sheets and insurance companies)
+
+The differences are also real:
+
+- The underlying loans are corporate, with much better disclosed financials than subprime mortgage borrowers
+- Loss rates on corporate leveraged loans have been historically much lower than on subprime mortgages
+- The pre-2008 lending boom in subprime mortgages was driven by clearly unsustainable underwriting; the leveraged loan boom of the 2010s and 2020s, while extended, has not been as obviously divorced from credit fundamentals
+
+Whether CLOs will be the next 2008-style crisis or a successful continuation of the securitization model is one of the structural questions in fixed income today. The honest answer is that we don't know — the CLO market hasn't been tested through a sustained recession at its current size. The historical track record, on which the AAA ratings are built, comes from a benign credit environment that may not repeat.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **Securitization is an economically real innovation.** It allows credit risks to be repackaged in ways that match different investors' risk preferences, lowering aggregate funding costs. The structure works when it's applied to reasonably underwritten loans with adequate transparency.
+
+2. **The 2008 crisis was about misapplication, not securitization itself.** The combination of badly-underwritten subprime mortgages, multi-layer CDO structuring, conflicted credit ratings, and opaque market structure was unique to that period. Most other forms of securitization (agency MBS, auto ABS, credit cards) performed adequately.
+
+3. **CLOs are the modern stress test.** The current cycle's largest securitization market is corporate leveraged loans. Whether it will hold up through a deep recession is the open question that will shape the next 10 years of fixed income markets.
+
+## My Take
+
+What I find most useful about working through securitization, having now done it, is the discipline of asking — for any complex bond — *what are the underlying cash flows, and how confident am I that they will arrive?* For a US Treasury, the answer is "the contractual flows, with near-certainty." For a vanilla corporate bond, "the contractual flows, with the issuer's default probability." For an agency MBS, "uncertain timing, certain payment." For a non-agency MBS or CDO, the question gets much harder.
+
+Securitization is the part of fixed income where the abstract math (present value, duration, OAS) is most clearly necessary but also most clearly insufficient. The math gives you a price given assumptions about cash flows. The hard work is in those assumptions — whether the underlying loans will perform as expected, whether the structural protections are robust to the right kinds of stress, whether the diversification is real or correlated.
+
+This is also the part of fixed income where institutional knowledge matters most. Sophisticated analysts at large fixed income shops have access to loan-level data, structural modeling, and historical performance information that retail investors and many institutional investors don't have. The information asymmetry between sellers (who know what's in the pool) and buyers (who see only the rating and the headline yield) was at the heart of 2008 and has not been fully addressed since.
+
+The takeaway I keep coming back to: securitization is genuinely useful but requires real diligence. The catastrophic failures in this space have come not from the structure itself but from analysts skipping the diligence, trusting the rating, and assuming that historical loss patterns would continue. Whenever I see a high-yielding "AAA-rated" structured product, the question I ask is: under what assumptions about the underlying assets does this rating hold, and how robust are those assumptions to stress? The answer, more often than the marketing suggests, is that the assumptions are fragile — and recognizing that is most of the work.

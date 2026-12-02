@@ -1,0 +1,46 @@
+---
+title: "Alternatives"
+subtitle: "Hedge funds, private equity, real assets, and the institutional shift away from public markets"
+---
+
+::: {.page-meta}
+Section 04 · Complete
+:::
+
+## Why I Worked on This Subject
+
+::: {.section-overview}
+Alternatives is the catch-all category for everything that doesn't fit cleanly into stocks or bonds. That definition is unsatisfying, but the category exists for a reason: institutional investors increasingly hold a meaningful share of their portfolios in these strategies, and understanding why requires understanding what alternatives actually do that public markets don't.
+
+I came to this subject expecting it to be the most opaque part of the curriculum. In some ways it was — the data is sparser, the strategies are more heterogeneous, and the fee structures are designed to be hard to compare. But the more I worked through it, the more I came to see alternatives less as a set of exotic instruments and more as a way of *delivering ordinary exposures with different liquidity, governance, and fee characteristics*. A leveraged buyout fund is, at one level, just a leveraged equity investment in private companies. A real estate fund is a leveraged property investment. The "alternative" part is the wrapper, not the underlying.
+:::
+
+## The Core Idea
+
+::: {.big-question}
+What are alternative investors actually being paid for — and what are they paying for it?
+:::
+
+The standard pitch for alternatives is some combination of higher returns, lower correlation with public markets, and access to opportunities ordinary investors can't reach. Each of these claims has some truth and some marketing, and most of this section is about distinguishing them. The honest version of the alternatives thesis is narrower: institutional investors with very long horizons can earn an *illiquidity premium* by accepting locked-up capital, and they can sometimes access manager skill that doesn't exist in public markets. Both of those claims are real. They are also smaller and more conditional than the marketing suggests.
+
+## How This Section Is Organized
+
+I worked through the alternatives universe by strategy type, starting with what the category actually is and then moving through each major segment in roughly the order I came to understand them.
+
+::: {.page-map}
+#### Pages in this section
+
+1. [**What Alternatives Are**](./01_overview/overview.qmd) — The category, why it exists, and how institutional portfolios use it
+2. [**Private Equity**](./02_private_equity/private_equity.qmd) — Buyouts, venture capital, growth equity, and the LP/GP structure
+3. [**Hedge Funds**](./03_hedge_funds/hedge_funds.qmd) — Strategy taxonomy: long/short, macro, event-driven, relative value
+4. [**Real Assets**](./04_real_assets/real_assets.qmd) — Real estate, infrastructure, commodities, and natural resources
+5. [**Private Credit**](./05_private_credit/private_credit.qmd) — Direct lending, mezzanine, distressed, and the post-2008 shift
+6. [**Valuation and Fees**](./06_valuation_and_fees/valuation_and_fees.qmd) — How alternatives are marked, the 2-and-20 model, and what fees actually buy
+7. [**Market View**](./07_market_view/market_view.qmd) — My ongoing analysis of alternatives markets
+:::
+
+## Where to Start
+
+Front to back. The overview chapter sets up the category, and the individual strategy chapters reference each other in ways that make more sense in order. The valuation and fees chapter at the end pulls the threads together and is in some ways the most important — it is where most of the *implementation* questions get resolved.
+
+If you only have time for one section, [Valuation and Fees](./06_valuation_and_fees/valuation_and_fees.qmd) is the one I would point to. The rest of the chapters cover what each strategy is. That chapter covers what they actually cost — and that is where most retail and many institutional investors get the math wrong.

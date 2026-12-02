@@ -1,0 +1,160 @@
+---
+title: "2. Risk and Return"
+subtitle: "Measuring both at the portfolio level, and why standard deviation is not the same as risk"
+---
+
+## What I Mean by "Risk"
+
+In the [foundations chapter](../01_foundations/foundations.qmd), I followed the standard convention of using *standard deviation* as the measure of risk. This is the right starting point because it makes the math tractable and matches the assumptions of mean-variance optimization. But it is not the only definition of risk, and for many practical purposes it is not even the most useful one.
+
+Risk, as actually experienced by investors, has multiple dimensions:
+
+- **Volatility risk** — the noise in returns, captured by standard deviation
+- **Drawdown risk** — the depth and duration of peak-to-trough declines
+- **Tail risk** — the probability and severity of extreme negative outcomes
+- **Liquidity risk** — the inability to exit a position at fair value when needed
+- **Credit risk** — the risk that contractual cash flows don't arrive
+- **Path risk** — the risk that a sequence of returns is unfavorable even when the long-run average is fine
+
+Standard deviation captures the first of these adequately and the others poorly. A portfolio with the same standard deviation as another can have a very different drawdown profile, very different tail behavior, and very different practical risk for an actual investor. This chapter walks through the alternatives and discusses when each matters.
+
+## Computing Returns
+
+Before measuring risk, I need to be careful about how returns are computed. Two conventions are used:
+
+**Arithmetic returns** are computed as $r_t = (P_t - P_{t-1}) / P_{t-1}$. They are the most intuitive — a $100 investment that becomes $110 has earned a 10% return.
+
+**Logarithmic returns** are computed as $r_t = \ln(P_t / P_{t-1})$. They have a useful property: log returns are additive across periods. The log return over 5 years is the sum of the 5 annual log returns. Arithmetic returns don't have this property — multi-period arithmetic returns require compounding.
+
+For most practical purposes, the difference is small, especially for short-period returns where $\ln(1+r) \approx r$. But for risk modeling, log returns are usually preferred because they are roughly normally distributed (whereas arithmetic returns can't be — they're bounded below at -100% but unbounded above).
+
+::: {.practitioner-note}
+**Geometric vs. arithmetic mean — a counterintuitive case**
+
+A portfolio gains 50% in year 1 and loses 50% in year 2. What is its annualized return?
+
+The *arithmetic* mean: (50% + −50%) / 2 = 0%. The investor "earned" 0% on average.
+
+The *geometric* mean tells a different story. $1 invested becomes $1.50 after year 1, then falls to $0.75 after year 2. The total return is −25% over 2 years, or about −13.4% per year compounded.
+
+For investors, the geometric (compound) return is what actually matters — it's the rate at which their wealth grew (or shrank). The arithmetic mean overstates realized performance whenever there is volatility, and the gap grows with volatility. This is sometimes called the **volatility drag**.
+
+For a portfolio with arithmetic mean $\mu$ and standard deviation $\sigma$, the geometric mean is approximately:
+$$\mu_g \approx \mu - \frac{\sigma^2}{2}$$
+
+A portfolio with 10% expected arithmetic return and 20% volatility has a geometric return of about 8%. The 2 percentage points of volatility drag is real money lost to volatility — and it grows quadratically as volatility increases. This is one of the strongest arguments for risk reduction in long-horizon portfolios.
+:::
+
+## Beyond Standard Deviation
+
+Standard deviation has a significant limitation as a risk measure: it treats upside volatility and downside volatility symmetrically. A portfolio with frequent small upside moves and rare large downside moves will have similar standard deviation to a portfolio with the opposite pattern — but no investor would consider them equally risky.
+
+Several alternative measures address this:
+
+**Downside deviation** measures only the volatility of below-target returns. If the target is the risk-free rate, downside deviation captures only the magnitude of losses below that benchmark. The asymmetric weighting better reflects how investors actually think about risk.
+
+$$
+\text{Downside Deviation} = \sqrt{\frac{1}{N}\sum_{t=1}^N \min(r_t - r_{\text{target}}, 0)^2}
+$$
+
+**Maximum drawdown** is the largest peak-to-trough decline in cumulative returns over the measurement period. It captures the worst-case experience of an investor who entered at the worst possible time. Drawdowns are particularly important for investors who might withdraw capital during a bad period.
+
+**Value at Risk (VaR)** is the loss that will not be exceeded with a specified probability over a specified horizon. A "95% 1-day VaR of $1M" means that on any given day, the loss should exceed $1M only 5% of the time. VaR is widely used by banks and trading desks because it gives a single number for risk reporting, but it has well-known limitations — it tells you nothing about how bad losses are *when* they exceed VaR.
+
+**Conditional VaR (CVaR)**, also called Expected Shortfall, addresses the VaR limitation by measuring the *average* loss in the worst 5% of cases. It is mathematically more coherent than VaR but harder to communicate.
+
+::: {.practitioner-note}
+**Why standard deviation undersells crash risk**
+
+Two portfolios both have annual volatility of 15%.
+
+**Portfolio A** has roughly normal return distribution. About 95% of monthly returns fall within ±2 standard deviations of the mean (about ±9% for a 15%-vol portfolio).
+
+**Portfolio B** has a "fat-tailed" distribution. Most months are quieter than Portfolio A (smaller within-day moves), but rare months produce returns far outside the normal range — 4-, 5-, or 6-standard-deviation moves.
+
+The two portfolios have the same standard deviation. They have very different practical risk profiles. Portfolio B's quieter normal periods make it look stable in standard risk metrics, but its tail behavior — the rare large losses — makes it much more dangerous in a crisis.
+
+Empirically, most asset returns are fat-tailed to some degree. The 2008 crisis featured multiple "20-standard-deviation" daily moves in equities and credit spreads — events that should statistically happen once in millions of years if returns were really normally distributed. The fact that they happened repeatedly is evidence that standard deviation undermeasures the actual risk of equity-like assets.
+
+This is one reason maximum drawdown and CVaR are increasingly preferred over standard deviation in institutional risk management — they are more sensitive to the tail behavior that actually matters.
+:::
+
+## Beta and Systematic Risk
+
+The [foundations chapter](../01_foundations/foundations.qmd) introduced beta as the measure of systematic risk in CAPM. Beta is computed from the covariance of an asset's returns with the market's returns:
+
+$$
+\beta_i = \frac{\text{Cov}(R_i, R_m)}{\text{Var}(R_m)}
+$$
+
+Equivalently, beta is the slope of a regression of asset returns on market returns. A regression with beta of 1.2 means: for every 1% market move, the asset moves 1.2%, on average.
+
+Beta has the useful property that it can be aggregated. The beta of a portfolio is the weighted average of the betas of its components:
+
+$$
+\beta_P = \sum_{i=1}^N w_i \beta_i
+$$
+
+This linearity makes beta extremely useful in portfolio construction. If I want a portfolio beta of 0.8 (less market exposure than the broad index), I can mix high-beta and low-beta stocks (or stocks and cash) to achieve it precisely.
+
+Beta has limitations too. It assumes that systematic risk is fully captured by market exposure, which the empirical literature has shown to be incomplete (factor models give better explanations). And beta is estimated from historical data, which may not reflect future relationships — particularly in stress periods when correlations tend to rise.
+
+## Tracking Error
+
+For active managers benchmarked to an index, the relevant risk measure is often not absolute standard deviation but **tracking error** — the volatility of returns *relative to the benchmark*.
+
+$$
+\text{Tracking Error} = \sigma(R_P - R_B)
+$$
+
+where $R_P$ is the portfolio return and $R_B$ is the benchmark return.
+
+A passive index fund has tracking error close to zero — it just replicates the benchmark. An aggressive active manager might have tracking error of 5-10% — the portfolio returns can deviate substantially from the benchmark in any given period, in either direction.
+
+Tracking error is the relevant measure of risk for managers who are evaluated against a benchmark, because the question for them is not "how risky is the absolute return?" but "how much could I miss the benchmark by, and is that within mandate?" Most institutional asset management uses tracking error as a primary risk constraint.
+
+## Information Ratio and Active Risk-Taking
+
+Closely related to tracking error is the **Information Ratio**, which measures excess return per unit of tracking error:
+
+$$
+\text{IR} = \frac{R_P - R_B}{\text{Tracking Error}}
+$$
+
+The IR is the active management equivalent of the Sharpe ratio. A manager with positive IR is generating excess return above their benchmark on a risk-adjusted basis. An IR above 0.5 is considered strong; above 1.0 is exceptional and rare in practice.
+
+The IR captures something important about active management: it's not enough to outperform the benchmark; you have to outperform it consistently relative to the active risk you took to do so. A manager with a 2% excess return generated by 8% tracking error has an IR of 0.25 — barely positive. A manager with a 1% excess return generated by 1% tracking error has an IR of 1.0 — much more impressive.
+
+::: {.misconception}
+**High returns alone don't measure skill**
+
+A common framing of investment performance is that high returns indicate manager skill. This is much weaker than it sounds.
+
+Consider two managers, both managing equity portfolios:
+
+**Manager A** earned 20% in a year when the market returned 15%. Excess return: 5%. Sounds great.
+
+**Manager B** earned 12% in a year when the market returned 8%. Excess return: 4%. Sounds less great.
+
+But suppose Manager A took 30% volatility on the way to that 20% return, while Manager B took 15% volatility for the 12%. Manager A's IR (assuming the market vol was 18%) is much lower than Manager B's, despite the higher absolute return.
+
+The risk-adjusted view inverts the simple ranking. This is why performance attribution and risk-adjusted return measures matter — and why "performance" in headlines is often misleading. The next chapter on [performance measurement](../04_performance_measurement/performance_measurement.qmd) goes much deeper on this distinction.
+:::
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **Standard deviation is one risk measure, not the only one.** It works well as a starting point and for normally-distributed returns, but it undermeasures tail risk and treats upside and downside symmetrically. Drawdown, CVaR, and downside deviation each capture risk dimensions that standard deviation misses.
+
+2. **Volatility drag is real and growing.** Geometric returns are systematically lower than arithmetic returns, with the gap proportional to volatility squared. For long-horizon investors, this is a strong argument for risk reduction beyond what mean-variance theory alone implies.
+
+3. **The right risk measure depends on the question.** For an investor who never withdraws, standard deviation may be fine. For an investor who might need to liquidate during a drawdown, maximum drawdown matters more. For a bank with regulatory capital constraints, VaR is the framework. The best risk measure is the one that matches the risk that actually matters for the specific investor.
+
+## My Take
+
+The thing that surprised me most about working through risk measurement is how much of "risk" depends on framing and time horizon. The same return path can look low-risk to one investor and high-risk to another depending on what they care about and when they need access to their capital.
+
+This is part of why I think portfolio management is one of the harder subjects in finance — the math is relatively straightforward, but the underlying question (what risk measure to optimize) doesn't have a single right answer. It depends on the investor's situation, preferences, and constraints. A pension fund maximizing for long-run wealth uses different risk measures than a hedge fund managing to short-term performance. A retiree drawing income uses different measures than a young investor accumulating capital.
+
+The textbook framework — single-period mean-variance optimization with standard deviation as risk — gives you the cleanest possible answer to a relatively simple question. Real portfolio management is much messier because the questions are messier. The next chapter on asset allocation is where these messier questions start to dominate.

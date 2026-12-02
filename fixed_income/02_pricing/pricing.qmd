@@ -1,0 +1,177 @@
+---
+title: "2. How Bonds Are Priced"
+subtitle: "Present value, the inverse price-yield relationship, and matrix pricing"
+---
+
+## The Single Equation That Drives Everything
+
+Every fixed income calculation, however complicated, comes back to one idea: a bond's price is the present value of its future cash flows, discounted at the appropriate rate. The equation is:
+
+$$
+P = \sum_{t=1}^{N} \frac{C_t}{(1+r)^t}
+$$
+
+where $P$ is the price, $C_t$ is the cash flow at time $t$, $r$ is the discount rate per period, and $N$ is the number of periods until maturity. Every textbook formula for bond pricing — duration, convexity, yield curves, callable bonds, even the most complex structured products — is some variation or extension of this equation.
+
+I want to spend this chapter unpacking what this equation actually says, because the implications are deeper than the formula looks. The mechanics are simple. The intuitions take longer.
+
+## A First Worked Example
+
+The simplest bond pricing problem: a 5-year, $1,000 par, 5% coupon bond, with semi-annual coupons of $25 each, when the appropriate discount rate is 6% (annualized, or 3% per semi-annual period).
+
+The cash flows are 10 coupons of $25 each, plus the $1,000 par at the end. The price is the present value of all of them:
+
+$$
+P = \sum_{t=1}^{10} \frac{25}{(1.03)^t} + \frac{1000}{(1.03)^{10}}
+$$
+
+The coupon stream is a 10-period annuity worth:
+
+$$
+25 \times \frac{1 - (1.03)^{-10}}{0.03} = 25 \times 8.5302 = \$213.26
+$$
+
+The par payment present value:
+
+$$
+\frac{1000}{(1.03)^{10}} = \frac{1000}{1.3439} = \$744.09
+$$
+
+Total price: $213.26 + $744.09 = $957.35.
+
+The bond trades at a discount to par ($957.35 vs. $1,000). This is no accident — it is because the discount rate (6%) is *higher* than the coupon rate (5%). The investor demands more yield than the contracted coupons provide, so the price has to be below par to make up the difference. This is one of the most important relationships in fixed income, and it is worth seeing explicitly.
+
+::: {.practitioner-note}
+**The three pricing relationships at a glance**
+
+For any plain bond:
+
+- If discount rate < coupon rate → bond trades at a **premium** (price > par)
+- If discount rate = coupon rate → bond trades at **par** (price = par)  
+- If discount rate > coupon rate → bond trades at a **discount** (price < par)
+
+The intuition: an investor will pay more than par for a bond whose contracted coupons exceed current market rates (a premium bond), because the bond's coupons are "above market." The investor will pay less than par for a bond whose contracted coupons are below current rates (a discount bond), because they need the price discount to make up for the below-market coupons.
+
+This relationship holds at issuance and throughout the bond's life. As market rates move, the same bond can trade at premium, par, or discount at different times — even though its contracted cash flows never change.
+:::
+
+## The Inverse Price-Yield Relationship
+
+The most-cited rule in fixed income is also the most important: when yields rise, prices fall, and vice versa. This isn't a coincidence — it's mechanically baked into the pricing equation. Higher discount rates mean smaller present values for future cash flows. Smaller present values mean lower prices.
+
+But the relationship has a subtle feature that matters: it is *non-linear*. The price-yield curve is a curve, not a straight line. Specifically, it is **convex** — the curve bends upward. Mathematically, this is because the pricing equation has $r$ in the denominator raised to powers, and that produces a non-linear response.
+
+The practical consequence: a 1 percentage point fall in yields produces a *larger* price gain than a 1 percentage point rise produces a price loss. The asymmetry is small for short-dated bonds and larger for long-dated bonds. This asymmetry is what we call **convexity**, and it gets formalized in [chapter 4](../04_risk/risk.qmd) as a measurable property of every bond.
+
+::: {.practitioner-note}
+**The price-yield curve, numerically**
+
+The 5-year 5% coupon bond from above, priced at different yields:
+
+| Yield (%) | Price ($) | Change vs. par |
+|:---:|:---:|:---|
+| 3.0 | 1,092.22 | +9.2% |
+| 4.0 | 1,044.91 | +4.5% |
+| 5.0 | 1,000.00 | par |
+| 6.0 | 957.35 | −4.3% |
+| 7.0 | 916.83 | −8.3% |
+| 8.0 | 878.34 | −12.2% |
+
+Notice the asymmetry: a 200bp drop from 5% to 3% raises the price by 9.2%. A 200bp rise from 5% to 7% lowers it by only 8.3%. Same magnitude move in yields, but more price gain on the way down than price loss on the way up. This is convexity in action — and it is one of the structural reasons bonds are valuable in a portfolio.
+:::
+
+## What "the Discount Rate" Actually Is
+
+In the pricing equation, $r$ is "the appropriate discount rate." But what determines that rate?
+
+The answer has three components, layered on top of each other:
+
+**The risk-free rate.** This is the discount rate that would apply to a default-free bond with no other complications. In the US, this is approximated by the Treasury yield curve. A 5-year cash flow gets discounted at the 5-year Treasury rate; a 10-year cash flow at the 10-year rate.
+
+**The credit spread.** For a bond with default risk, investors require additional compensation. The credit spread is the additional yield over the equivalent-maturity Treasury that the market demands for taking the issuer's credit risk. A 5-year corporate bond from an investment-grade issuer might trade at, say, the 5-year Treasury yield + 100 basis points. The 100bp is the credit spread.
+
+**The liquidity and tax adjustments.** Less-liquid bonds trade at higher yields than more-liquid ones, all else equal. Tax-advantaged bonds (like US municipals) trade at lower yields because their after-tax yields are higher. These are typically smaller adjustments but can matter for specific securities.
+
+The total discount rate for any bond is some combination of these three pieces. Most fixed income analysis is, at one level, an attempt to measure or forecast the components separately — to understand whether a bond's *credit spread* is too wide or too narrow given its risk, or whether the *risk-free curve* is mispriced relative to expectations of monetary policy.
+
+## Yield-to-Maturity (YTM)
+
+Up to this point, I have been describing pricing as: given a discount rate, compute a price. But in practice the inverse problem is more useful: given a market price, what discount rate is implied? That implied rate is the **yield-to-maturity** (YTM).
+
+YTM is the single discount rate that, when applied to all of a bond's cash flows, produces the observed market price. It is the IRR of the bond, treating the purchase price as the initial outflow and the coupons and par as the inflows. YTM is the most-quoted measure of bond yield in financial markets.
+
+::: {.practitioner-note}
+**Computing YTM iteratively**
+
+A 5-year, $1,000 par, 5% coupon bond is currently trading at $957.35. What is its YTM?
+
+We need to find the $r$ that solves:
+
+$$
+957.35 = \sum_{t=1}^{10} \frac{25}{(1+r/2)^t} + \frac{1000}{(1+r/2)^{10}}
+$$
+
+There is no closed-form solution; we have to iterate. Try $r = 5\%$ ($r/2 = 2.5\%$): the price comes out to $1,000 — too high. Try $r = 7\%$ ($r/2 = 3.5\%$): the price comes out to $916.83 — too low. The answer is somewhere between. Trying $r = 6\%$ ($r/2 = 3.0\%$): the price comes out to $957.35. Match.
+
+The YTM is 6%. In practice, this iteration is done by software (or by Newton-Raphson) — but it's worth doing by hand once to internalize that YTM is *backed out* from price, not directly observed.
+:::
+
+YTM is a useful summary statistic but it has a subtle limitation that I want to flag because it gets glossed over in many textbooks: YTM assumes that all coupon payments are *reinvested at the YTM rate* until maturity. If actual reinvestment rates differ (which they almost always do over the life of a multi-year bond), the realized return will differ from the YTM at purchase.
+
+This is **reinvestment risk**, and it is one of the reasons why YTM and *realized return* are not the same thing. For a buy-and-hold investor in a bond with regular coupons, the YTM is an estimate, not a guarantee. The only bond for which the YTM equals the realized return with certainty is a zero-coupon bond — which has no intermediate cash flows to reinvest.
+
+## Accrued Interest and the Clean/Dirty Price Distinction
+
+A practical complication in bond pricing: most bonds pay coupons every 6 months, but they trade every day. When a bond trades between coupon dates, the buyer needs to compensate the seller for the portion of the coupon that has accrued during the seller's holding period.
+
+Two prices are quoted:
+
+**Clean price**: the price excluding accrued interest. This is what is quoted in market data and used for most analytical purposes.
+
+**Dirty price** (or invoice price): the actual cash that changes hands when the bond is purchased. Equal to clean price plus accrued interest.
+
+::: {.practitioner-note}
+**Accrued interest example**
+
+A bond has a 5% annual coupon ($25 paid every six months on a $1,000 par bond). It pays coupons on January 1 and July 1.
+
+Today is April 1 — the bond is 90 days into the 181-day coupon period. The accrued interest is:
+
+$$
+\text{Accrued} = 25 \times \frac{90}{181} = \$12.43
+$$
+
+If the bond's clean price is quoted at $972.50, the buyer's actual payment is $972.50 + $12.43 = $984.93.
+
+On July 1, the buyer receives the full $25 coupon — including the $12.43 of "interest" that economically belonged to the seller. The accrued-interest payment at purchase compensated the seller for that fraction.
+:::
+
+This is bookkeeping, but it matters. Quoted yields in financial data are based on clean prices. The economically correct discount rate calculation uses the dirty price (the actual cash outflow). For most analytical purposes the difference is small, but for short-dated bonds and bonds in high-coupon, fast-accrual periods, the difference can matter.
+
+## Matrix Pricing
+
+A practical question: how do you price a bond that doesn't trade frequently? Many corporate bonds trade only sporadically. Most municipal bonds trade rarely. Pricing them requires an approach that doesn't rely on observed market prices.
+
+The standard solution is **matrix pricing**. The procedure: identify a comparable, liquid bond with similar credit quality, maturity, and coupon. Use that bond's yield as a proxy for the discount rate. Apply that yield to the target bond's cash flows to compute a price.
+
+The "matrix" comes from the practice of organizing comparable bonds into a grid by credit rating and maturity, and reading off the appropriate yield for any combination. A 7-year A-rated industrial bond can be priced using yields observed on similar 7-year A-rated industrial bonds that traded recently.
+
+This approach is standard in corporate and municipal markets, and it is what produces the "indicative" prices quoted by dealers for less-liquid bonds. The limitation is that it assumes the proxy bonds are good comparables — which is sometimes true and sometimes not. Bonds from different industries within the same rating, or bonds with different optionality features, can trade at meaningfully different yields even when they look similar on a matrix.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **One equation runs everything.** $P = \sum C_t / (1+r)^t$ is the fundamental pricing equation. Every other formula in fixed income is a manipulation, derivative, or extension of this. When I got confused later in the curriculum, returning to this equation and asking "what cash flows? what discount rate?" was usually enough to clarify.
+
+2. **The inverse price-yield relationship is non-linear.** The relationship is convex — meaning bonds gain more on a yield drop than they lose on an equivalent yield rise. This convexity is structural and is one of the reasons bonds have favorable risk characteristics in a portfolio.
+
+3. **YTM is an estimate, not a guarantee.** It assumes reinvestment at the YTM rate, which rarely happens in practice. The realized return on a coupon bond will almost certainly differ from the YTM at purchase, sometimes by meaningful amounts.
+
+## My Take
+
+The thing I find most striking about bond pricing is how *complete* the analytical framework is, given how simple the underlying math is. You can take any bond, given its contract terms and a discount rate, and produce a price. Then, given a price, you can back out a yield. Then you can compare that yield to other bonds, to the risk-free curve, to your model of fair value, and form a view. Every step is grounded in the present-value equation.
+
+This is a cleaner analytical foundation than I see in any other part of finance. Equity valuation is much messier (DCF assumptions, terminal values, multiple discount rate components). FX has multiple competing frameworks. Even derivative pricing requires Black-Scholes-style assumptions that are known to be wrong. Bond pricing, for plain-vanilla bonds in non-stressed markets, is just present value done correctly.
+
+The tradeoff is that fixed income has to live with the cleanness of its math against the messiness of credit. The discount rate is in principle a single number; in practice it's a sum of risk-free rate, credit spread, liquidity premium, and adjustment terms, each of which can move independently and for different reasons. Most of the *interesting* work in fixed income is decomposing those components and forming views on them separately. That is the topic of the next chapters.

@@ -1,0 +1,204 @@
+---
+title: "4. The Risks I Take"
+subtitle: "Interest rate risk, duration, convexity, and credit risk"
+---
+
+## What "Risk" Means in Fixed Income
+
+When I say a bond is "risky," I have to be precise about which kind of risk I mean. Fixed income has several distinct risks that move independently and require different kinds of analysis:
+
+- **Interest rate risk** — the bond's price moves when discount rates change
+- **Credit risk** — the bond's cash flows might not arrive as contracted
+- **Reinvestment risk** — coupons may be reinvested at different rates than the YTM assumed
+- **Liquidity risk** — the bond may be difficult to sell at fair value when needed
+- **Inflation risk** — nominal cash flows lose real value if inflation runs higher than expected
+- **Currency risk** — for foreign-denominated bonds, FX movements affect the home-currency return
+
+For a US Treasury investor, almost all the risk is interest rate risk plus inflation risk. For a high-yield corporate bond investor, credit risk dominates. For an emerging-market local-currency bond investor, currency risk often dwarfs everything else. Understanding which risks are *actually present* in any specific bond — not just what the textbook says — is much of the analytical work in fixed income.
+
+This chapter focuses on the two largest categories: interest rate risk (formalized through duration and convexity) and credit risk. The other risks are real but tend to be more situational.
+
+## Interest Rate Risk and Duration
+
+The most-watched risk metric in fixed income is **duration**. The intuition: it measures how much a bond's price moves when interest rates move. A bond with high duration is highly sensitive to rate changes; a bond with low duration is less so.
+
+Duration has multiple definitions, all related but worth keeping straight:
+
+**Macaulay duration** is the weighted-average time until the bond's cash flows are received, where the weights are the present values of those cash flows divided by the bond's total price. Mathematically:
+
+$$
+D_{Mac} = \frac{\sum_{t=1}^N t \cdot \frac{C_t}{(1+r)^t}}{P}
+$$
+
+It is denominated in years and gives an intuitive answer to "how long is my money tied up, on a present-value-weighted basis?"
+
+**Modified duration** is Macaulay duration adjusted for the periodic compounding rate:
+
+$$
+D_{Mod} = \frac{D_{Mac}}{1+r}
+$$
+
+Modified duration is what's actually used in price-change calculations. It approximates the percentage price change for a small change in yield:
+
+$$
+\frac{\Delta P}{P} \approx -D_{Mod} \times \Delta y
+$$
+
+The negative sign captures the inverse price-yield relationship from the [pricing chapter](../02_pricing/pricing.qmd).
+
+::: {.practitioner-note}
+**A duration calculation, end to end**
+
+A 5-year, 5% coupon, $1,000 par bond, semi-annual coupons. Yield = 6%, so price = $957.35 (from the pricing chapter).
+
+Computing Macaulay duration in semi-annual periods:
+
+| Period (t, semi-annual) | Cash flow | PV at 3% | t × PV |
+|:---:|:---:|:---:|:---:|
+| 1 | 25 | 24.27 | 24.27 |
+| 2 | 25 | 23.56 | 47.13 |
+| 3 | 25 | 22.88 | 68.63 |
+| 4 | 25 | 22.21 | 88.85 |
+| 5 | 25 | 21.57 | 107.83 |
+| 6 | 25 | 20.94 | 125.62 |
+| 7 | 25 | 20.33 | 142.30 |
+| 8 | 25 | 19.74 | 157.91 |
+| 9 | 25 | 19.16 | 172.46 |
+| 10 | 1025 | 762.69 | 7626.92 |
+| **Total** | | **957.35** | **8561.91** |
+
+$D_{Mac}$ in semi-annual periods $= 8561.91 / 957.35 = 8.94$ periods.
+
+In years: $8.94 / 2 = 4.47$ years.
+
+Modified duration: $4.47 / (1 + 0.03) = 4.34$ years.
+
+Now apply to a yield change. If yields rise from 6% to 6.5% (a 50bp move), the predicted price change is:
+
+$$
+\frac{\Delta P}{P} \approx -4.34 \times 0.005 = -2.17\%
+$$
+
+Predicted new price: $957.35 \times (1 - 0.0217) = 936.58$.
+
+The actual price at 6.5% yield (computed from the pricing equation) is $936.83. The duration approximation is accurate to about 25 cents — within 0.03%. This precision is typical for small yield changes; for larger moves, convexity correction becomes important.
+:::
+
+## What Determines Duration
+
+Several factors affect a bond's duration, and the relationships are intuitive once you see them:
+
+**Maturity**: longer maturity means higher duration. A 30-year bond has higher duration than a 5-year bond, all else equal. The longer the schedule, the more present-value weight is concentrated in distant cash flows.
+
+**Coupon rate**: lower coupon means higher duration. A zero-coupon bond has duration exactly equal to its maturity (because there's only one cash flow, at the end). A high-coupon bond returns more cash earlier, lowering the weighted-average time to cash flow.
+
+**Yield level**: higher yields produce slightly lower durations. As yields rise, distant cash flows are discounted more heavily, reducing their weight in the present-value calculation.
+
+The first two are the practically important ones. A 10-year zero-coupon bond has duration of 10 years and is highly rate-sensitive. A 10-year 8% coupon bond might have duration of 7 years and is less rate-sensitive. The same maturity, very different interest rate exposure.
+
+## Convexity
+
+Duration is a *linear* approximation of the price-yield relationship. As I noted in the [pricing chapter](../02_pricing/pricing.qmd), the actual relationship is non-linear — it curves. Duration captures the slope; **convexity** captures the curvature.
+
+The convexity-adjusted price-change formula:
+
+$$
+\frac{\Delta P}{P} \approx -D_{Mod} \times \Delta y + \frac{1}{2} \times C \times (\Delta y)^2
+$$
+
+where $C$ is the convexity. The convexity term is always positive for plain bonds, which means it always *adds* to returns relative to the duration approximation alone — gains are larger than duration predicts on rate drops, and losses are smaller than duration predicts on rate rises.
+
+::: {.practitioner-note}
+**Convexity in action — large yield moves**
+
+For our 5-year bond, the convexity is approximately 23 (in semi-annual terms). For a 200bp yield rise from 6% to 8%:
+
+Duration-only prediction: $-4.34 \times 0.02 = -8.68\%$. Predicted new price: $957.35 \times 0.9132 = 874.20$.
+
+Adding convexity: $-4.34 \times 0.02 + 0.5 \times 23 \times (0.02)^2 = -8.68\% + 0.46\% = -8.22\%$. Predicted price: $957.35 \times 0.9178 = 878.65$.
+
+Actual price at 8% yield: $878.34. The convexity-adjusted prediction is within 30 cents; the duration-only prediction is off by $4.
+
+For long-duration bonds and large yield moves, the convexity correction can be much larger. A 30-year bond facing a 200bp move would have a duration error of several percentage points without convexity correction.
+:::
+
+The intuition for why convexity is always positive: the price-yield curve bends *upward* (toward higher prices). For a given yield change, the actual price ends up *higher* than the linear duration line predicts — whether yields go up or down. This is why a positive-convexity position is structurally favorable: it provides asymmetric returns that benefit from volatility in yields.
+
+::: {.misconception}
+**Convexity is not free**
+
+The asymmetric benefit of positive convexity sounds like a free lunch — gains larger than predicted on the way down, losses smaller than predicted on the way up. But there is no free lunch.
+
+The compensation for convexity is built into the bond's yield. A bond with high convexity (long-duration zero-coupon, for example) trades at a slightly lower yield than a comparable bond with lower convexity, all else equal. The market is pricing in the convexity benefit.
+
+The same goes for negative-convexity instruments. Callable bonds, MBS, and certain structured products can have *negative* convexity — meaning the price-yield curve bends downward over part of its range. These instruments compensate for the unfavorable shape with higher yields. Investors who own negative-convexity instruments are being paid for taking on a worse asymmetric profile.
+
+Recognizing convexity as a tradeable property of a bond — priced into the yield, not given away free — is one of the more important conceptual moves in fixed income.
+:::
+
+## Credit Risk
+
+Credit risk is the risk that the bond's contractual cash flows do not arrive as promised. The issuer might default outright, restructure the debt at a lower face value, or simply miss a payment. For US Treasuries, this risk is essentially zero. For corporate bonds, it's substantial. For lower-quality corporate bonds, it dominates the analysis.
+
+Credit risk has two components worth distinguishing:
+
+**Probability of default**: the likelihood that the issuer fails to make a contracted payment.
+
+**Loss given default (LGD)**: the percentage of par that is lost in the event of default. Or equivalently, **recovery rate** = 1 − LGD.
+
+The expected credit loss on a bond, per period, is approximately:
+
+$$
+\text{Expected Loss} = \text{PD} \times \text{LGD}
+$$
+
+Investment-grade corporate bonds have annual default probabilities below 0.5%, with recoveries around 40-50% (for senior unsecured bonds). High-yield bonds have annual default probabilities of 3-5% in normal times (much higher in crises), with similar or lower recoveries.
+
+The credit spread (covered in the [previous chapter](../03_yields_and_curves/yields_and_curves.qmd)) compensates investors for taking this risk. The spread should at minimum equal the expected loss; in practice it is wider because investors demand additional compensation for the uncertainty around the loss estimate (the "credit risk premium").
+
+::: {.practitioner-note}
+**Decomposing a credit spread**
+
+A 5-year BBB-rated corporate bond trades at a 150bp spread over the equivalent-maturity Treasury. What are investors being compensated for?
+
+A reasonable decomposition:
+
+- **Expected loss component**: BBB-rated bonds have historically had ~0.3% annual default probability with ~40% recovery. Annual expected loss ≈ 0.3% × 60% = 18 basis points.
+- **Credit risk premium**: investors demand additional yield for taking credit risk that is uncertain. Historically this has been roughly equal to the expected loss component for investment-grade bonds — another 20-30bp.
+- **Liquidity premium**: corporate bonds are less liquid than Treasuries; investors require compensation. This is typically 30-50bp for investment-grade.
+- **Tax differential**: in the US, Treasury interest is exempt from state and local income tax; corporate interest is not. For investors in high-tax states, this adds 20-30bp to the spread requirement.
+
+Rough total: 90-130bp of "fundamental" spread justification, with the actual 150bp leaving a small premium that could be interpreted as compensation for unmeasured risks or as evidence that the bond is slightly cheap.
+
+This kind of decomposition — separating spread into its components — is the foundation of corporate credit analysis. When spreads widen during stress, the question becomes: is the widening driven by higher expected loss, higher risk premium, or compressed liquidity? Each implies a different trade.
+:::
+
+## Credit Ratings
+
+The shorthand for credit risk is the credit rating, assigned by rating agencies (Moody's, S&P, Fitch). Investment grade is BBB- (S&P/Fitch) or Baa3 (Moody's) and higher; below that is high yield (or "junk"). The most important thresholds are:
+
+- **AAA / Aaa**: nearly default-free; reserved for the very highest-quality issuers
+- **AA / Aa**: very strong; large stable corporates and sovereign issuers
+- **A**: strong; standard for major investment-grade corporates
+- **BBB / Baa**: lowest investment grade; the boundary at which many institutional investors have to sell
+- **BB / Ba and below**: high yield; meaningful default risk
+
+The "BBB-/Baa3 cliff" is a real institutional phenomenon. Many pension funds and insurance companies have mandates that prohibit holding non-investment-grade bonds. When a BBB-rated company is downgraded to BB ("falls off the cliff"), forced selling by these investors can cause large price drops. The 2020 stress in airline and energy bonds was driven partly by this dynamic — companies on the BBB-/BB borderline saw mass selling pressure when their ratings were under review.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **Duration is the key risk metric.** It compresses interest rate risk into a single number, and the price-change formula based on it is accurate enough for most analytical purposes. Higher duration = higher rate sensitivity = larger price moves for a given rate change.
+
+2. **Convexity is not free.** Positive convexity is favorable but priced into the yield; negative convexity (callable bonds, MBS) compensates investors with higher yields. Treating convexity as "bonus" return ignores that the market has priced it.
+
+3. **Credit risk has two components.** Probability of default and loss given default. Reading credit spreads correctly means understanding both — and recognizing that the spread also includes risk premium and liquidity components beyond the expected loss.
+
+## My Take
+
+What I find most striking about fixed income risk, having worked through it carefully, is how *quantifiable* it is compared to the risk in other asset classes. Equity risk is often described qualitatively ("the company is risky"); bond risk can be measured with reasonable precision (this duration, this credit spread, this expected loss). The math doesn't make the risk go away, but it forces analysts to be specific about what they're worried about.
+
+This precision has a downside, though: it can create false confidence. Duration tells you what happens to the price for a small parallel shift in the yield curve. It doesn't tell you what happens for a large move (where convexity matters), or for a non-parallel shift (where curve risk matters), or for a stress event where credit and liquidity risks emerge simultaneously. The 2008 crisis demonstrated that bonds rated AAA could lose half their value in months — a result that no duration or default-rate analysis would have predicted.
+
+The discipline I am trying to keep is to use the quantitative tools as starting points, not endings. Duration tells me my interest-rate exposure under normal conditions. The historical default probability tells me the central case for credit losses. Both should then be stress-tested against scenarios where the assumptions might fail. The math is right; the assumptions can be wrong; and when they fail, they tend to fail correlated across all the risk dimensions at once. This is the lesson the 2008 securitization market would teach me when I got to it in the [next chapters](../06_beyond_plain_bonds/beyond_plain_bonds.qmd).

@@ -1,0 +1,48 @@
+---
+title: "Derivatives"
+subtitle: "Forwards, futures, swaps, options, and the engineering of risk"
+---
+
+::: {.page-meta}
+Section 03 · Complete
+:::
+
+## Why I Worked on This Subject
+
+::: {.section-overview}
+For a long time, derivatives were the part of finance I was most reluctant to read about. The vocabulary alone — "notional," "convexity," "delta-hedged," "implied volatility surface" — sounded like a wall designed to keep outsiders out. The popular accounts I had read mostly framed derivatives as either weapons of mass destruction (after 2008) or as casino chips for hedge funds. Neither was a serious description.
+
+What I came to understand is that derivatives are best thought of as the *plumbing* of modern finance. They are the instruments that let market participants take a risk they want and give away one they don't. A wheat farmer who locks in a sale price six months ahead is using a derivative. A pension fund that wants equity returns without the full drawdown risk is using a derivative. A bank that wants exposure to corporate credit without buying every single bond is using a derivative. Once I started seeing them this way — as engineering tools rather than speculation tools — the rest of the curriculum became much easier to read.
+:::
+
+## The Core Idea
+
+Every derivative is a contract whose value depends on something else. That "something else" is called the underlying — a stock, a bond, an interest rate, a commodity, a currency, an index, even another derivative. The derivative itself does not have intrinsic value in the way a share of stock does; its value is entirely a function of what the underlying does and what the contract specifies.
+
+::: {.big-question}
+The value of a derivative is derived from the value of an underlying.
+:::
+
+This single sentence is the reason the whole field has the name it does, and it is the reason almost every pricing argument reduces to the same logic: if I can replicate the derivative's payoff using the underlying and cash, then the derivative must cost the same as the replicating portfolio. Otherwise there is an arbitrage. Almost all of derivative pricing is variations on that one argument.
+
+## How This Section Is Organized
+
+I worked through derivatives in order of complexity, from the cleanest contracts to the most engineered.
+
+::: {.page-map}
+#### Pages in this section
+
+1. [**Foundations**](./01_foundations/foundations.qmd) — What a derivative is, and the two ideas — replication and no-arbitrage — that drive almost every pricing result in the field
+2. [**Forwards and Futures**](./02_forwards_and_futures/forwards_and_futures.qmd) — The simplest derivatives. Linear payoffs, the cost-of-carry formula, and why exchange-traded futures look so different from OTC forwards in practice
+3. [**Options**](./03_options/options.qmd) — Where convexity enters. Calls, puts, pricing models, the Greeks, and how option strategies are constructed. This is the longest section
+4. [**Swaps**](./04_swaps/swaps.qmd) — Interest rate swaps, currency swaps, and credit default swaps. The instruments most people don't see but most of the financial system runs on
+5. [**Structured Products**](./05_structured_products/structured_products.qmd) — How the building blocks above are combined into engineered payoffs sold to specific investor needs
+6. [**Hedging Applications**](./06_hedging_applications/hedging_applications.qmd) — How real institutions actually use derivatives: corporate hedgers, asset managers, dealers, and the kinds of risks they are trying to neutralize
+7. [**Market View**](./07_market_view/market_view.qmd) — My ongoing analysis of derivatives markets
+:::
+
+## Where to Start
+
+Front to back. The arguments build on each other in a way that is unusually strict — the no-arbitrage logic introduced in foundations is the same logic used in every section after it, and skipping it makes the rest read like memorization.
+
+If you only have time for one section, [Options](./03_options/options.qmd) is the one I would point to. It is the section where the math is most rewarding and the intuition is hardest to come by from outside.

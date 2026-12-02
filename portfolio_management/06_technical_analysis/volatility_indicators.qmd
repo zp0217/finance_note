@@ -1,0 +1,144 @@
+---
+title: "Volatility Indicators"
+subtitle: "Bollinger Bands, ATR, and the statistics underneath"
+---
+
+## What Volatility Indicators Are For
+
+Volatility indicators don't try to predict price direction. They measure *how much* prices have been moving — the dispersion of recent returns around the trend. This information has several uses:
+
+- **Position sizing**: traders size positions partly based on volatility, taking smaller positions in volatile names and larger ones in stable names
+- **Stop placement**: stop-loss levels are often set as a multiple of recent volatility, so the stop is wide enough to avoid noise but tight enough to limit losses
+- **Mean-reversion signals**: prices that move many standard deviations away from their average tend to revert (when not in a trend)
+- **Regime identification**: rising volatility often signals a regime change in markets
+
+The two most-watched volatility indicators are Bollinger Bands and ATR.
+
+## Bollinger Bands
+
+**Bollinger Bands**, developed by John Bollinger in the 1980s, are the most widely-watched volatility indicator in equity markets. The construction is simple:
+
+- **Middle band**: 20-period simple moving average of closing prices
+- **Upper band**: middle band + (2 × standard deviation of last 20 closes)
+- **Lower band**: middle band − (2 × standard deviation of last 20 closes)
+
+The bands form a corridor around the price. The width of the corridor expands when volatility rises (the standard deviation of recent returns is large) and contracts when volatility falls.
+
+The standard interpretations:
+
+- **Price touches upper band** → moved 2 standard deviations above 20-day average → "overbought" candidate
+- **Price touches lower band** → moved 2 standard deviations below 20-day average → "oversold" candidate
+- **Bands narrow** ("squeeze") → volatility has been compressed → often precedes a large move (direction unspecified)
+- **Bands widen** ("expansion") → volatility regime has shifted higher → trend may be developing
+
+::: {.practitioner-note}
+**A Bollinger Band calculation**
+
+Last 20 daily closing prices for a stock:
+98, 99, 100, 101, 102, 100, 98, 100, 102, 104, 103, 105, 104, 106, 105, 107, 108, 109, 110, 112
+
+Mean: (98 + 99 + ... + 112) / 20 = 103.65 (the middle band)
+
+Standard deviation: $\sqrt{\frac{1}{20}\sum(p_i - 103.65)^2}$ 
+
+Computing the deviations: variance = roughly 18.3, so standard deviation ≈ 4.28
+
+Upper band = 103.65 + 2 × 4.28 = 112.21
+Lower band = 103.65 − 2 × 4.28 = 95.09
+
+If today's price is 113, it has just exceeded the upper band — meaning today's price is more than 2 standard deviations above the recent 20-day average. In a normal distribution, this would happen only ~2.5% of the time, suggesting the move is statistically extreme.
+
+The Bollinger interpretation: this is "overbought" relative to recent dispersion. Mean reversion is more likely than continued upward acceleration — *if* the market is in a non-trending regime. In a strong uptrend, the price can ride the upper band for many sessions; the indicator's signal is regime-dependent.
+:::
+
+## What 2 Standard Deviations Actually Means
+
+Bollinger's choice of 2 standard deviations as the band width comes from a statistical property of normal distributions: roughly 95% of observations fall within 2 standard deviations of the mean. When the band width is set at 2 standard deviations, the price should fall outside the bands only about 5% of the time, by random chance.
+
+The empirical reality is somewhat different. Stock returns are not exactly normal — they're typically fat-tailed (excess kurtosis). The price falls outside the 2-σ Bollinger Bands more often than 5% of the time in practice — often closer to 7-10% of observations.
+
+This is consistent with what we know about return distributions in general: large moves happen more often than normal-distribution math would suggest. Bollinger Bands assume normality but operate in a non-normal world. The signal value of "outside the bands" is real but smaller than the textbook 5% would imply.
+
+::: {.misconception}
+**Bollinger Bands aren't really 95% confidence intervals**
+
+A common framing of Bollinger Bands is that they represent a 95% confidence interval — prices "should" stay inside 95% of the time. This is half-true.
+
+The math behind 2 standard deviations does correspond to 95% probability *under the assumption of normal distribution*. But returns aren't normal — they have fat tails. So actual prices fall outside the bands more often than 5%.
+
+More importantly, the standard deviation in Bollinger Bands is computed from recent data. If the recent data was unusually quiet, the bands will be too tight to capture realistic moves. If the recent data was unusually volatile, the bands will be too wide. The bands always lag the actual volatility regime, and they update as conditions change.
+
+The honest framing is: Bollinger Bands are a *relative* measure of price extension, not an absolute statistical confidence interval. They tell you whether the current price is high or low compared to recent volatility-adjusted norms. Treating them as fixed statistical thresholds overstates their precision.
+:::
+
+## Bollinger Squeeze
+
+Beyond the absolute price/band relationship, traders watch the *width* of Bollinger Bands as an indicator of volatility regime. When the bands narrow significantly (a "squeeze"), it indicates compressed recent volatility — the stock has been moving in a tight range.
+
+Compressed volatility tends to be temporary. After extended periods of low volatility, eventual breakouts are often large. The trader's interpretation: a Bollinger squeeze indicates that *something* is about to happen. The squeeze itself doesn't reveal direction, only that a move is becoming more likely.
+
+This is one of the more empirically-supported aspects of Bollinger Bands. The clustering of volatility — periods of low volatility tending to precede high-volatility breakouts — is a well-documented statistical property of equity returns. The Bollinger squeeze captures this pattern.
+
+The trade implementation: traders watch for a squeeze, then position to profit from a breakout in either direction (using straddles, or directional positions confirmed by other signals). The strategy is structurally long volatility — it benefits from large moves in either direction and loses if the squeeze persists.
+
+## Average True Range (ATR)
+
+The other major volatility indicator is **Average True Range** (ATR), developed by Welles Wilder (the same person who developed RSI). ATR measures the average price range over a recent period, including gaps between trading sessions.
+
+The "true range" for a single period is the largest of:
+
+- The current period's high minus low
+- The absolute value of the current high minus the previous close
+- The absolute value of the current low minus the previous close
+
+The second and third items capture overnight gaps that the simple high-low range would miss. The ATR is then the moving average (typically 14-period) of these true ranges.
+
+Unlike Bollinger Bands, ATR doesn't attempt to identify trading signals directly. Its primary use is in *position sizing* and *stop placement*.
+
+::: {.practitioner-note}
+**Using ATR for stop placement**
+
+A stock has a 14-day ATR of $2.50. This means the stock typically moves about $2.50 from low to high each day, including overnight gaps.
+
+A trader buys the stock at $100 and wants to set a stop-loss at a level that won't be triggered by ordinary daily noise but will limit losses if the stock truly falls.
+
+A common rule: set the stop at 2-3 ATRs below the entry. Using 2 ATRs:
+
+Stop = $100 − 2 × $2.50 = $95
+
+The trader's maximum loss is now defined: $5 per share, or 5% of the entry price.
+
+Now consider position sizing. If the trader is willing to risk 1% of their account on this trade ($1,000 on a $100,000 account), the position size should be:
+
+Shares = Risk dollars / Per-share risk = $1,000 / $5 = 200 shares
+
+The trader buys 200 shares. If stopped out, they lose $1,000 (1% of account). If the stock runs to $120, they make 20 × 200 = $4,000.
+
+ATR-based position sizing is the foundation of disciplined risk management for systematic traders. It scales position size inversely with volatility — taking smaller positions in volatile names and larger ones in stable names — so that the dollar risk per trade is constant regardless of which security is being traded.
+:::
+
+## Why Volatility Indicators Are Different from Direction Indicators
+
+The most important conceptual point: volatility indicators don't pretend to predict direction. RSI tells you whether moves have been up or down recently. Bollinger Bands and ATR tell you only how *large* the moves have been, regardless of direction.
+
+This makes volatility indicators uniquely useful for *risk management* applications. Whether you're long or short the stock, the size of recent moves tells you something about the appropriate position size and stop levels. Direction-agnostic information is what you need for position sizing, even when your direction is determined by other (fundamental or technical) analysis.
+
+Volatility indicators also help identify *regime changes*. A stock whose ATR has been rising for several weeks is in a different volatility regime than one whose ATR has been declining — and the appropriate position size, stop level, and even strategy may need to differ accordingly. Recognizing volatility regime changes is one of the more useful applications of these indicators.
+
+## What I Took Away From This Page
+
+Three things stuck with me:
+
+1. **Bollinger Bands are relative dispersion measures, not absolute statistical thresholds.** The bands update with recent volatility, so they always reflect a relative measure of how stretched the current price is compared to recent norms. The "95% confidence interval" interpretation is misleading.
+
+2. **Bollinger squeezes capture a real statistical pattern.** Extended low-volatility periods tend to be followed by high-volatility breakouts. This is the volatility-clustering phenomenon, and Bollinger squeezes are one way to observe it. The squeeze signals that a move is becoming more likely, not which direction.
+
+3. **ATR is for risk management, not market timing.** It tells you the typical size of recent moves and is most useful for position sizing and stop placement. It doesn't generate trading signals on its own.
+
+## My Take
+
+Volatility indicators are the technical tools I find most defensible. Unlike trend or momentum indicators, they don't claim to predict direction — they only describe the *scale* of recent moves. That description is genuinely useful information for risk management, even for an analyst who is fundamentally-driven and skeptical of pattern-based trading.
+
+The Bollinger Band framework, in particular, is statistically grounded in a way that most technical indicators aren't. The math is straightforward (mean and standard deviation of recent prices), the interpretation is direct (current price vs. recent dispersion), and the limitations are clear (assumes normality, which doesn't quite hold). This kind of transparency makes the indicator easier to use intelligently — you can correct for its known biases rather than treating it as a black box.
+
+The discipline I'm trying to keep with these indicators is to use them as *risk inputs* rather than *trade triggers*. When considering a position, I want to know how volatile the stock has been recently (ATR), where the price sits in the recent dispersion (Bollinger), and what that implies for sizing and stops. The directional decision comes from elsewhere. Used this way, volatility indicators add real value to a risk-management process. Used as standalone trading signals, they're as unreliable as any other technical indicator.

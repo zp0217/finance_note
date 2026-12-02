@@ -1,0 +1,156 @@
+---
+title: "Momentum Indicators"
+subtitle: "RSI, Stochastic, and what 'overbought' actually means"
+---
+
+## What Momentum Indicators Are Trying to Capture
+
+Trend indicators measure direction. **Momentum indicators** measure *speed and acceleration* — how forcefully prices have been moving and whether that force is rising or falling. The key intuition: a price that has risen rapidly might continue rising, but it has also "spent" some of its upward energy, and at extreme levels it becomes more likely to reverse.
+
+This is a different claim from trend-following. Trend-followers buy after prices have moved up, expecting more of the same. Momentum oscillators identify when prices have moved *too far*, *too fast* — and signal an increased probability of mean reversion.
+
+Both views can be correct simultaneously, just over different time scales. Long-term momentum (6-12 months) tends to persist (the **momentum factor** from the [factor investing](../05_factor_investing/factor_investing.qmd) chapter). Short-term momentum (days to weeks) tends to mean-revert. Momentum oscillators primarily target the second kind of pattern.
+
+This page covers the two most-watched momentum oscillators: RSI and Stochastic.
+
+## Relative Strength Index (RSI)
+
+The **RSI** was developed by J. Welles Wilder in the 1970s and remains one of the most widely-watched technical indicators. It quantifies the magnitude of recent gains relative to the magnitude of recent losses, on a 0-to-100 scale.
+
+The construction:
+
+1. For the last 14 periods, separate up-moves (positive returns) from down-moves (negative returns)
+2. Compute the average gain (sum of up-moves / 14) and average loss (sum of absolute down-moves / 14)
+3. Compute relative strength: $RS = \text{Average Gain} / \text{Average Loss}$
+4. Compute RSI: $RSI = 100 - \frac{100}{1 + RS}$
+
+The result is a number between 0 and 100:
+
+- RSI = 100 means all 14 periods were up-moves (theoretical extreme)
+- RSI = 0 means all 14 periods were down-moves (theoretical extreme)
+- RSI = 50 means up-moves and down-moves balance
+
+The standard interpretation:
+
+- **RSI > 70**: "overbought" — price has been rising rapidly; mean reversion increasingly likely
+- **RSI < 30**: "oversold" — price has been falling rapidly; mean reversion increasingly likely
+- **Bullish divergence**: price makes a new low but RSI does not → downtrend may be weakening
+- **Bearish divergence**: price makes a new high but RSI does not → uptrend may be weakening
+
+::: {.practitioner-note}
+**An RSI calculation**
+
+Last 14 days of price changes:
++1.2, -0.5, +0.8, +0.3, -0.7, +1.5, +0.4, -0.3, +0.6, +0.9, +1.1, -0.4, +0.7, +0.5
+
+Up-moves: 1.2, 0.8, 0.3, 1.5, 0.4, 0.6, 0.9, 1.1, 0.7, 0.5 (10 days)
+Down-moves: 0.5, 0.7, 0.3, 0.4 (4 days)
+
+Sum of up-moves: 7.0. Average gain: 7.0 / 14 = 0.50
+Sum of down-moves: 1.9. Average loss: 1.9 / 14 = 0.136
+
+$$RS = 0.50 / 0.136 = 3.68$$
+$$RSI = 100 - \frac{100}{1 + 3.68} = 100 - 21.4 = 78.6$$
+
+RSI of 78.6 — well into "overbought" territory. The recent price action has been heavily skewed toward gains, with up-moves outnumbering down-moves and being larger on average. The mean-reversion interpretation: this rate of advance is unsustainable, and a pullback is increasingly probable.
+
+The technical trader's response might be: take partial profits on long positions, tighten stops, or consider initiating short positions. Whether this RSI signal actually predicts a near-term decline is empirically modest — but the signal is widely watched, so price action around RSI = 70 thresholds can be reflexive.
+:::
+
+## What "Overbought" Doesn't Mean
+
+The most common misinterpretation of RSI is reading "overbought" as a direct sell signal. This is wrong in important ways.
+
+In a strong uptrend, RSI can stay above 70 for weeks or months. The 2020-2021 cryptocurrency rallies, the 2023-2024 NVIDIA run, the late-1990s tech boom — all had extended periods where RSI stayed in nominally "overbought" territory while prices continued rising. Selling at every RSI > 70 reading would have produced terrible performance during these periods.
+
+The more sophisticated interpretation is:
+
+- In a *trending* market, RSI extremes don't reliably predict reversals. The trend can persist with RSI elevated for long periods.
+- In a *ranging* market, RSI extremes are more useful as mean-reversion signals.
+- *Divergences* (price making new highs while RSI doesn't) are more reliable signals of trend exhaustion than absolute RSI levels.
+
+This regime-dependence is the key to using momentum indicators correctly. In a strong trend, RSI should be ignored or used only at extreme readings (above 80 or below 20). In a range, the standard 70/30 thresholds are more meaningful.
+
+::: {.misconception}
+**RSI doesn't predict crashes — it just measures recent moves**
+
+A common pattern: a stock has been rising rapidly for weeks, RSI hits 80, financial commentators describe it as "extremely overbought," and retail traders position for a reversal. Then the stock continues to rise for several more weeks before any meaningful pullback.
+
+The error is treating RSI as a predictive indicator when it's actually a *descriptive* one. RSI = 80 tells you that recent up-moves have been large relative to recent down-moves. It does not tell you that this pattern will end — only that it has been the pattern.
+
+In strongly-trending markets, "overbought" conditions persist precisely because the underlying buying pressure is real and ongoing. The same conditions that produce high RSI also produce continued price advances. Mean reversion only happens when the underlying buying pressure exhausts itself, and RSI doesn't measure that.
+
+This is why standalone RSI signals have weak empirical performance. RSI combined with other indicators (volume divergence, fundamental valuation extremes, regime context) can be more useful — but as a single trigger for trades, it produces too many false signals in trending markets to be a reliable strategy.
+:::
+
+## Stochastic Oscillator
+
+The **Stochastic** is similar in spirit to RSI but constructed differently. It measures where the current closing price sits within the trading range of the past N periods.
+
+The construction:
+
+$$
+\%K = \frac{\text{Close} - \text{Low}_{N}}{\text{High}_{N} - \text{Low}_{N}} \times 100
+$$
+
+where $\text{Low}_N$ and $\text{High}_N$ are the lowest low and highest high over the past N periods (typically 14).
+
+A second line, $\%D$, is the 3-period moving average of $\%K$, smoothing out the noise.
+
+Interpretation parallels RSI:
+
+- $\%K > 80$: closing in the upper portion of recent range → overbought
+- $\%K < 20$: closing in the lower portion of recent range → oversold
+- $\%K$ crosses above $\%D$: bullish momentum
+- $\%K$ crosses below $\%D$: bearish momentum
+
+Stochastic and RSI usually move similarly. The differences:
+
+- Stochastic uses high/low/close while RSI uses only close-to-close changes. So Stochastic responds more to intraday volatility.
+- Stochastic is more sensitive to short-term reversals; RSI is somewhat smoother.
+
+In practice, traders often use both indicators together, looking for confirmation when both agree on a signal.
+
+## Divergences
+
+The most subtle and arguably most useful signal from momentum indicators is **divergence** — when price action and the indicator move in opposite directions.
+
+**Bullish divergence**: price makes a lower low, but the indicator (RSI or Stochastic) makes a *higher* low. This suggests the downward momentum is weakening even as price continues lower — a potential precursor to a reversal upward.
+
+**Bearish divergence**: price makes a higher high, but the indicator makes a *lower* high. This suggests upward momentum is weakening even as price continues higher — a potential precursor to a reversal downward.
+
+Divergences are widely viewed as more reliable than absolute level signals because they capture *the rate of change* of the price moves, not just their direction. A new high made on declining momentum is a different pattern than a new high made on rising momentum.
+
+::: {.practitioner-note}
+**Bearish divergence example**
+
+A stock makes the following pattern:
+
+- Mid-month: hits new high of $150, RSI = 78
+- End of month: hits higher new high of $155, RSI = 73
+- Next month: hits even higher new high of $160, RSI = 70
+
+The price is making higher highs, but each new high is being made on a *lower* RSI reading. The market is rising more slowly with each move. This is bearish divergence.
+
+The interpretation is that buying pressure is weakening even as new highs are being made. The strong hands (institutional buyers) may be distributing while retail momentum traders chase higher prices. Eventually, the buying exhausts itself and the stock reverses.
+
+In practice, divergences often play out over longer timeframes than expected. A bearish divergence on the daily chart might take 2-4 weeks to resolve into an actual decline. Traders who short on the first divergence signal often face significant adverse moves before the eventual reversal arrives.
+:::
+
+## What I Took Away From This Page
+
+Three things stuck with me:
+
+1. **Momentum oscillators measure recent move characteristics, not future direction.** RSI and Stochastic compress recent price action into a single number indicating how stretched recent moves have been. They're descriptive, not predictive.
+
+2. **"Overbought" only matters in ranging markets.** In strong trends, oscillators stay extended for long periods without reversing. The standard thresholds (70/30 for RSI, 80/20 for Stochastic) only have signal value in non-trending environments.
+
+3. **Divergences are more useful than absolute levels.** When price and indicator move in opposite directions, the rate-of-change information often is more reliable than the level information. But divergences typically take longer to play out than expected.
+
+## My Take
+
+What I find most useful about working through momentum indicators is the recognition that they answer a specific, narrow question — *how stretched is recent price action?* — and only that question. They don't tell you whether the underlying trend has reversed, whether the stock is fairly valued, or what the next move will be.
+
+For my own use, momentum oscillators are most valuable as *risk indicators* rather than entry signals. If I'm fundamentally bullish on a stock and notice that RSI has reached 85 with bearish divergence developing, that's information about the *short-term setup*. It doesn't change my long-term thesis, but it might suggest waiting for a pullback before adding exposure rather than chasing the current price.
+
+This is the modest use of these indicators that I think is defensible. They are not signals for systematic trades. They are auxiliary information that helps calibrate timing and sizing decisions when combined with fundamental analysis. Treating them as more than that — as the basis for a trading system — generally produces disappointing results, because the signal-to-noise ratio in any single indicator is too low to be a reliable foundation.

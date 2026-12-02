@@ -1,0 +1,123 @@
+---
+title: "5. How the Market Actually Works"
+subtitle: "Issuance, trading, primary vs. secondary markets, repo, and who buys what"
+---
+
+## Why Market Structure Matters
+
+The pricing and risk frameworks from earlier chapters tell you what a bond is *worth*. They don't tell you how the market actually delivers that value to participants — how bonds are issued, who buys them, how they trade, and how the financial plumbing supports the whole edifice. These are not mere operational details. The structure of bond markets shapes who can participate, who has informational advantages, and where the systemic risks live.
+
+This chapter covers the major structural features of fixed income markets: primary issuance, secondary trading, the dealer-driven OTC structure, repo markets, and the major participants. Some of this is mechanical; some of it is consequential for how prices form and how stresses propagate.
+
+## Primary vs. Secondary Markets
+
+The **primary market** is where new bonds are issued and sold to initial buyers. The proceeds go to the issuer (the company or government raising capital). Primary issuance happens through several mechanisms:
+
+**Auctions** are the standard mechanism for sovereign debt. The US Treasury auctions Treasuries on a regular schedule — weekly for short-dated bills, monthly or quarterly for notes and bonds. Bidders submit bids specifying yield (for competitive bids) or simply quantity (for non-competitive bids). The Treasury accepts bids starting from the most aggressive (lowest yield) until the issue is filled. This is a transparent, market-clearing mechanism.
+
+**Underwriting** is the standard mechanism for corporate bonds. The issuer hires investment banks to manage the issuance. The banks "build a book" of investor demand, quote a price range, and adjust based on demand. On pricing day, the banks formally underwrite the bonds — agreeing to buy them from the issuer at a specified price — and immediately resell to the lined-up institutional buyers. The banks earn a fee (the "underwriting spread") for taking the risk between buying and reselling.
+
+**Private placements** are issuance directly to a small group of institutional buyers without a public offering. Used for niche issues, smaller companies, or when issuers want to avoid the disclosure requirements of public offerings.
+
+The **secondary market** is where bonds trade between investors after issuance. The original issuer is no longer involved. Secondary trading is what determines current market prices, yields, and spreads. It is also where most of the "interesting" market activity happens — primary issuance is calendar-driven and procedural, while secondary markets respond continuously to economic conditions, news, and investor positioning.
+
+## The OTC Structure
+
+Unlike equities, bonds rarely trade on centralized exchanges. The vast majority of bond trading happens **over-the-counter (OTC)**, meaning bilateral trades between institutional investors and dealer banks. There is no central order book. Prices are typically negotiated, often by phone or via electronic chat platforms.
+
+This structure has several consequences:
+
+**Dealers play a central role.** A small number of large banks act as market-makers in bonds, holding inventory and quoting two-sided prices to clients. The largest bond dealers (JPMorgan, Goldman, Citi, Bank of America, Morgan Stanley, etc.) handle most of the trading volume. They earn the bid-ask spread on each trade and profit (or lose) on the inventory they hold.
+
+**Pricing is less transparent.** A given bond may trade at slightly different prices for different investors at the same time. Best execution is harder to verify. Smaller investors generally pay wider spreads than large institutions because they have less leverage with dealers.
+
+**Liquidity varies dramatically by bond.** On-the-run Treasuries (the most recently issued in each maturity) have very tight bid-ask spreads — a few basis points. Off-the-run Treasuries have wider spreads. Corporate bonds, especially older issues from smaller issuers, can have spreads of 50-100 basis points or more, and may not trade for days at a time.
+
+::: {.misconception}
+**Bond markets are not "deeper" than equity markets in any useful sense**
+
+A common claim is that bond markets are "deeper" or "more liquid" than equity markets because of their massive notional size. This is misleading.
+
+By daily *trading volume*, equity markets are far more liquid than corporate bond markets. The S&P 500 trades roughly $250 billion in shares daily across all 500 stocks. The entire US corporate bond market — with thousands of separate issues — trades less than $40 billion daily, and most of that volume is concentrated in a small number of large benchmark issues.
+
+For the typical corporate bond, daily trading volume is essentially zero. A pension fund trying to sell $20 million of an off-the-run BBB-rated corporate bond may face days of negotiation and meaningful price concessions. The same fund could sell $20 million of any S&P 500 stock in seconds at posted prices.
+
+This matters for portfolio management. The illiquidity of individual corporate bonds means that bond fund managers face real liquidity constraints in stress scenarios. The 2020 March stress in corporate bond ETFs — where ETFs traded at substantial discounts to NAV — was a direct manifestation of this underlying illiquidity.
+:::
+
+## The Repo Market
+
+The single most important piece of fixed income market plumbing — and the least understood by outsiders — is the **repurchase agreement market**, or repo. Most of the financial system runs on repo, but it is invisible to retail investors.
+
+A **repo** is a sale of securities with a simultaneous agreement to repurchase them at a slightly higher price the next day (or week, or month). Functionally, it is a **secured loan** where the securities serve as collateral.
+
+The mechanics: a hedge fund needs to fund a $100 million Treasury position. It enters into a repo with a dealer:
+
+- The hedge fund "sells" the Treasuries to the dealer for $99 million (a small "haircut" against the $100M market value)
+- The hedge fund agrees to "repurchase" the Treasuries the next day for $99.01 million
+- The $0.01M difference is the implicit interest on the loan (annualized, this is the **repo rate**)
+
+The dealer has effectively lent $99M to the hedge fund, secured by the $100M of Treasuries. If the hedge fund defaults, the dealer keeps the Treasuries and is whole. If the hedge fund returns the cash on schedule, the dealer earns the small interest spread.
+
+This single mechanism allows enormous leverage in fixed income markets. A hedge fund with $5M of equity capital can buy $100M of Treasuries by repoing them out. The same Treasuries can be repoed multiple times through chains of intermediaries. Trillions of dollars of repo activity happens daily — the US repo market is roughly $5 trillion in size.
+
+## Why Repo Matters
+
+Repo is invisible plumbing, but it is consequential for several reasons:
+
+**It allows leveraged bond investing.** Without repo, it would be very expensive for hedge funds, banks, and other levered investors to maintain large bond positions. Repo allows them to fund those positions cheaply, with the cost being the repo rate (typically very close to the overnight risk-free rate).
+
+**It makes the bond market function.** Dealers fund their inventory through repo. The ability to finance positions cheaply is what allows them to make markets continuously. When repo markets dysfunction, dealers reduce inventory, bid-ask spreads widen, and overall market liquidity dries up.
+
+**It is a stress amplifier.** When repo "haircuts" rise (the dealer demands more collateral for the same loan amount), levered investors face margin calls. They must either post additional collateral or unwind positions. In stress scenarios, this can cause forced selling that further widens spreads — a self-reinforcing dynamic that has caused multiple bond market crises.
+
+The most famous example of repo dysfunction was the September 2019 "repo spike" in the US, when overnight repo rates suddenly jumped from around 2% to 10% briefly, before the Federal Reserve intervened with massive liquidity injections. The cause was a confluence of corporate tax payments, Treasury settlements, and reduced bank willingness to lend in repo, all hitting at once. The episode was a wake-up call about how fragile the modern repo market had become — and the Fed has since had to maintain a standing repo facility to prevent recurrences.
+
+::: {.practitioner-note}
+**A simplified repo arithmetic example**
+
+A hedge fund holds $50M of 10-year Treasuries (yielding 4%). It funds the position via overnight repo at 5% (rates have inverted; overnight rates exceed 10-year yields).
+
+The fund's daily interest income from the bonds: $50M × 4% / 365 = $5,479
+The fund's daily repo cost: $50M × 5% / 365 = $6,849
+
+Net daily P&L from carry: −$1,370 per day, or about $500K per year on $50M notional.
+
+This is **negative carry** — the fund is paying more to fund the position than it earns from holding it. Why hold the position at all? Because the fund expects price appreciation (yields to fall, prices to rise) to more than offset the negative carry. If 10-year yields fall by 50bp over a year, the bond's price gains roughly $50M × 8 (duration) × 0.5% = $2M, far exceeding the $500K of negative carry.
+
+The same fund in a normal positive-carry environment (10-year yields above overnight rates) would earn carry plus any price appreciation. The trade-off between carry and capital gains is one of the basic dimensions of bond positioning.
+:::
+
+## The Major Participants
+
+Bond markets have a different participant base than equity markets, and the differences matter for how prices form.
+
+**Central banks** are the largest participants in their own currencies' bond markets. The Federal Reserve holds roughly $5 trillion of Treasury securities. The European Central Bank, Bank of Japan, and Bank of England all hold massive sovereign debt portfolios accumulated through quantitative easing programs. Central bank buying or selling can move yields meaningfully in the short term and is a major analytical input for bond market participants.
+
+**Pension funds and insurance companies** are the largest private buyers of long-dated bonds. They hold bonds primarily for liability matching — their long-dated obligations require long-dated assets. This creates a structural source of demand for long bonds that is relatively price-insensitive.
+
+**Asset managers** (mutual funds, ETFs, separately managed accounts) hold bonds on behalf of retail and institutional clients. The largest fixed-income asset managers (PIMCO, BlackRock, Vanguard) manage trillions in bond assets. Their flows can drive secondary market prices, especially in corporate and emerging-market debt.
+
+**Banks** hold bonds in their treasury portfolios for liquidity and yield purposes. Banks are particularly important in short-dated and high-quality bonds — they are constrained by capital regulations from holding too many lower-rated or longer-dated bonds.
+
+**Hedge funds** are smaller in absolute size but punch above their weight in market influence. Levered hedge fund strategies (relative value, carry, basis trades) can produce outsized impact on price discovery, especially in less-liquid segments. They are also the participants most exposed to repo market dysfunction.
+
+**Corporate treasuries** hold short-dated bonds as cash management. They are price-sensitive on the short end of the curve.
+
+**Sovereign wealth funds** are large buyers of long-dated, high-quality bonds, often as part of reserve management. The PBOC (People's Bank of China), GIC (Singapore), Norway's NBIM, and the Saudi Arabian Monetary Authority all hold substantial Treasury portfolios.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **Bond markets are dealer-driven OTC markets, not exchange-driven.** This shapes everything — the lower transparency, the variable liquidity, the importance of dealer relationships. It also means that bond market structure is more vulnerable to dealer balance sheet constraints than equity markets are.
+
+2. **Repo is the invisible plumbing.** Most of the leverage in fixed income markets is funded through repo, and most of the systemic risks ultimately route through repo too. Understanding repo is necessary for understanding bond market crises.
+
+3. **Different participants have different price sensitivities.** Pension funds buy long bonds for liability matching with low price sensitivity. Hedge funds trade actively with high price sensitivity. Central banks buy for policy reasons that may have nothing to do with valuation. The price at any moment reflects the marginal balance of these very different demands.
+
+## My Take
+
+What I find most valuable about working through bond market structure is the way it changes how I read fixed income news. When I see a headline about Treasury yields rising 20 basis points, the question "why?" can have very different answers depending on which structural force is dominant — central bank policy expectations, pension fund duration changes, hedge fund de-risking, dealer inventory adjustments, or repo market stress. The same yield change can be a clear macro signal or a temporary technical artifact, and the structure of the market is what determines which.
+
+The other thing this chapter reinforces is how much of finance happens *between* the named participants — in the repo market, in dealer inventories, in cross-currency basis swaps. The retail-visible portion of bond markets (the daily yields published in newspapers) sits on top of an enormous edifice of institutional plumbing that most outsiders never see. Understanding that plumbing — even superficially — is what separates someone who can read a market story from someone who can interpret one. That's much of what I'm trying to develop, and the next chapter on securitization is where that institutional knowledge becomes most consequential.

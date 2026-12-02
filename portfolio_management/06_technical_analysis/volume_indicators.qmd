@@ -1,0 +1,155 @@
+---
+title: "Volume Indicators"
+subtitle: "OBV, volume profile, and why volume confirms price"
+---
+
+## Why Volume Matters
+
+Most technical indicators look only at price. **Volume indicators** add another dimension — *how many shares (or contracts) traded* during a given period. The implicit claim is that volume reveals information about the *conviction* behind a price move that price alone doesn't capture.
+
+A stock that rises 5% on heavy volume is doing something different from a stock that rises 5% on light volume. The first move involves many transactions, suggesting institutional buying or broad market participation. The second might be just a few buyers chasing a quiet name. The price change is identical; the underlying activity is not.
+
+This is the core intuition behind volume analysis. The basic principle is sometimes summarized as: *volume confirms price*. A trend supported by rising volume is more durable than a trend on declining volume. A reversal that occurs on high volume is more credible than one on low volume.
+
+This page covers the major volume indicators traders watch and the deeper question of when volume genuinely informs and when it's noise.
+
+## On-Balance Volume (OBV)
+
+**On-Balance Volume**, developed by Joseph Granville in the 1960s, is the simplest volume indicator. The construction:
+
+- If today's close > yesterday's close: add today's volume to OBV
+- If today's close < yesterday's close: subtract today's volume from OBV  
+- If today's close = yesterday's close: OBV unchanged
+
+OBV is therefore a running cumulative measure of volume on up days minus volume on down days. The absolute level of OBV doesn't matter — what matters is the *direction* of OBV and its relationship to the underlying price.
+
+The interpretations:
+
+- **OBV trending up while price trending up**: confirmation of uptrend
+- **OBV trending up while price flat or down**: bullish divergence (accumulation under the surface)
+- **OBV trending down while price trending up**: bearish divergence (distribution under the surface)
+- **OBV trending down while price trending down**: confirmation of downtrend
+
+The most-watched signal is divergence. When price reaches a new high but OBV doesn't, the implication is that the new high is being driven by a smaller share of buyers — buying participation is weakening even as price rises. Such divergences are seen as warning signs of potential trend exhaustion.
+
+::: {.practitioner-note}
+**An OBV calculation**
+
+10 days of closing prices and volumes:
+
+| Day | Close | Volume | Direction | OBV |
+|:---:|:---:|:---:|:---:|:---:|
+| 1 | 100 | 50,000 | start | 0 |
+| 2 | 102 | 60,000 | up | +60,000 |
+| 3 | 101 | 45,000 | down | +15,000 |
+| 4 | 103 | 70,000 | up | +85,000 |
+| 5 | 105 | 80,000 | up | +165,000 |
+| 6 | 104 | 55,000 | down | +110,000 |
+| 7 | 106 | 65,000 | up | +175,000 |
+| 8 | 107 | 60,000 | up | +235,000 |
+| 9 | 105 | 75,000 | down | +160,000 |
+| 10 | 108 | 50,000 | up | +210,000 |
+
+Notice Day 8 vs. Day 10: price hit 107 on Day 8 with OBV at 235,000. Price hit 108 on Day 10 (a higher high) but OBV is only at 210,000 (lower than Day 8).
+
+This is bearish divergence. Price made a new high, but the cumulative volume push behind it is weaker. The Day 9 down move was on heavy volume (75,000 — among the largest), suggesting active selling, while the Day 10 recovery was on lighter volume (50,000 — among the lightest). The buying that produced the new high lacks conviction.
+
+A trader watching for this pattern might tighten stops on long positions or reduce exposure. The divergence doesn't guarantee a decline — it just suggests the current uptrend has weak underlying support.
+:::
+
+## Volume Profile
+
+A more sophisticated volume tool is **volume profile** (sometimes called "volume by price"). Instead of plotting volume against time, volume profile plots volume *at each price level* over a chosen period.
+
+The result is a horizontal histogram showing how much trading occurred at each price. Some prices accumulate massive volume — these are levels where many transactions happened, meaning many participants believed those prices were "fair." Other prices have very little volume — they were transitioned through quickly without sustained trading.
+
+The interpretive vocabulary that traders use:
+
+**High Volume Node (HVN)**: a price level where significant volume traded. Often acts as a support or resistance level — when price returns to that level, many participants who traded there are now defending or capitulating their positions.
+
+**Low Volume Node (LVN)**: a price level where little volume traded. Prices tend to move through these levels quickly because there are few participants at those levels to provide resistance.
+
+**Point of Control (POC)**: the single price level with the highest volume during the period. Often a strong reference level for traders.
+
+**Value Area (VA)**: the range of prices containing 70% of the period's volume (analogous to one standard deviation of the volume distribution). Prices inside the value area are seen as "fair"; prices outside are seen as extended.
+
+::: {.practitioner-note}
+**Volume profile in practice**
+
+Imagine an S&P 500 e-mini futures contract that has been trading in a range of 5,000 to 5,200 for several weeks. The volume profile shows:
+
+- POC at 5,100: largest single-price volume
+- Value Area: 5,070 to 5,140 (70% of volume traded here)
+- High volume at 5,080-5,100: heavy accumulation
+- Low volume at 5,050-5,070: prices passed through quickly
+- Low volume at 5,160-5,180: prices passed through quickly
+
+A trader using this analysis would interpret 5,100 as the "true value" of recent trading. Moves below 5,070 or above 5,140 are extensions outside fair value. The low-volume zones at 5,050-5,070 and 5,160-5,180 are likely to be quickly traversed if breached — meaning if price falls below 5,070, it's likely to move quickly down to the next high-volume node (perhaps at 5,000 if there is one).
+
+Volume profile is most useful for:
+- Identifying high-probability support and resistance levels
+- Setting profit targets at the next high-volume node
+- Recognizing when a move is "complete" (it's reached the end of a low-volume zone)
+
+It's most popular among intraday futures traders, where the framework was developed, but is also widely used by equity traders for swing-trade levels.
+:::
+
+## Why Volume Confirms Price
+
+The empirical case for volume analysis rests on a simple intuition: institutional traders move large volume; retail traders move smaller volume. Price moves accompanied by heavy volume are more likely to reflect institutional activity, which tends to be more informed and more durable. Price moves on light volume might be retail noise, easily reversed.
+
+Several patterns receive particular attention:
+
+**Capitulation**: extremely high volume on a sharp decline, often near a market bottom. The interpretation: the last weak hands are being washed out, creating space for buyers.
+
+**Distribution**: heavy volume on days with little net price movement at market tops. The interpretation: institutional sellers are unloading positions to retail buyers without yet causing the price to drop.
+
+**Accumulation**: heavy volume on days with little net price movement at market bottoms. The interpretation: institutional buyers are accumulating positions from sellers without yet pushing the price up.
+
+**Climactic volume**: an extreme volume spike at the end of a trend. The interpretation: the trend is exhausting itself; the last marginal buyers (or sellers) are participating, with no new ones to follow.
+
+::: {.misconception}
+**Volume analysis works less well in modern fragmented markets**
+
+Volume indicators were developed in an era when most equity trading happened on the NYSE floor, with full transparency. Volume statistics were straightforward: total shares traded, all visible on the consolidated tape.
+
+Modern equity markets are far more fragmented. Trades happen across dozens of exchanges, dark pools, and alternative trading systems. A meaningful share of total volume — perhaps 30-40% in US equities — happens off-exchange, where it's reported with delay and limited detail. The "volume" displayed in standard charts captures only part of total activity.
+
+This fragmentation reduces the signal value of volume indicators. A "low volume" day in the visible exchange volume might still have heavy dark-pool activity that the indicator doesn't see. A "high volume" day might be amplified by HFT activity that doesn't carry the institutional-conviction interpretation that volume indicators presume.
+
+For futures markets (which still trade primarily on a single exchange) and crypto markets (where exchange activity is observable), volume indicators retain more of their historical signal value. For US equities, the modern interpretation of volume is more fraught than the textbook framings suggest.
+:::
+
+## Volume in Different Asset Classes
+
+The signal value of volume varies by asset class:
+
+**Equities**: most studied, but reduced signal value due to fragmentation. Volume divergences and capitulation signals retain some predictive power but are noisier than they were 30 years ago.
+
+**Futures**: high signal value, especially in commodity and equity index futures. Volume in these markets is largely consolidated on a single exchange, and the participants are more institutional. Volume profile in particular is heavily used by futures traders.
+
+**FX**: volume data is essentially unavailable for spot FX (no central exchange). What gets reported is bank dealer estimates. Volume analysis is correspondingly weak for FX.
+
+**Crypto**: volume data is available but heavily contaminated by wash trading, especially on smaller exchanges. Some studies have estimated that more than 50% of reported crypto volume on certain exchanges is artificial. This makes naive volume analysis problematic in crypto markets.
+
+This variation matters when applying volume indicators across different markets. A pattern that has empirical support in commodity futures may have much less signal value in fragmented equity markets or contaminated crypto markets.
+
+## What I Took Away From This Page
+
+Three things stuck with me:
+
+1. **Volume measures conviction, not direction.** Heavy volume tells you that many transactions occurred, suggesting broad participation. It doesn't tell you whether buyers or sellers were "winning" — that's what price does. The combination of price and volume is more informative than either alone.
+
+2. **Divergence is the most useful volume signal.** When price and volume move in opposite directions — particularly when price makes new highs without confirming volume — it suggests the current trend has weak underlying support. Volume divergences are taken seriously by professional traders for this reason.
+
+3. **Modern market fragmentation has reduced volume signal in equities.** With 30-40% of US equity volume happening off-exchange, the visible volume is an incomplete picture of activity. Volume indicators that assume centralized exchange data have lost some signal value in modern equity markets.
+
+## My Take
+
+Volume analysis is the area of technical analysis where I'm most cautiously optimistic. The basic intuition — that the conviction behind a price move matters, and that conviction can be partially measured through volume — is sound. The indicators that operationalize this intuition (OBV, volume profile) are imperfect but capture something real.
+
+The limitation is that the relationship between volume and price predictability has weakened over time, particularly in equity markets, due to structural changes in how markets operate. The classical volume indicators were developed for a world that no longer exists. Adapting them to modern fragmented, algorithm-dominated markets requires more sophistication than retail traders typically apply.
+
+For my own use, I focus on volume mainly in two contexts: divergences at potential reversal points (where the rate-of-change information seems most reliable) and capitulation/distribution patterns at market extremes (where the institutional-vs-retail intuition seems most relevant). I use volume as supporting evidence rather than primary signal, and I'm aware that the modern data is noisier than the textbook treatments suggest.
+
+This is the modest, supplementary use of volume analysis I find defensible. It adds information, occasionally usefully. It is not a foundation for systematic trading by itself. The pattern across this entire technical analysis section is the same: useful supplementary information, not a substitute for fundamental analysis.

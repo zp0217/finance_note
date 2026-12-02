@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Zoo Un Park">
+
+<title>4. The Risks I Take – Notes on Finance</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Notes on Finance</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fixed_income/index.html"> 
+<span class="menu-text">Fixed Income</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../equity/index.html"> 
+<span class="menu-text">Equity</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../derivatives/index.html"> 
+<span class="menu-text">Derivatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../alternatives/index.html"> 
+<span class="menu-text">Alternatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../portfolio_management/index.html"> 
+<span class="menu-text">Portfolio Management</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fx/index.html"> 
+<span class="menu-text">FX</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-risk-means-in-fixed-income" id="toc-what-risk-means-in-fixed-income" class="nav-link active" data-scroll-target="#what-risk-means-in-fixed-income">What “Risk” Means in Fixed Income</a></li>
+  <li><a href="#interest-rate-risk-and-duration" id="toc-interest-rate-risk-and-duration" class="nav-link" data-scroll-target="#interest-rate-risk-and-duration">Interest Rate Risk and Duration</a></li>
+  <li><a href="#what-determines-duration" id="toc-what-determines-duration" class="nav-link" data-scroll-target="#what-determines-duration">What Determines Duration</a></li>
+  <li><a href="#convexity" id="toc-convexity" class="nav-link" data-scroll-target="#convexity">Convexity</a></li>
+  <li><a href="#credit-risk" id="toc-credit-risk" class="nav-link" data-scroll-target="#credit-risk">Credit Risk</a></li>
+  <li><a href="#credit-ratings" id="toc-credit-ratings" class="nav-link" data-scroll-target="#credit-ratings">Credit Ratings</a></li>
+  <li><a href="#what-i-took-away-from-this-chapter" id="toc-what-i-took-away-from-this-chapter" class="nav-link" data-scroll-target="#what-i-took-away-from-this-chapter">What I Took Away From This Chapter</a></li>
+  <li><a href="#my-take" id="toc-my-take" class="nav-link" data-scroll-target="#my-take">My Take</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">4. The Risks I Take</h1>
+<p class="subtitle lead">Interest rate risk, duration, convexity, and credit risk</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Zoo Un Park </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="what-risk-means-in-fixed-income" class="level2">
+<h2 class="anchored" data-anchor-id="what-risk-means-in-fixed-income">What “Risk” Means in Fixed Income</h2>
+<p>When I say a bond is “risky,” I have to be precise about which kind of risk I mean. Fixed income has several distinct risks that move independently and require different kinds of analysis:</p>
+<ul>
+<li><strong>Interest rate risk</strong> — the bond’s price moves when discount rates change</li>
+<li><strong>Credit risk</strong> — the bond’s cash flows might not arrive as contracted</li>
+<li><strong>Reinvestment risk</strong> — coupons may be reinvested at different rates than the YTM assumed</li>
+<li><strong>Liquidity risk</strong> — the bond may be difficult to sell at fair value when needed</li>
+<li><strong>Inflation risk</strong> — nominal cash flows lose real value if inflation runs higher than expected</li>
+<li><strong>Currency risk</strong> — for foreign-denominated bonds, FX movements affect the home-currency return</li>
+</ul>
+<p>For a US Treasury investor, almost all the risk is interest rate risk plus inflation risk. For a high-yield corporate bond investor, credit risk dominates. For an emerging-market local-currency bond investor, currency risk often dwarfs everything else. Understanding which risks are <em>actually present</em> in any specific bond — not just what the textbook says — is much of the analytical work in fixed income.</p>
+<p>This chapter focuses on the two largest categories: interest rate risk (formalized through duration and convexity) and credit risk. The other risks are real but tend to be more situational.</p>
+</section>
+<section id="interest-rate-risk-and-duration" class="level2">
+<h2 class="anchored" data-anchor-id="interest-rate-risk-and-duration">Interest Rate Risk and Duration</h2>
+<p>The most-watched risk metric in fixed income is <strong>duration</strong>. The intuition: it measures how much a bond’s price moves when interest rates move. A bond with high duration is highly sensitive to rate changes; a bond with low duration is less so.</p>
+<p>Duration has multiple definitions, all related but worth keeping straight:</p>
+<p><strong>Macaulay duration</strong> is the weighted-average time until the bond’s cash flows are received, where the weights are the present values of those cash flows divided by the bond’s total price. Mathematically:</p>
+<p><span class="math display">\[
+D_{Mac} = \frac{\sum_{t=1}^N t \cdot \frac{C_t}{(1+r)^t}}{P}
+\]</span></p>
+<p>It is denominated in years and gives an intuitive answer to “how long is my money tied up, on a present-value-weighted basis?”</p>
+<p><strong>Modified duration</strong> is Macaulay duration adjusted for the periodic compounding rate:</p>
+<p><span class="math display">\[
+D_{Mod} = \frac{D_{Mac}}{1+r}
+\]</span></p>
+<p>Modified duration is what’s actually used in price-change calculations. It approximates the percentage price change for a small change in yield:</p>
+<p><span class="math display">\[
+\frac{\Delta P}{P} \approx -D_{Mod} \times \Delta y
+\]</span></p>
+<p>The negative sign captures the inverse price-yield relationship from the <a href="../../fixed_income/02_pricing/pricing.html">pricing chapter</a>.</p>
+<div class="practitioner-note">
+<p><strong>A duration calculation, end to end</strong></p>
+<p>A 5-year, 5% coupon, $1,000 par bond, semi-annual coupons. Yield = 6%, so price = $957.35 (from the pricing chapter).</p>
+<p>Computing Macaulay duration in semi-annual periods:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Period (t, semi-annual)</th>
+<th style="text-align: center;">Cash flow</th>
+<th style="text-align: center;">PV at 3%</th>
+<th style="text-align: center;">t × PV</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">24.27</td>
+<td style="text-align: center;">24.27</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">23.56</td>
+<td style="text-align: center;">47.13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">22.88</td>
+<td style="text-align: center;">68.63</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">22.21</td>
+<td style="text-align: center;">88.85</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">21.57</td>
+<td style="text-align: center;">107.83</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">20.94</td>
+<td style="text-align: center;">125.62</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">20.33</td>
+<td style="text-align: center;">142.30</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">19.74</td>
+<td style="text-align: center;">157.91</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">19.16</td>
+<td style="text-align: center;">172.46</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">1025</td>
+<td style="text-align: center;">762.69</td>
+<td style="text-align: center;">7626.92</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>Total</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><strong>957.35</strong></td>
+<td style="text-align: center;"><strong>8561.91</strong></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(D_{Mac}\)</span> in semi-annual periods <span class="math inline">\(= 8561.91 / 957.35 = 8.94\)</span> periods.</p>
+<p>In years: <span class="math inline">\(8.94 / 2 = 4.47\)</span> years.</p>
+<p>Modified duration: <span class="math inline">\(4.47 / (1 + 0.03) = 4.34\)</span> years.</p>
+<p>Now apply to a yield change. If yields rise from 6% to 6.5% (a 50bp move), the predicted price change is:</p>
+<p><span class="math display">\[
+\frac{\Delta P}{P} \approx -4.34 \times 0.005 = -2.17\%
+\]</span></p>
+<p>Predicted new price: <span class="math inline">\(957.35 \times (1 - 0.0217) = 936.58\)</span>.</p>
+<p>The actual price at 6.5% yield (computed from the pricing equation) is $936.83. The duration approximation is accurate to about 25 cents — within 0.03%. This precision is typical for small yield changes; for larger moves, convexity correction becomes important.</p>
+</div>
+</section>
+<section id="what-determines-duration" class="level2">
+<h2 class="anchored" data-anchor-id="what-determines-duration">What Determines Duration</h2>
+<p>Several factors affect a bond’s duration, and the relationships are intuitive once you see them:</p>
+<p><strong>Maturity</strong>: longer maturity means higher duration. A 30-year bond has higher duration than a 5-year bond, all else equal. The longer the schedule, the more present-value weight is concentrated in distant cash flows.</p>
+<p><strong>Coupon rate</strong>: lower coupon means higher duration. A zero-coupon bond has duration exactly equal to its maturity (because there’s only one cash flow, at the end). A high-coupon bond returns more cash earlier, lowering the weighted-average time to cash flow.</p>
+<p><strong>Yield level</strong>: higher yields produce slightly lower durations. As yields rise, distant cash flows are discounted more heavily, reducing their weight in the present-value calculation.</p>
+<p>The first two are the practically important ones. A 10-year zero-coupon bond has duration of 10 years and is highly rate-sensitive. A 10-year 8% coupon bond might have duration of 7 years and is less rate-sensitive. The same maturity, very different interest rate exposure.</p>
+</section>
+<section id="convexity" class="level2">
+<h2 class="anchored" data-anchor-id="convexity">Convexity</h2>
+<p>Duration is a <em>linear</em> approximation of the price-yield relationship. As I noted in the <a href="../../fixed_income/02_pricing/pricing.html">pricing chapter</a>, the actual relationship is non-linear — it curves. Duration captures the slope; <strong>convexity</strong> captures the curvature.</p>
+<p>The convexity-adjusted price-change formula:</p>
+<p><span class="math display">\[
+\frac{\Delta P}{P} \approx -D_{Mod} \times \Delta y + \frac{1}{2} \times C \times (\Delta y)^2
+\]</span></p>
+<p>where <span class="math inline">\(C\)</span> is the convexity. The convexity term is always positive for plain bonds, which means it always <em>adds</em> to returns relative to the duration approximation alone — gains are larger than duration predicts on rate drops, and losses are smaller than duration predicts on rate rises.</p>
+<div class="practitioner-note">
+<p><strong>Convexity in action — large yield moves</strong></p>
+<p>For our 5-year bond, the convexity is approximately 23 (in semi-annual terms). For a 200bp yield rise from 6% to 8%:</p>
+<p>Duration-only prediction: <span class="math inline">\(-4.34 \times 0.02 = -8.68\%\)</span>. Predicted new price: <span class="math inline">\(957.35 \times 0.9132 = 874.20\)</span>.</p>
+<p>Adding convexity: <span class="math inline">\(-4.34 \times 0.02 + 0.5 \times 23 \times (0.02)^2 = -8.68\% + 0.46\% = -8.22\%\)</span>. Predicted price: <span class="math inline">\(957.35 \times 0.9178 = 878.65\)</span>.</p>
+<p>Actual price at 8% yield: $878.34. The convexity-adjusted prediction is within 30 cents; the duration-only prediction is off by $4.</p>
+<p>For long-duration bonds and large yield moves, the convexity correction can be much larger. A 30-year bond facing a 200bp move would have a duration error of several percentage points without convexity correction.</p>
+</div>
+<p>The intuition for why convexity is always positive: the price-yield curve bends <em>upward</em> (toward higher prices). For a given yield change, the actual price ends up <em>higher</em> than the linear duration line predicts — whether yields go up or down. This is why a positive-convexity position is structurally favorable: it provides asymmetric returns that benefit from volatility in yields.</p>
+<div class="misconception">
+<p><strong>Convexity is not free</strong></p>
+<p>The asymmetric benefit of positive convexity sounds like a free lunch — gains larger than predicted on the way down, losses smaller than predicted on the way up. But there is no free lunch.</p>
+<p>The compensation for convexity is built into the bond’s yield. A bond with high convexity (long-duration zero-coupon, for example) trades at a slightly lower yield than a comparable bond with lower convexity, all else equal. The market is pricing in the convexity benefit.</p>
+<p>The same goes for negative-convexity instruments. Callable bonds, MBS, and certain structured products can have <em>negative</em> convexity — meaning the price-yield curve bends downward over part of its range. These instruments compensate for the unfavorable shape with higher yields. Investors who own negative-convexity instruments are being paid for taking on a worse asymmetric profile.</p>
+<p>Recognizing convexity as a tradeable property of a bond — priced into the yield, not given away free — is one of the more important conceptual moves in fixed income.</p>
+</div>
+</section>
+<section id="credit-risk" class="level2">
+<h2 class="anchored" data-anchor-id="credit-risk">Credit Risk</h2>
+<p>Credit risk is the risk that the bond’s contractual cash flows do not arrive as promised. The issuer might default outright, restructure the debt at a lower face value, or simply miss a payment. For US Treasuries, this risk is essentially zero. For corporate bonds, it’s substantial. For lower-quality corporate bonds, it dominates the analysis.</p>
+<p>Credit risk has two components worth distinguishing:</p>
+<p><strong>Probability of default</strong>: the likelihood that the issuer fails to make a contracted payment.</p>
+<p><strong>Loss given default (LGD)</strong>: the percentage of par that is lost in the event of default. Or equivalently, <strong>recovery rate</strong> = 1 − LGD.</p>
+<p>The expected credit loss on a bond, per period, is approximately:</p>
+<p><span class="math display">\[
+\text{Expected Loss} = \text{PD} \times \text{LGD}
+\]</span></p>
+<p>Investment-grade corporate bonds have annual default probabilities below 0.5%, with recoveries around 40-50% (for senior unsecured bonds). High-yield bonds have annual default probabilities of 3-5% in normal times (much higher in crises), with similar or lower recoveries.</p>
+<p>The credit spread (covered in the <a href="../../fixed_income/03_yields_and_curves/yields_and_curves.html">previous chapter</a>) compensates investors for taking this risk. The spread should at minimum equal the expected loss; in practice it is wider because investors demand additional compensation for the uncertainty around the loss estimate (the “credit risk premium”).</p>
+<div class="practitioner-note">
+<p><strong>Decomposing a credit spread</strong></p>
+<p>A 5-year BBB-rated corporate bond trades at a 150bp spread over the equivalent-maturity Treasury. What are investors being compensated for?</p>
+<p>A reasonable decomposition:</p>
+<ul>
+<li><strong>Expected loss component</strong>: BBB-rated bonds have historically had ~0.3% annual default probability with ~40% recovery. Annual expected loss ≈ 0.3% × 60% = 18 basis points.</li>
+<li><strong>Credit risk premium</strong>: investors demand additional yield for taking credit risk that is uncertain. Historically this has been roughly equal to the expected loss component for investment-grade bonds — another 20-30bp.</li>
+<li><strong>Liquidity premium</strong>: corporate bonds are less liquid than Treasuries; investors require compensation. This is typically 30-50bp for investment-grade.</li>
+<li><strong>Tax differential</strong>: in the US, Treasury interest is exempt from state and local income tax; corporate interest is not. For investors in high-tax states, this adds 20-30bp to the spread requirement.</li>
+</ul>
+<p>Rough total: 90-130bp of “fundamental” spread justification, with the actual 150bp leaving a small premium that could be interpreted as compensation for unmeasured risks or as evidence that the bond is slightly cheap.</p>
+<p>This kind of decomposition — separating spread into its components — is the foundation of corporate credit analysis. When spreads widen during stress, the question becomes: is the widening driven by higher expected loss, higher risk premium, or compressed liquidity? Each implies a different trade.</p>
+</div>
+</section>
+<section id="credit-ratings" class="level2">
+<h2 class="anchored" data-anchor-id="credit-ratings">Credit Ratings</h2>
+<p>The shorthand for credit risk is the credit rating, assigned by rating agencies (Moody’s, S&amp;P, Fitch). Investment grade is BBB- (S&amp;P/Fitch) or Baa3 (Moody’s) and higher; below that is high yield (or “junk”). The most important thresholds are:</p>
+<ul>
+<li><strong>AAA / Aaa</strong>: nearly default-free; reserved for the very highest-quality issuers</li>
+<li><strong>AA / Aa</strong>: very strong; large stable corporates and sovereign issuers</li>
+<li><strong>A</strong>: strong; standard for major investment-grade corporates</li>
+<li><strong>BBB / Baa</strong>: lowest investment grade; the boundary at which many institutional investors have to sell</li>
+<li><strong>BB / Ba and below</strong>: high yield; meaningful default risk</li>
+</ul>
+<p>The “BBB-/Baa3 cliff” is a real institutional phenomenon. Many pension funds and insurance companies have mandates that prohibit holding non-investment-grade bonds. When a BBB-rated company is downgraded to BB (“falls off the cliff”), forced selling by these investors can cause large price drops. The 2020 stress in airline and energy bonds was driven partly by this dynamic — companies on the BBB-/BB borderline saw mass selling pressure when their ratings were under review.</p>
+</section>
+<section id="what-i-took-away-from-this-chapter" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-took-away-from-this-chapter">What I Took Away From This Chapter</h2>
+<p>Three things stuck with me:</p>
+<ol type="1">
+<li><p><strong>Duration is the key risk metric.</strong> It compresses interest rate risk into a single number, and the price-change formula based on it is accurate enough for most analytical purposes. Higher duration = higher rate sensitivity = larger price moves for a given rate change.</p></li>
+<li><p><strong>Convexity is not free.</strong> Positive convexity is favorable but priced into the yield; negative convexity (callable bonds, MBS) compensates investors with higher yields. Treating convexity as “bonus” return ignores that the market has priced it.</p></li>
+<li><p><strong>Credit risk has two components.</strong> Probability of default and loss given default. Reading credit spreads correctly means understanding both — and recognizing that the spread also includes risk premium and liquidity components beyond the expected loss.</p></li>
+</ol>
+</section>
+<section id="my-take" class="level2">
+<h2 class="anchored" data-anchor-id="my-take">My Take</h2>
+<p>What I find most striking about fixed income risk, having worked through it carefully, is how <em>quantifiable</em> it is compared to the risk in other asset classes. Equity risk is often described qualitatively (“the company is risky”); bond risk can be measured with reasonable precision (this duration, this credit spread, this expected loss). The math doesn’t make the risk go away, but it forces analysts to be specific about what they’re worried about.</p>
+<p>This precision has a downside, though: it can create false confidence. Duration tells you what happens to the price for a small parallel shift in the yield curve. It doesn’t tell you what happens for a large move (where convexity matters), or for a non-parallel shift (where curve risk matters), or for a stress event where credit and liquidity risks emerge simultaneously. The 2008 crisis demonstrated that bonds rated AAA could lose half their value in months — a result that no duration or default-rate analysis would have predicted.</p>
+<p>The discipline I am trying to keep is to use the quantitative tools as starting points, not endings. Duration tells me my interest-rate exposure under normal conditions. The historical default probability tells me the central case for credit losses. Both should then be stress-tested against scenarios where the assumptions might fail. The math is right; the assumptions can be wrong; and when they fail, they tend to fail correlated across all the risk dimensions at once. This is the lesson the 2008 securitization market would teach me when I got to it in the <a href="../../fixed_income/06_beyond_plain_bonds/beyond_plain_bonds.html">next chapters</a>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/c2db6c1e-8136-40b0-8fe1-da5d16f39c51\.netlify\.app\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Notes on Finance — Zoo Un Park</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

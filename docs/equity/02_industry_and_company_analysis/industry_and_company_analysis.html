@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Zoo Un Park">
+
+<title>2. Industry and Company Analysis – Notes on Finance</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Notes on Finance</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fixed_income/index.html"> 
+<span class="menu-text">Fixed Income</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../equity/index.html"> 
+<span class="menu-text">Equity</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../derivatives/index.html"> 
+<span class="menu-text">Derivatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../alternatives/index.html"> 
+<span class="menu-text">Alternatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../portfolio_management/index.html"> 
+<span class="menu-text">Portfolio Management</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fx/index.html"> 
+<span class="menu-text">FX</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-comes-before-valuation" id="toc-what-comes-before-valuation" class="nav-link active" data-scroll-target="#what-comes-before-valuation">What Comes Before Valuation</a></li>
+  <li><a href="#top-down-vs.-bottom-up" id="toc-top-down-vs.-bottom-up" class="nav-link" data-scroll-target="#top-down-vs.-bottom-up">Top-Down vs.&nbsp;Bottom-Up</a></li>
+  <li><a href="#industry-life-cycle" id="toc-industry-life-cycle" class="nav-link" data-scroll-target="#industry-life-cycle">Industry Life Cycle</a></li>
+  <li><a href="#porters-five-forces" id="toc-porters-five-forces" class="nav-link" data-scroll-target="#porters-five-forces">Porter’s Five Forces</a></li>
+  <li><a href="#competitive-advantage" id="toc-competitive-advantage" class="nav-link" data-scroll-target="#competitive-advantage">Competitive Advantage</a></li>
+  <li><a href="#the-what-could-go-wrong-test" id="toc-the-what-could-go-wrong-test" class="nav-link" data-scroll-target="#the-what-could-go-wrong-test">The “What Could Go Wrong” Test</a></li>
+  <li><a href="#what-i-took-away-from-this-chapter" id="toc-what-i-took-away-from-this-chapter" class="nav-link" data-scroll-target="#what-i-took-away-from-this-chapter">What I Took Away From This Chapter</a></li>
+  <li><a href="#my-take" id="toc-my-take" class="nav-link" data-scroll-target="#my-take">My Take</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">2. Industry and Company Analysis</h1>
+<p class="subtitle lead">Top-down vs.&nbsp;bottom-up, industry life cycle, and competitive positioning</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Zoo Un Park </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="what-comes-before-valuation" class="level2">
+<h2 class="anchored" data-anchor-id="what-comes-before-valuation">What Comes Before Valuation</h2>
+<p>Before you can value a company, you need to understand what kind of company it is, what industry it operates in, and what determines whether it will succeed or fail. This is the qualitative analytical work that precedes financial modeling. Done well, it’s the part of equity analysis that produces real edge. Done poorly, it’s where most retail investors go wrong — buying companies they don’t really understand because the recent stock chart looks good.</p>
+<p>This chapter walks through the major frameworks for industry and company analysis: the top-down vs.&nbsp;bottom-up debate, industry life cycles, competitive positioning, and the question of what actually distinguishes good businesses from bad ones.</p>
+</section>
+<section id="top-down-vs.-bottom-up" class="level2">
+<h2 class="anchored" data-anchor-id="top-down-vs.-bottom-up">Top-Down vs.&nbsp;Bottom-Up</h2>
+<p>The most fundamental choice in equity analysis is the order of the work:</p>
+<p><strong>Top-down</strong> starts with macroeconomic conditions, identifies favorable industries, and then picks the best companies within those industries. The question is: which sectors will benefit from current conditions, and which companies are best positioned within them?</p>
+<p><strong>Bottom-up</strong> starts with individual companies, evaluates their business quality and valuation in isolation, and only secondarily considers their industry or macro context. The question is: which specific companies are great businesses available at attractive prices?</p>
+<p>Both approaches have famous proponents. Macro-driven funds like Bridgewater Associates and Brevan Howard work primarily top-down. Stock-pickers like Warren Buffett and Peter Lynch work primarily bottom-up. The two approaches require different skill sets and produce different kinds of portfolios.</p>
+<p>The empirical evidence on which approach works better is mixed. Top-down requires correctly forecasting macroeconomic conditions, which most analysts do badly. Bottom-up requires identifying superior companies, which also has high failure rates. The successful practitioners of each approach are minorities in their respective camps.</p>
+<div class="misconception">
+<p><strong>Most “top-down” analysis is just narrative justification</strong></p>
+<p>A common pattern in equity analysis: a manager has a directional view (bullish on tech, bearish on retail) and constructs a top-down argument to support it. The analysis sounds rigorous — citing demographic trends, technology adoption curves, regulatory shifts — but the conclusion was largely determined before the analysis began.</p>
+<p>The honest version of top-down analysis requires being willing to follow the argument wherever it leads, including to conclusions that contradict prior beliefs. This is much rarer than it sounds. Most top-down analysis I read in market commentary works backward from a conclusion to supporting evidence, not forward from evidence to conclusion.</p>
+<p>The bottom-up alternative has its own version of this problem (cherry-picking favorable metrics about a stock you already wanted to buy), but the discipline is somewhat easier to enforce because individual company financials are more concrete than macroeconomic trends. A DCF that comes out at $80 when the stock is at $120 is hard to ignore. A top-down argument that “tech is overvalued” is easier to dismiss when prices keep rising.</p>
+</div>
+</section>
+<section id="industry-life-cycle" class="level2">
+<h2 class="anchored" data-anchor-id="industry-life-cycle">Industry Life Cycle</h2>
+<p>The classical framework for industry analysis is the <strong>industry life cycle</strong>, which categorizes industries by their stage of development:</p>
+<p><strong>Pioneer / embryonic stage</strong>: a new industry forms around a novel product or technology. Few companies, high failure rates, rapid product iteration. Early electric vehicles, early-stage biotech, early commercial space all fit here. Most companies in this stage will fail; the few survivors may produce extraordinary returns.</p>
+<p><strong>Growth stage</strong>: the industry has proven viable and is expanding rapidly. Many entrants, growing margins as scale economies emerge, increasing capital deployment. Cloud computing in the early 2010s, smartphones in the late 2000s.</p>
+<p><strong>Mature stage</strong>: industry growth has slowed to roughly GDP rates. Competitive structure has stabilized. Margins are compressed by competition. Most listed companies are in mature industries — packaged foods, telecom, automakers.</p>
+<p><strong>Decline stage</strong>: industry revenue is shrinking as substitutes emerge. Industry consolidation as weaker players exit. Low capital expenditure. Print newspapers, wired telephony, coal.</p>
+<p>The life cycle framework is useful but has limitations:</p>
+<ul>
+<li>Industries can return to growth stages after disruption (record industry → streaming)</li>
+<li>Industries can have very long mature stages (consumer staples have been “mature” for decades)</li>
+<li>The “growth” label is often applied retroactively to recent winners, which is a survivorship bias</li>
+</ul>
+<p>The more rigorous version of life cycle analysis asks: what stage does the industry’s <em>underlying technology adoption curve</em> suggest? What is industry capital expenditure relative to depreciation telling us about expected future growth? What are the new-entrant patterns indicating about competitive intensity?</p>
+</section>
+<section id="porters-five-forces" class="level2">
+<h2 class="anchored" data-anchor-id="porters-five-forces">Porter’s Five Forces</h2>
+<p>The most-cited framework for industry analysis is Michael Porter’s <strong>Five Forces</strong>, developed in 1979 and still taught in essentially every business school curriculum. The framework categorizes the competitive forces shaping an industry’s profitability:</p>
+<ol type="1">
+<li><p><strong>Threat of new entrants</strong>: how easy is it for new competitors to enter? High barriers (capital requirements, regulatory licenses, network effects) protect incumbent profitability.</p></li>
+<li><p><strong>Bargaining power of suppliers</strong>: how concentrated and powerful are suppliers? Few suppliers with many customers can extract rents from the industry.</p></li>
+<li><p><strong>Bargaining power of buyers</strong>: how concentrated and powerful are customers? Few buyers with many suppliers can pressure margins.</p></li>
+<li><p><strong>Threat of substitutes</strong>: are there alternative products that customers could switch to? Available substitutes cap pricing power.</p></li>
+<li><p><strong>Competitive rivalry</strong>: how intense is competition among existing players? Highly competitive industries have lower aggregate profitability.</p></li>
+</ol>
+<p>The framework’s enduring usefulness comes from its specificity. Rather than vague claims about “industry attractiveness,” it forces analysts to specify <em>which</em> forces are favorable or unfavorable and how strongly. This produces more rigorous analysis than narrative-only approaches.</p>
+<div class="practitioner-note">
+<p><strong>Five Forces applied to two industries</strong></p>
+<p><strong>Industry A — Cable TV</strong> (in the early 2010s, before streaming displacement):</p>
+<ul>
+<li>New entrants: Very low threat. Massive capital cost to lay cable infrastructure, regulatory franchises required.</li>
+<li>Supplier power: Moderate. Content providers (Disney, ESPN) had pricing power, but cable companies had alternatives.</li>
+<li>Buyer power: Low. Consumers had limited alternatives in any given geography.</li>
+<li>Substitutes: Moderate. Satellite TV existed; OTA broadcast existed; internet streaming was emerging.</li>
+<li>Rivalry: Low. Most local markets had at most 1-2 cable providers.</li>
+</ul>
+<p>Aggregate score: very attractive industry. Predictable cash flows, high margins, defensive positioning. Cable companies traded at premium multiples through this period.</p>
+<p><strong>Industry B — US Airlines</strong> (most of post-deregulation history):</p>
+<ul>
+<li>New entrants: High threat. Aircraft can be leased; airline startups regularly happened (and often failed).</li>
+<li>Supplier power: High. Aircraft manufacturers (Boeing, Airbus) had near-duopoly. Labor unions were powerful. Fuel was a commodity but oil prices set externally.</li>
+<li>Buyer power: High. Consumers had multiple airline choices and used price-comparison websites.</li>
+<li>Substitutes: Moderate. Cars, trains, video conferencing all substitute for some airline travel.</li>
+<li>Rivalry: Very high. Multiple competitors on most routes; price competition was intense.</li>
+</ul>
+<p>Aggregate score: very unattractive industry. Low margins, frequent bankruptcies, poor returns to capital. Buffett famously called airlines “a death trap” for investors based on this analysis.</p>
+<p>The cable case has changed dramatically since the early 2010s as streaming substitutes emerged. The Five Forces framework would correctly identify that the substitute threat had increased, predicting margin compression — which is exactly what happened.</p>
+</div>
+</section>
+<section id="competitive-advantage" class="level2">
+<h2 class="anchored" data-anchor-id="competitive-advantage">Competitive Advantage</h2>
+<p>Within an industry, individual companies can have <strong>competitive advantages</strong> — sustainable reasons they earn higher returns than industry averages. The major sources of competitive advantage:</p>
+<p><strong>Cost advantages</strong>: producing at lower cost than competitors. Can come from scale (Walmart), technology (Amazon Web Services), or geographic position (low-cost commodity producers).</p>
+<p><strong>Differentiation</strong>: offering products that customers value enough to pay premium prices. Brand-driven (Apple, LVMH), feature-driven (Bloomberg terminals), service-driven (Salesforce).</p>
+<p><strong>Network effects</strong>: products that become more valuable as more users adopt them. Marketplaces (eBay, Visa), social networks (Meta), payment systems (PayPal).</p>
+<p><strong>Switching costs</strong>: customers who would face significant cost or hassle to change providers. ERP software (Oracle, SAP), enterprise databases, banking relationships.</p>
+<p><strong>Regulatory protection</strong>: licenses, patents, or government-granted monopolies. Pharmaceutical patents, telecom spectrum licenses, casino licenses.</p>
+<p><strong>Distribution advantages</strong>: control over how products reach customers. Coca-Cola’s bottler network, Costco’s warehouse footprint.</p>
+<p>Companies with sustained competitive advantages — often called <strong>“moats”</strong> in Buffett’s language — tend to earn higher returns on capital than competitors and to maintain those returns longer than economic theory would predict. The persistence of moats is one of the more empirically-supported regularities in equity analysis.</p>
+</section>
+<section id="the-what-could-go-wrong-test" class="level2">
+<h2 class="anchored" data-anchor-id="the-what-could-go-wrong-test">The “What Could Go Wrong” Test</h2>
+<p>A useful discipline in company analysis is to explicitly enumerate what could go wrong. Most analysis focuses on the bull case — why the company will succeed. The bear case is often treated as an afterthought. This asymmetry produces overconfident estimates.</p>
+<p>The disciplined approach is to write down, before forming a view:</p>
+<ul>
+<li>What are the 2-3 most plausible scenarios in which this investment loses money?</li>
+<li>What would have to be true for those scenarios to occur?</li>
+<li>What probability would I assign to each?</li>
+<li>What would early warning signs of those scenarios look like?</li>
+</ul>
+<p>Doing this explicitly serves multiple purposes. It forces engagement with disconfirming evidence. It provides a framework for ongoing monitoring. And it produces better calibrated investment sizing — bets I’m only modestly confident in get smaller positions.</p>
+<div class="misconception">
+<p><strong>The “wide moat” framework can become a justification engine</strong></p>
+<p>Buffett popularized the idea of investing in “wide moat” companies — businesses with durable competitive advantages. The framework is genuinely useful, but it has a failure mode I see repeatedly in retail investment analysis.</p>
+<p>The failure: the analyst identifies a company they like, then looks for moats to justify the position. Almost every successful company has <em>some</em> competitive advantages, so the analyst always finds them. The “moat” becomes a label applied to whatever the company is good at, retroactively. This isn’t analysis — it’s justification.</p>
+<p>The disciplined version of moat analysis specifies the moat <em>before</em> deciding if the investment is attractive. What specific source of competitive advantage exists? Is it durable against the threats Five Forces identifies? How does it show up in financial metrics (high ROIC, low capital intensity, premium pricing)? Has the moat been tested, or is it untested?</p>
+<p>The moat is real if the answers are specific and grounded in evidence. The moat is just a label if the answers are vague or come too easily. The difference is consequential — companies with real moats sustain superior returns; companies with labeled moats often turn out to face the same competitive forces as everyone else, just less obviously.</p>
+</div>
+</section>
+<section id="what-i-took-away-from-this-chapter" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-took-away-from-this-chapter">What I Took Away From This Chapter</h2>
+<p>Three things stuck with me:</p>
+<ol type="1">
+<li><p><strong>The qualitative work matters more than the financial modeling.</strong> A good DCF on a bad business is worth less than a rough estimate on a great one. The analytical edge in equity analysis comes from understanding the business, the industry, and the competitive position — not from spreadsheet sophistication.</p></li>
+<li><p><strong>Five Forces and competitive advantage analysis are the most useful frameworks.</strong> Both are old (Five Forces dates from 1979; competitive advantage analysis is even older), but both retain their usefulness because they force specificity. They make analysts say <em>which</em> forces or advantages are at work, rather than just labeling industries as “attractive.”</p></li>
+<li><p><strong>The “what could go wrong” discipline is underused.</strong> Most equity analysis is bull-case framing with bearish risks treated as afterthoughts. Explicitly enumerating bearish scenarios and their probabilities produces better-calibrated views and proper position sizing.</p></li>
+</ol>
+</section>
+<section id="my-take" class="level2">
+<h2 class="anchored" data-anchor-id="my-take">My Take</h2>
+<p>What I find most striking about the qualitative side of equity analysis is how much it depends on disciplined judgment rather than analytical technique. A well-trained analyst with mediocre judgment will produce mediocre analysis. An untrained analyst with good judgment can produce surprisingly good analysis if they’re disciplined about engaging with disconfirming evidence.</p>
+<p>This is part of why equity investing has produced so much variance in outcomes among professionals. The skills that separate top-quartile from bottom-quartile equity analysts aren’t primarily technical — they’re judgment, intellectual honesty, willingness to update views in the face of evidence, and humility about the limits of one’s understanding. These are difficult to teach and easy to lose under pressure.</p>
+<p>The discipline I’m trying to develop, working through this material, is to recognize that <em>most</em> of the analytical edge in equity investing comes from the qualitative chapters of this section — industry analysis, competitive positioning, qualitative judgment about management and capital allocation. The valuation models in the next chapter are useful, but they’re the easier part. Getting the inputs right is what’s hard, and that’s where the qualitative frameworks I’ve covered here become essential.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/c2db6c1e-8136-40b0-8fe1-da5d16f39c51\.netlify\.app\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Notes on Finance — Zoo Un Park</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

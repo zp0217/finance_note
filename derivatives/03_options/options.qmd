@@ -1,0 +1,31 @@
+---
+title: "3. Options"
+subtitle: "Calls, puts, pricing, and the Greeks"
+---
+
+## Why Options Get Their Own Section
+
+Forwards and futures are linear: the payoff moves one-for-one with the underlying. Options are not. They have **convexity** — the payoff bends — and that bend is what makes them mathematically interesting and practically useful. It is also what makes them the most engineered, most mispriced, and most dangerous instruments to trade without understanding.
+
+I split options into their own section because the volume of ideas required to use them well — pricing, the Greeks, strategy construction — does not fit cleanly into a single page.
+
+## What Convexity Buys You
+
+A long call option gives me the right, but not the obligation, to buy the underlying at a fixed price. If the underlying ends up above the strike, I exercise and capture the difference. If the underlying ends up below the strike, I let the option expire and lose only the premium I paid.
+
+That asymmetry is the whole point. With a forward, I am locked in either way — if the stock falls, I bought it expensive; if it rises, I bought it cheap. With a call option, I capture the upside without being forced into the downside. The cost of that asymmetry is the option premium. *Options are not free. The premium is what convexity costs.*
+
+This is the single most important idea in options, and it is the one I want to keep returning to. Whenever the math gets dense, I come back to: *what is the asymmetry, and what am I paying for it?*
+
+## What This Section Covers
+
+1. **[Option Basics](./option_basics.qmd)** — Calls, puts, payoffs, intrinsic vs. time value, and put-call parity
+2. **[Pricing Models](./pricing_models.qmd)** — Black-Scholes, the binomial model, and the assumptions underneath both
+3. **[The Greeks](./greeks.qmd)** — Delta, Gamma, Vega, Theta, Rho — what each one measures and why it matters
+4. **[Strategies](./strategies.qmd)** — Spreads, straddles, collars, and how to read a P&L diagram
+
+## How to Read This Section
+
+Front to back, in order. The Greeks make no sense without the pricing models, and the pricing models make no sense without a clean understanding of the basic payoff structure. Strategies pull all three together.
+
+If you only have time for one page, [the Greeks](./greeks.qmd) is the one I would point to. Most of what professional options traders actually do day-to-day is manage Greek exposures. Understanding Greeks is the difference between thinking about options as bets and thinking about them as risk objects.

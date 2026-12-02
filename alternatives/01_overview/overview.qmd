@@ -1,0 +1,102 @@
+---
+title: "1. What Alternatives Are"
+subtitle: "The category, why it exists, and how institutional portfolios use it"
+---
+
+## Starting With a Cleaner Definition
+
+The first time I read a textbook definition of "alternative investments," I thought the definition was almost circular. *"Alternatives are investments other than traditional stocks, bonds, and cash."* That is true, but it tells me nothing about what unifies the category. What I eventually settled on — and the framing I want to keep using — is more operational:
+
+::: {.big-question}
+Alternative investments are exposures that public markets do not deliver well, packaged with the operational structure required to deliver them.
+:::
+
+The "operational structure" piece is where most of the action is. A private equity fund is not just a set of investments in private companies — it is a 10-12 year limited partnership with a specific governance structure, a specific fee model, a specific timeline for capital calls and distributions. The whole point of the wrapper is that you cannot get the underlying exposure (control investments in private companies) without the wrapper. Private companies don't trade on exchanges. Hedge funds need lock-ups to run strategies that require time to play out. Real assets need long-term ownership to capture their returns.
+
+The "wrapper" is not a detail. It is what defines whether something is an "alternative" or not.
+
+## The Five Major Categories
+
+The CFA curriculum splits alternatives into a small set of categories, and the split is genuinely useful because each has a different shape of risk, return, and liquidity.
+
+| Category | What it actually is | Typical lock-up |
+|:---|:---|:---|
+| Private Equity | Equity in private companies, often with leverage | 10–12 years |
+| Hedge Funds | Active strategies in public markets, often levered or short | 1 month to 3 years |
+| Real Assets | Real estate, infrastructure, commodities, timber, farmland | 5–15 years (or perpetual) |
+| Private Credit | Loans made outside the public bond and bank markets | 5–8 years |
+| Other | Art, collectibles, royalties, litigation finance | Varies widely |
+
+The most important distinction, for me, is between strategies that *trade in public markets* (hedge funds) and strategies that *own private claims* (private equity, real assets, private credit). Hedge funds are about active management. The private categories are about access — to deal flow, to control rights, to claims that don't trade.
+
+## Why Institutional Investors Use Alternatives
+
+Three claims get made for alternatives, and they are worth separating because not all of them are equally well-supported.
+
+**Higher returns.** The cleanest case is private equity, which has historically delivered net-of-fee returns above public equity by 200-400 basis points per year over long horizons. The case is real but increasingly contested — the gap has narrowed in recent years as more capital has chased the asset class and competition for deals has driven up entry valuations. For hedge funds as a category, the case for higher *net* returns is weaker — the average hedge fund has not reliably outperformed a 60/40 portfolio after fees.
+
+**Lower correlation with public markets.** This is the diversification claim. The empirical record is mixed. *Reported* correlations of alternatives with public markets are low — but reported returns smooth out the underlying volatility because private assets are marked infrequently and at appraisal values rather than market prices. When private real estate or private equity is repriced (during a public-market dislocation), the correlations turn out to be much higher than the smoothed numbers suggested. The diversification benefit is real but smaller than the marketing implies.
+
+**Access to inefficient markets.** This is the strongest of the three claims. Public equity markets are intensely competitive, with thousands of analysts covering every large-cap stock. Private markets — especially smaller deals, distressed credit, or specialized real assets — have far fewer participants. There is a real case that *some* alternative strategies have access to opportunities where pricing is more inefficient. This is also the claim that most depends on manager selection. The dispersion in returns between top-quartile and bottom-quartile alternative managers is much larger than in public markets.
+
+::: {.misconception}
+**Alternatives are not "uncorrelated" — they are illiquid**
+
+A common framing of alternatives is that they provide diversification because they are "uncorrelated with public markets." This is misleading. Private alternatives are *infrequently marked*, not uncorrelated.
+
+A pension fund's private equity portfolio is reported quarterly at appraisal values that lag market reality by 3-9 months. During a public market crash, the private portfolio appears to be holding up — until the next round of valuations comes in, by which point the public market has already partially recovered. The optical "diversification" is partly a measurement artifact.
+
+When private alternatives are marked to market accurately (as in secondary market sales of LP interests), they trade with substantial discounts during stress events. The implied correlation is much higher than the reported one. Investors in alternatives are getting paid an illiquidity premium and accepting infrequent valuations — they are not actually getting an uncorrelated asset.
+:::
+
+## How Institutions Allocate
+
+The standard institutional asset allocation framework treats alternatives as one of several portfolio sleeves, alongside public equity and fixed income. The size of the alternatives allocation varies enormously by institution type:
+
+| Institution Type | Typical Alts Allocation | Rationale |
+|:---|:---|:---|
+| Endowments (Yale, Harvard) | 40-60% | Very long horizon, no liability matching constraints |
+| Public pensions | 15-30% | Long horizon but liability matching is important |
+| Sovereign wealth funds | 10-30% | Variable; depends on mandate |
+| Insurance companies | 5-15% | Regulatory capital constraints favor liquid assets |
+| Retail / wealth | 0-10% (rising) | Liquidity preferences, fee sensitivity |
+
+The endowment model — pioneered by David Swensen at Yale — was the most influential framework. Swensen argued that endowments with effectively perpetual horizons should hold a high proportion of illiquid alternatives because they can capture the illiquidity premium without needing the liquidity. The model produced strong returns at Yale for decades. It has also been widely imitated, with mixed results — much of the model's success depended on Yale's exceptional access to top-tier private equity managers, which is not replicable at scale.
+
+::: {.practitioner-note}
+**The democratization of alternatives is mostly a fee story**
+
+A widely-discussed trend in the 2020s is the "democratization of alternatives" — efforts to make private equity, private credit, and other alternative strategies available to retail investors and high-net-worth individuals through interval funds, semi-liquid vehicles, and the like.
+
+The case for this is real: in principle, retail investors should be able to access the same strategies institutions use. The case against it is twofold:
+
+First, the products being made available to retail are typically *not* the top-tier strategies institutions get into. Top-tier private equity funds are oversubscribed by institutional capital; they don't need retail. The funds available to retail are the second- and third-tier offerings, which historically have not delivered the same returns.
+
+Second, the fees on retail-accessible alternatives are typically higher than institutional fees, which already eat heavily into gross returns. A retail investor paying 2% management + 20% performance + 1% wrapper fees on a strategy that grosses 12% is netting around 7% — not a clear improvement over a 7% public-equity index return at much lower fees.
+:::
+
+## The Liquidity-Return Trade-off
+
+The single most important framework I came across in alternatives is the liquidity-return frontier. The idea: investors with longer horizons can give up liquidity in exchange for an *illiquidity premium*. The premium is real, but it is bounded.
+
+For a long-horizon investor (endowment, sovereign wealth fund, multi-decade pension), accepting 10-year lockups in exchange for a 200-300 basis point return premium is rational. The investor doesn't need the liquidity, and the premium compounds.
+
+For a short-horizon or constrained-liquidity investor (insurance company, individual approaching retirement, anyone with regulatory capital constraints), the same trade is much worse. The illiquidity premium doesn't compensate for the cost of being unable to access capital when needed.
+
+This is the framing I keep coming back to. *Alternatives are not better or worse than public markets in the abstract — they are appropriate for some investors and inappropriate for others, and the variable that determines which is the investor's tolerance for illiquidity.*
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **The wrapper defines the category.** Alternatives are unified less by their underlying exposures than by their operational structure — the lockups, fee models, and governance arrangements that come with them. Understanding the wrapper is half the work.
+
+2. **The diversification claim is partly a measurement artifact.** Reported low correlations of alternatives with public markets reflect infrequent valuation marks more than truly different return drivers. The illiquidity premium is real; the diversification benefit is smaller than it looks.
+
+3. **The right alternatives allocation depends on the investor's horizon.** Endowments at 50% alternatives is rational. Insurance companies at 10% is rational. The right answer depends entirely on liquidity needs.
+
+## My Take
+
+What I find most useful about working through alternatives is the disciplined separation between *exposure* and *wrapper*. A leveraged buyout fund's underlying exposure is leveraged equity in middle-market companies. That same exposure could, in principle, be replicated in public markets with leveraged small-cap value strategies — except for the access to private deal flow, the control governance, and the patient capital. The "alternative" part is the package, not the asset class.
+
+This separation is also why I am cautious about the broader case for alternatives. The marketing usually elides exposure and wrapper, presenting "private equity" as a fundamentally different asset class rather than as "leveraged equity with a 10-year lockup and 2-and-20 fees." When I make that distinction explicit, the case for alternatives becomes more conditional: it depends on whether the investor can capture the illiquidity premium, whether they can access top-quartile managers, and whether the fee load is justified by genuine return enhancement. Those are real questions, with real answers in some cases and uncomfortable answers in others. The next chapters work through each major category and try to give honest answers for each.

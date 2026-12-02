@@ -1,0 +1,171 @@
+---
+title: "Profitability Ratios"
+subtitle: "ROE, ROA, ROIC, and margin analysis"
+---
+
+## Why Profitability Comes First
+
+Profitability ratios measure how good a business is at generating returns. They answer the most fundamental question in equity analysis: is this company creating economic value, and how much? A company that consistently earns high returns on its capital is a fundamentally different investment from one that earns mediocre returns, even if both are growing revenue at the same rate.
+
+This page covers the major profitability metrics — margins (gross, operating, net) and returns (ROE, ROA, ROIC) — and the analytical questions each one helps answer.
+
+## Margin Analysis
+
+The simplest profitability metrics are margins — profitability as a percentage of revenue. Three matter most:
+
+**Gross Margin** = (Revenue − Cost of Goods Sold) / Revenue
+
+Measures the basic markup over direct production costs. High gross margins (above 50%) indicate pricing power or low marginal costs. Software companies typically have gross margins of 70-90%; commodity producers often have 10-20%.
+
+**Operating Margin** = Operating Income / Revenue
+
+Profitability after operating expenses (SG&A, R&D, marketing) but before interest and taxes. Reflects fundamental business profitability without the effects of capital structure or tax planning. The most-watched single profitability metric.
+
+**Net Margin** = Net Income / Revenue
+
+Bottom-line profitability after all expenses. Less useful for comparison because it includes interest expense (capital structure-dependent) and taxes (jurisdiction-dependent).
+
+::: {.practitioner-note}
+**Margin comparison across industries**
+
+Three companies, all with $10B in revenue:
+
+| Company | Industry | Gross Margin | Operating Margin | Net Margin |
+|:---|:---:|:---:|:---:|:---:|
+| Software A | Software | 80% | 30% | 22% |
+| Retailer B | Discount Retail | 25% | 5% | 3% |
+| Pharma C | Pharmaceuticals | 75% | 35% | 25% |
+
+Each company is "profitable" but in fundamentally different ways:
+
+- **Software A** has high gross margins (low marginal cost of serving an additional customer) and high operating margins (substantial scale economies in fixed-cost categories like R&D and SG&A). The business model is structurally favorable.
+
+- **Retailer B** has thin gross margins (price-competitive industry) but enough volume to generate decent absolute profits. The business model requires *operational* excellence — managing inventory, logistics, store operations — to extract small margins from large volumes.
+
+- **Pharma C** has high gross margins (patent-protected pricing) and high operating margins (limited competition during patent life). But the model is fragile — patents expire, generic competition emerges, R&D pipeline must continually replace expiring drugs.
+
+The same revenue produces very different profit profiles. Margin analysis is the first place to look when assessing business quality.
+:::
+
+## Return on Equity (ROE)
+
+The most-cited profitability metric for equity investors:
+
+$$\text{ROE} = \frac{\text{Net Income}}{\text{Average Equity}}$$
+
+ROE measures how much profit the company generates per dollar of shareholders' equity. A company with $10B equity earning $1.5B annually has ROE of 15%.
+
+The DuPont decomposition breaks ROE into three drivers:
+
+$$\text{ROE} = \text{Net Margin} \times \text{Asset Turnover} \times \text{Leverage}$$
+
+$$= \frac{NI}{Rev} \times \frac{Rev}{Assets} \times \frac{Assets}{Equity}$$
+
+This decomposition is one of the most powerful analytical tools in equity analysis because it shows *how* a company achieves its ROE:
+
+- High net margin × low asset turnover × low leverage = high-margin, capital-light business (e.g., software)
+- Low net margin × high asset turnover × low leverage = volume-driven business (e.g., grocery retail)
+- Modest margin × moderate turnover × high leverage = financial business (e.g., banks)
+
+::: {.practitioner-note}
+**DuPont decomposition — three companies with similar ROE**
+
+Each company has 15% ROE, but the path to that ROE differs entirely:
+
+| Company | Net Margin | Asset Turnover | Equity Multiplier (A/E) | ROE |
+|:---|:---:|:---:|:---:|:---:|
+| Software | 25% | 0.6× | 1.0× | **15%** |
+| Grocery Retailer | 2% | 5× | 1.5× | **15%** |
+| Bank | 25% | 0.04× | 15× | **15%** |
+
+Same headline ROE, very different businesses. The software company gets there via high margins and modest asset deployment. The grocer gets there via high asset turnover (selling 5x its asset base annually). The bank gets there via massive leverage (assets are 15x equity, typical for a regulated bank).
+
+These three companies should be compared on different metrics for different questions:
+- Pricing power: software wins by margin
+- Operational efficiency: grocer wins by turnover
+- Capital structure choices: bank's high leverage is structural to the industry, not a sign of risk
+
+The DuPont decomposition reveals what an aggregate ROE doesn't — and prevents the error of treating "15% ROE" as a single thing across very different businesses.
+:::
+
+## Return on Assets (ROA)
+
+$$\text{ROA} = \frac{\text{Net Income}}{\text{Average Assets}}$$
+
+ROA strips out leverage from the profitability picture. A company with $10B assets earning $500M annually has ROA of 5%, regardless of how those assets are financed.
+
+ROA is most useful for cross-company comparisons because leverage choices vary widely. A high-ROE company that achieves it through leverage might be less profitable on an unlevered basis than a lower-ROE peer. ROA reveals the operational profitability before financial engineering.
+
+For banks and other heavily-levered businesses, ROA is the dominant metric — it strips out the leverage that's structural to the industry and shows the underlying margin generation. Bank ROAs of 1-2% are normal; 1.5% is generally good.
+
+## Return on Invested Capital (ROIC)
+
+ROIC is the metric I find most analytically useful for evaluating business quality:
+
+$$\text{ROIC} = \frac{\text{NOPAT}}{\text{Invested Capital}}$$
+
+where NOPAT is net operating profit after tax (essentially: operating income times (1 − tax rate)) and invested capital is debt plus equity minus excess cash.
+
+ROIC measures the return on the capital actually deployed in the business. It's superior to ROE because it strips out:
+
+- Capital structure effects (different debt-to-equity ratios)
+- Excess cash that's not part of operations
+- Non-operating income and expenses
+
+A company with consistent ROIC above its cost of capital is creating economic value. A company with ROIC below its cost of capital is destroying value, no matter what its accounting profits look like.
+
+::: {.misconception}
+**High ROE without high ROIC is often a leverage story**
+
+A common pattern: a company shows ROE of 25% and gets praised for excellent profitability. The DuPont decomposition reveals the company has 5% net margin, 1.0× asset turnover, and 5× equity multiplier (i.e., heavy debt).
+
+The 25% ROE is mostly leverage. The underlying ROIC might be 8-9% — adequate but not exceptional. The same business deleveraged would show ROE of 10%.
+
+This matters for valuation because levered ROE is fragile. In stress scenarios, the leverage that amplifies returns also amplifies losses. The "high ROE" company can become a "low or negative ROE" company very quickly if operations deteriorate.
+
+ROIC eliminates this distortion. It tells you whether the *business* is creating returns above its cost of capital, regardless of how those returns are financed. For bottom-up analysis, ROIC is the metric that matters; ROE is interesting but partially reflects financial engineering rather than business quality.
+:::
+
+## ROIC vs. Cost of Capital
+
+The deepest analytical use of ROIC is comparing it to the **cost of capital** — the blended rate (WACC) the company has to pay to fund its operations. The relationship:
+
+- **ROIC > WACC**: company creates economic value with each dollar invested
+- **ROIC = WACC**: company breaks even economically
+- **ROIC < WACC**: company destroys economic value with each dollar invested
+
+This framework explains why some "growing" companies don't add shareholder value. A company that grows revenue 20% but invests at ROIC below WACC is making the situation *worse* with each new investment, even though the income statement looks better.
+
+The classic example is utilities: regulated utilities often have ROIC very close to WACC by regulatory design (regulators allow returns matching cost of capital). They're not destroying value, but they're not creating much either. Growth in regulated utility companies adds little to intrinsic value beyond the existing capital base.
+
+## What Drives Sustainable Profitability
+
+Working through profitability ratios across many companies, certain patterns emerge that distinguish *sustainably* profitable businesses from temporarily profitable ones:
+
+**Pricing power**: companies that can raise prices without losing customers tend to maintain margins through cycles. Pricing power comes from brands, switching costs, or genuine product differentiation.
+
+**Scale economies**: businesses where unit costs decline as volume grows — software, large retailers, network effects — tend to maintain or expand margins as they grow.
+
+**Capital intensity**: lower capital requirements per dollar of revenue means more cash flow available for shareholders or reinvestment. Asset-light businesses tend to have higher ROIC than asset-heavy ones.
+
+**Recurring revenue**: subscription businesses, regulated utilities, and other recurring-revenue models have more stable margins than transaction-based businesses subject to cyclical demand.
+
+The most attractive businesses combine multiple of these features. Microsoft, for example, has pricing power (brand, switching costs), scale economies (high gross margins, low marginal costs), low capital intensity (asset-light software), and substantial recurring revenue (Office 365, Azure subscriptions). The combination is what produces consistent ROIC well above cost of capital and explains the company's enduring profitability.
+
+## What I Took Away From This Page
+
+Three things stuck with me:
+
+1. **ROIC is the most analytically useful profitability metric.** ROE is widely cited but partially reflects leverage. ROIC strips that out and shows underlying business returns. Comparing ROIC to cost of capital tells you whether the business is creating economic value.
+
+2. **DuPont decomposition reveals the path to profitability.** Same ROE can come from very different combinations of margin, turnover, and leverage. Understanding the path is essential for cross-company comparisons.
+
+3. **Sustainable profitability requires structural advantages.** Pricing power, scale economies, low capital intensity, and recurring revenue — the businesses that maintain high profitability over time tend to have multiple of these features. Profitability without underlying competitive advantages tends to compress under competitive pressure.
+
+## My Take
+
+Profitability ratios are where business quality becomes visible. A business can grow rapidly without being good — many companies have shown that pattern. A business that consistently earns high ROIC over many years is doing something right at a deep level. The combination of high and *sustained* profitability is the strongest single signal of business quality I know.
+
+For my own framework, ROIC and operating margin are the first metrics I look at on any company. If they're consistently strong, the business is worth analyzing further. If they're persistently weak or deteriorating, no valuation exercise will rescue the investment. Profitability is the foundation; everything else builds on it.
+
+This is part of what makes Buffett's "wide moat" framing so compelling, in retrospect. The framework is essentially a way of asking: does this business generate returns on capital that can persist against competitive pressure? Sustained high ROIC is the visible sign of a moat existing. ROIC that compresses over time is the visible sign of a moat eroding. The metric is more valuable than the metaphor.

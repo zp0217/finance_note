@@ -1,0 +1,65 @@
+---
+title: "6. Technical Analysis"
+subtitle: "Trend, momentum, volatility, and volume indicators — and what they actually tell you"
+---
+
+## Why Include Technical Analysis
+
+Technical analysis sits awkwardly inside a curriculum dominated by fundamental valuation, and for fair reasons — chart patterns are easy to mock, and most retail "trading systems" based on indicators are noise. But the indicators traders watch are themselves part of how prices move. When a large enough share of market participants are looking at the same RSI level or the same Bollinger Band, those levels become reflexive — they cause the moves they're supposed to predict. Ignoring that is a choice, not a virtue.
+
+I include this section to take technical indicators seriously as statistical objects: what each one is actually computing, what market behavior it's trying to capture, and where it breaks down. The goal is not to convert the curriculum into a trading manual. It is to make sure I understand what professional traders are actually watching when they make short-term decisions, even when my own framework remains fundamentally-driven.
+
+## What Technical Analysis Is and Isn't
+
+The narrowest defensible definition: **technical analysis is the study of price and volume patterns to forecast future price movements.** It includes chart pattern recognition (head-and-shoulders, double tops, triangles), trend-following signals (moving average crossovers), momentum oscillators (RSI, Stochastic), volatility bands (Bollinger), and volume-based indicators (OBV, volume profile).
+
+What technical analysis is *not*: a coherent theory of market behavior. Different technical schools contradict each other. The same chart can support multiple interpretations. Most academic studies of specific technical indicators find weak or no predictive power once transaction costs are accounted for.
+
+::: {.misconception}
+**Technical analysis is not "scientific" but it's not random either**
+
+Two opposing common framings of technical analysis:
+
+**The dismissive framing**: technical analysis is astrology for finance. Patterns are pattern-matching on noise. Indicators have no genuine predictive power. Anyone who believes in TA is fooling themselves.
+
+**The naive framing**: technical analysis reveals hidden patterns in price action that fundamental analysis can't see. Chart reading is a real skill that produces consistent profits.
+
+Both are wrong. The empirical literature suggests:
+
+- *Most* technical indicators, used in isolation, do not produce significant excess returns after costs
+- *Some* indicators, in some markets, in some periods, have shown statistical edge
+- The reflexive aspect (indicators move prices because traders watch them) is real and partial
+- Behavioral biases create patterns that resemble what TA tries to capture
+
+The honest framing is that technical indicators are weak signals that occasionally have edge but are usually overstated by their proponents and dismissed by their critics. Treating them as one input among many — not as the foundation of a strategy — is the rigorous approach.
+:::
+
+## How I Read Each Indicator
+
+For each indicator, I work through four questions:
+
+1. **What** — the formula and definition
+2. **What it tries to capture** — the market behavior it's designed to detect
+3. **How to read it** — signal interpretation (thresholds, divergences, crossovers)
+4. **Pitfalls** — where it breaks down, and the regimes in which it's useless
+
+This four-part structure forces a discipline: rather than just memorizing rules ("buy when RSI < 30"), I want to understand what the indicator is actually computing, what behavior it presupposes, and when that presupposition fails.
+
+## What This Section Covers
+
+::: {.page-map}
+#### Pages in this section
+
+1. [**Trend Indicators**](./trend_indicators.qmd) — Moving averages, MACD, and the problem of identifying a trend in real time
+2. [**Momentum Indicators**](./momentum_indicators.qmd) — RSI, Stochastic, and what "overbought" actually means
+3. [**Volatility Indicators**](./volatility_indicators.qmd) — Bollinger Bands, ATR, and the statistics underneath
+4. [**Volume Indicators**](./volume_indicators.qmd) — OBV, volume profile, and why volume confirms price
+:::
+
+## My Position on Technical Analysis
+
+For full transparency about how I use these tools: my own analytical framework is fundamentally-driven. I think about cash flows, valuations, macroeconomic context, and policy environments first. Technical indicators are secondary — they help me understand *what other market participants are watching* and how positioning might be set up — but they don't drive my conclusions.
+
+That said, the difference between knowing zero technical analysis and knowing the basics is meaningful. A trader who watches the RSI on the S&P 500 is not doing astrology — they're tracking a specific statistical property of recent price action that other traders are also watching. Understanding what that property is, and what its mainstream interpretation is, lets me read market commentary intelligently. Refusing to engage with technical analysis on principle would mean missing real information about market participant behavior.
+
+The next four pages walk through the major indicator categories with this perspective: what each one is, where the basic intuition is correct, and where the limitations matter.

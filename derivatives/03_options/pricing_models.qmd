@@ -1,0 +1,181 @@
+---
+title: "Pricing Models"
+subtitle: "Black-Scholes, the binomial model, and the assumptions underneath both"
+---
+
+## Two Models, One Idea
+
+There are two pricing models in the curriculum: the **binomial model** and **Black-Scholes-Merton (BSM)**. They look very different on the page — one is a tree of possible stock prices, the other is a closed-form formula involving a normal distribution — but underneath, they are the same argument I introduced in [foundations](../01_foundations/foundations.qmd): build a portfolio that replicates the option's payoff, and the option must cost what the portfolio costs.
+
+The difference is just how the underlying is allowed to move. The binomial model assumes the stock can take exactly two values next period (up or down). BSM assumes the stock follows a continuous random process (geometric Brownian motion) where every infinitesimal step is normally distributed. The binomial model is what you'd build to teach yourself; BSM is what you'd build if you let the time step shrink to zero.
+
+I'll work through the binomial model first because the intuition is much clearer. Then I'll show how BSM is the limit.
+
+## The One-Period Binomial Model
+
+Suppose a stock is at $S_0 = \$100$ today. In one period, it will either go *up* to $S_u = \$110$ or *down* to $S_d = \$90$. The risk-free rate is 5% per period (using simple compounding for clarity).
+
+I want to price a call option struck at $K = \$100$ expiring in one period. The payoffs are:
+
+- If the stock goes up: $C_u = \max(110 - 100, 0) = \$10$
+- If the stock goes down: $C_d = \max(90 - 100, 0) = \$0$
+
+**The replicating portfolio.** I am going to construct a portfolio of shares and cash that pays exactly $\$10$ in the up state and $\$0$ in the down state. If I can find that portfolio, the option must cost what the portfolio costs.
+
+Let me hold $\Delta$ shares of stock and $B$ dollars in the risk-free asset (which grows at 5%). Then:
+
+- In the up state: $110 \Delta + 1.05 B = 10$
+- In the down state: $90 \Delta + 1.05 B = 0$
+
+Subtracting the second from the first: $20 \Delta = 10$, so $\Delta = 0.5$. Substituting back: $1.05 B = 0 - 90(0.5) = -45$, so $B = -\$42.86$.
+
+The replicating portfolio is: long 0.5 shares, short $\$42.86$ in cash (i.e., borrow that amount). The cost today is:
+
+$$
+0.5 \times 100 - 42.86 = \$7.14
+$$
+
+By no-arbitrage, the call must cost $\$7.14$. If it cost more, I'd sell the call and buy the portfolio. If less, I'd buy the call and short the portfolio.
+
+::: {.misconception}
+**What $\Delta$ is**
+
+$\Delta = 0.5$ in the example is the option's **delta** — the number of shares I need to hold to replicate a long-call position. Delta will reappear in the [Greeks](./greeks.qmd) section as the most important sensitivity in options. Notice that it fell out of the replication algebra naturally — it isn't a separate concept added on top.
+:::
+
+## Risk-Neutral Probabilities
+
+There's a clever rewriting of the binomial pricing argument that gets used everywhere in derivatives. Define the **risk-neutral probability** of an up-move:
+
+$$
+p^* = \frac{(1 + r) - d}{u - d}
+$$
+
+where $u = S_u / S_0 = 1.10$ and $d = S_d / S_0 = 0.90$. Plugging in:
+
+$$
+p^* = \frac{1.05 - 0.90}{1.10 - 0.90} = \frac{0.15}{0.20} = 0.75
+$$
+
+Now the option price can be written as:
+
+$$
+C_0 = \frac{p^* \cdot C_u + (1 - p^*) \cdot C_d}{1 + r} = \frac{0.75 \times 10 + 0.25 \times 0}{1.05} = \$7.14
+$$
+
+The same answer, much faster. The key insight is that under $p^*$, the option price is just the *expected payoff* discounted at the risk-free rate. The probability $p^*$ is not the real-world probability of an up-move — it's the probability that makes the *stock* price into a discounted-expectation under the risk-free rate. Once you have it, every derivative on this stock can be priced as a discounted expectation under $p^*$.
+
+This is one of the deepest ideas in derivatives. Most of the apparatus of mathematical finance is just the continuous-time version of this trick.
+
+## Multi-Period Binomial
+
+To price a multi-period option, I extend the tree. Each node has an up-state and a down-state; I work backward from expiration. At each node, the option's value is the discounted risk-neutral expectation of its values in the next period.
+
+Two periods, $u = 1.10$, $d = 0.90$, $r = 5\%$ per period, $S_0 = 100$, $K = 100$.
+
+Tree of stock prices:
+
+```
+                S_uu = 121
+       S_u = 110
+S_0=100         S_ud = 99
+       S_d = 90
+                S_dd = 81
+```
+
+Call payoffs at expiration:
+
+- $C_{uu} = \max(121 - 100, 0) = 21$
+- $C_{ud} = \max(99 - 100, 0) = 0$
+- $C_{dd} = \max(81 - 100, 0) = 0$
+
+Working back. With $p^* = 0.75$:
+
+$$
+C_u = \frac{0.75 \times 21 + 0.25 \times 0}{1.05} = \frac{15.75}{1.05} = \$15.00
+$$
+$$
+C_d = \frac{0.75 \times 0 + 0.25 \times 0}{1.05} = 0
+$$
+$$
+C_0 = \frac{0.75 \times 15 + 0.25 \times 0}{1.05} = \frac{11.25}{1.05} = \$10.71
+$$
+
+The two-period call is worth $\$10.71$, more than the one-period call ($\$7.14$). More time means more chances for the stock to drift higher, and convexity says that helps the call holder.
+
+## Black-Scholes-Merton
+
+If you let the binomial time step shrink to zero — infinitely many infinitesimal up-and-down moves per unit of time — and assume each step has a particular variance, the binomial price converges to the Black-Scholes formula:
+
+$$
+C = S_0 \cdot N(d_1) - K \cdot e^{-rT} \cdot N(d_2)
+$$
+$$
+P = K \cdot e^{-rT} \cdot N(-d_2) - S_0 \cdot N(-d_1)
+$$
+
+where:
+
+$$
+d_1 = \frac{\ln(S_0/K) + (r + \sigma^2/2)T}{\sigma \sqrt{T}}, \qquad d_2 = d_1 - \sigma \sqrt{T}
+$$
+
+and $N(\cdot)$ is the cumulative standard normal distribution.
+
+The structure of the formula is interpretable. $S_0 \cdot N(d_1)$ is roughly the expected stock value when the option ends up in-the-money, weighted by the probability of that. $K \cdot e^{-rT} \cdot N(d_2)$ is the present value of the strike, weighted by the risk-neutral probability of being exercised. The difference is the option's value.
+
+Notice the **five inputs**: $S_0$, $K$, $r$, $T$, and $\sigma$ (volatility). Four of them are observable directly. The fifth — volatility — is not. Volatility is the input that the entire options market is implicitly pricing.
+
+::: {.practitioner-note}
+**A numerical Black-Scholes example**
+
+$S_0 = \$100$, $K = \$100$, $r = 5\%$, $T = 1$ year, $\sigma = 20\%$.
+
+$$
+d_1 = \frac{\ln(1) + (0.05 + 0.02)(1)}{0.20 \times 1} = \frac{0.07}{0.20} = 0.35
+$$
+$$
+d_2 = 0.35 - 0.20 = 0.15
+$$
+
+From standard normal tables: $N(0.35) \approx 0.637$, $N(0.15) \approx 0.560$.
+
+$$
+C = 100 \times 0.637 - 100 \times e^{-0.05} \times 0.560
+$$
+$$
+= 63.70 - 95.12 \times 0.560 = 63.70 - 53.27 = \$10.43
+$$
+
+The 1-year ATM call is worth about $\$10.43$.
+:::
+
+## What the Models Assume — and What They Get Wrong
+
+Both models share a list of assumptions that I want to lay out, because in practice they are all violated to some degree, and the violations are where most of the interesting work in options happens.
+
+1. **Constant volatility.** The model assumes $\sigma$ is a fixed number. In reality, implied volatility varies by strike (the *volatility smile*) and by maturity (the *term structure of vol*). Whole subfields of quantitative finance exist to deal with this.
+
+2. **Lognormal returns.** Stock prices are assumed to follow a continuous lognormal process. Real returns have fat tails — large moves happen far more often than the model says.
+
+3. **Continuous trading and no transaction costs.** The replication argument requires me to rebalance the hedge continuously and pay no fees. Real markets are discrete and frictional.
+
+4. **Constant risk-free rate.** Fine for short-dated options. Less fine for long-dated ones, especially in volatile rate environments.
+
+5. **No dividends (in the basic version).** Dividends are easy to add on, but the basic formula above assumes they don't exist.
+
+The model survives despite these violations because it gives a *common language*. Traders quote options in terms of implied volatility — the $\sigma$ that, when plugged into Black-Scholes, reproduces the market price. That language lets a trader compare, say, a 3-month $\$95$ put on Apple to a 6-month $\$110$ call on Apple in a single number. Even when nobody believes the model literally, everyone uses it as a translator.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **The binomial model is the model.** Black-Scholes is its continuous-time limit. Once I understood the binomial argument, BSM stopped feeling magical.
+
+2. **Risk-neutral probability is a calculation device, not a forecast.** $p^*$ is not what I think will happen. It is the probability that makes the math work, and it produces the no-arbitrage price.
+
+3. **Volatility is the only input the market has to estimate.** The other four inputs are observable. That makes options, in practice, a market in volatility — not a market in direction. A lot of professional options trading is implicitly trading $\sigma$.
+
+## My Take
+
+The honest takeaway from this chapter is that the formulas are less important than the framework they came from. Black-Scholes-Merton is a particular, fragile, often-violated solution to a specific question. The replicating-portfolio argument that *led* to it is far more general and survives most of the assumption breakdowns. When I read about exotic options, structured products, or new models for fat-tailed distributions, the moves I see professionals make are almost always replication-and-no-arbitrage moves dressed up in different math. That is the real tool. The formulas come and go.

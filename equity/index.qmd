@@ -1,0 +1,48 @@
+---
+title: "Equity"
+subtitle: "How shares are issued, valued, and analyzed"
+---
+
+::: {.page-meta}
+Section 02 · Complete
+:::
+
+## Why I Worked on This Subject
+
+::: {.section-overview}
+Equity is where most retail investors first meet markets, and where the question *what is this worth?* is hardest to answer cleanly. A bond has a contract — fixed payments at fixed times, an issuer's promise to pay. A stock has a *residual claim* on whatever is left over after the company pays its bills, salaries, debt service, and taxes. That residual quality is what makes equity analysis interesting, and what makes the difference between price and value worth thinking about.
+
+I came to equity after fixed income on purpose. Fixed income teaches you how to discount known cash flows. Equity teaches you how to *estimate* unknown cash flows — and how much of stock valuation is judgment about the future rather than computation about the present. The math is similar in places (DCF is just present value applied to projected free cash flows), but the analytical work is fundamentally different. In fixed income, the contract is the anchor. In equity, judgment is the anchor.
+:::
+
+## The Core Idea
+
+::: {.big-question}
+What is a residual claim on uncertain future cash flows worth — and how do you separate price from value?
+:::
+
+This is the central question of equity analysis. The price of a stock is whatever the market currently quotes. The value of a stock is what the underlying claim on future cash flows is *actually* worth, given everything you know about the business. The two often differ. The whole apparatus of equity valuation — DCF models, ratios, qualitative analysis — exists to estimate the value carefully enough that you can form an honest view about whether the price is too high, too low, or roughly right.
+
+The complications are also worth flagging. Estimates of future cash flows depend on assumptions that range from defensible to speculative. Discount rates depend on risk assessments that can be debated. Even after you've done all the work, the gap between value and price can persist for years before reversing. Equity analysis requires both rigor and patience — and the discipline to update your views when new information arrives without abandoning them every time the price moves.
+
+## How This Section Is Organized
+
+I worked through equity from the structural (how markets work) to the analytical (how to value a company) to the practical (how to build an equity portfolio). The financial ratios chapter sits between valuation approaches and qualitative analysis because that's where it belongs in the workflow — after you understand the models, before you make the judgment call.
+
+::: {.page-map}
+#### Pages in this section
+
+1. [**Market Organization**](./01_market_organization/market_organization.qmd) — How equity markets are structured: exchanges, indexes, and order types
+2. [**Industry and Company Analysis**](./02_industry_and_company_analysis/industry_and_company_analysis.qmd) — Top-down vs. bottom-up, industry life cycle, and competitive positioning
+3. [**Valuation Approaches**](./03_valuation_approaches/valuation_approaches.qmd) — DCF, relative valuation, and asset-based methods
+4. [**Financial Ratios**](./04_financial_ratios/financial_ratios.qmd) — Profitability, valuation multiples, liquidity, solvency, and efficiency
+5. [**Qualitative Analysis**](./05_qualitative_analysis/qualitative_analysis.qmd) — Moats, management, capital allocation, and what numbers can't tell you
+6. [**Equity Portfolio Construction**](./06_equity_portfolio_construction/equity_portfolio_construction.qmd) — Active vs. passive, concentration, and style
+7. [**Market View**](./07_market_view/market_view.qmd) — My ongoing analysis of equity markets
+:::
+
+## Where to Start
+
+Front to back. The valuation chapter assumes you understand how equity markets work; the ratios chapter assumes you understand the valuation framework; the qualitative chapter is the integration of everything. Skipping ahead works if you have the prerequisites elsewhere, but the section is structured to build cumulatively.
+
+If you only have time for one section, [Valuation Approaches](./03_valuation_approaches/valuation_approaches.qmd) is the one I would point to. Equity valuation is the most-debated topic in investing, and understanding the major frameworks — what each one measures, where each fails — is the foundation for almost any specific equity analysis.

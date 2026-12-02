@@ -1,0 +1,127 @@
+---
+title: "5. Factor Investing"
+subtitle: "Fama-French, smart beta, and the academic case for systematic style premia"
+---
+
+## Why Factor Investing Exists
+
+The CAPM, covered in the [foundations chapter](../01_foundations/foundations.qmd), claims that an asset's expected return depends only on its beta — its exposure to the broad market. The empirical literature, going back to the 1970s, has shown this single-factor model to be incomplete. Other characteristics — a stock's size, its valuation multiples, its recent return — also predict expected returns, in ways that CAPM cannot explain.
+
+The response in academic finance has been to add additional factors. The most influential framework is the **Fama-French three-factor model**, published in 1993, which extended CAPM by adding size and value factors. Subsequent extensions added momentum (Carhart 1997), profitability and investment (Fama-French 2015), and many others.
+
+The practical consequence is **factor investing** — strategies that systematically tilt portfolios toward exposures that the academic literature has identified as historically rewarded. This is the bridge between academic finance and applied portfolio management, and it is now a multi-trillion-dollar industry called variously "smart beta," "factor investing," or "systematic equity strategies."
+
+This chapter walks through the major factors, what each one captures, and the deeper question of whether factor premia will continue to exist now that they're widely known.
+
+## The Original Fama-French Three Factors
+
+The Fama-French model expresses an asset's expected excess return as a linear combination of three factors:
+
+$$
+E(R_i) - R_f = \beta_{Mkt} \cdot \text{Mkt} + \beta_{SMB} \cdot \text{SMB} + \beta_{HML} \cdot \text{HML}
+$$
+
+where:
+
+- **Mkt** is the market excess return (same as in CAPM)
+- **SMB** ("Small Minus Big") is the return on small-cap stocks minus the return on large-cap stocks
+- **HML** ("High Minus Low") is the return on high book-to-market (value) stocks minus low book-to-market (growth) stocks
+
+The empirical claim is that small-cap stocks earn a premium over large-cap stocks (positive SMB premium), and value stocks earn a premium over growth stocks (positive HML premium). These premiums exist *after* controlling for market beta — meaning they're not just compensation for having more market exposure.
+
+::: {.practitioner-note}
+**Historical factor premiums (US, 1963-2024)**
+
+Approximate annualized returns to the long-short factor portfolios:
+
+- **Mkt-Rf** (market over risk-free): ~7%
+- **SMB** (small minus big): ~2-3%
+- **HML** (value minus growth): ~3-4% (over the full period; much weaker in 2010s)
+- **MOM** (winners minus losers, momentum): ~6-8%
+- **PR1YR** (profitability premium): ~3-4%
+- **CMA** (conservative minus aggressive investment): ~3%
+
+These are gross premiums before transaction costs, taxes, and implementation friction. Real-world realized returns to factor strategies have been meaningfully lower than these numbers — often by 1-3 percentage points after costs.
+
+The **value factor (HML)** had a particularly difficult period from roughly 2007-2020, with cumulative drawdown of more than 30% — meaning value stocks substantially underperformed growth over that 13-year period. This was the longest and deepest value drawdown in modern history. Whether the post-2020 reversion (during which value strongly outperformed) represents the resumption of a long-run premium or a temporary cyclical effect is one of the live debates in factor investing.
+:::
+
+## Why Factors Earn Premiums
+
+A natural question is: if factor premiums are real, why don't they get arbitraged away? Multiple explanations have been proposed:
+
+**Risk-based explanations**: factor premiums compensate investors for taking on specific kinds of risk. Small-cap stocks are riskier in ways CAPM doesn't capture (less liquid, more sensitive to macroeconomic conditions). Value stocks tend to underperform during economic stress, exactly when investors need their portfolios to hold up. The premiums are real returns for real risks.
+
+**Behavioral explanations**: factor premiums result from investors making systematic errors. Investors overpay for "exciting" growth stocks and avoid "boring" value stocks. Investors chase recent winners (creating momentum) rather than buying recent losers. These behaviors are predictable and persistent enough that systematic strategies can profit by taking the other side.
+
+**Limits-to-arbitrage explanations**: even if rational investors recognize factor premiums, structural constraints limit their ability to fully arbitrage them away. Short-selling is expensive and risky. Drawdowns to factor strategies can persist for years (as the 2007-2020 value drawdown showed), pushing capital out of factor strategies even as the long-run case remains intact.
+
+The honest answer is probably a combination of all three. Factor premiums are real, but they exist for multiple reasons, not all of them stable across time and regime.
+
+## The Major Factors Beyond Size and Value
+
+Subsequent research extended the Fama-French framework with additional factors:
+
+**Momentum**. Stocks that have outperformed over the past 6-12 months tend to continue outperforming over the next 6-12 months. The momentum effect is one of the most robust factors in academic finance — it has been documented across asset classes (stocks, bonds, commodities, currencies) and across time periods. The MOM premium has historically been one of the largest factor premiums (6-8% per year), but it comes with significant tail risk — momentum strategies have occasional severe drawdowns ("momentum crashes") during market reversals.
+
+**Quality / Profitability**. Companies with high return on equity, stable earnings, and strong balance sheets earn higher returns than companies with weak fundamentals, even after controlling for size and value. The quality premium has been more reliable in recent decades than some other factors. Warren Buffett's success has been substantially attributed to a combination of quality and value factor exposures.
+
+**Low Volatility / Low Beta**. The CAPM predicts that high-beta stocks should earn higher returns than low-beta stocks. The empirical reality is the opposite — low-volatility stocks have historically *outperformed* high-volatility stocks on a risk-adjusted basis. This "low volatility anomaly" is one of the strongest empirical contradictions of CAPM. The likely explanation involves leverage constraints — investors who can't borrow seek high-beta exposure to amplify returns, bidding up high-beta stocks beyond fair value.
+
+**Size**. The size premium (small caps over large caps) was a major focus of early factor research but has been more controversial recently. The premium has been weaker since the original Fama-French paper was published, leading some to argue it never existed (and was a data-mining artifact) while others argue it has just been compressed by increased small-cap institutional ownership.
+
+::: {.misconception}
+**"Smart beta" is mostly factor investing in marketing-friendly packaging**
+
+The term "smart beta" became popular in the 2010s as a marketing label for systematic factor strategies. The implication is that these strategies offer "alpha-like" returns at "beta-like" costs.
+
+The reality is more mundane. Smart beta strategies are systematic exposures to the same factors academic research has identified — usually some combination of value, quality, low-volatility, and momentum. They are typically delivered as ETFs with expense ratios of 15-50 basis points, vs. 5-10 basis points for cap-weighted index funds. The "alpha" they offer is just the expected factor premium, which is real but not magical.
+
+This is fine — factor investing is a sensible portfolio management approach for many investors. But the marketing should be calibrated to the reality. Smart beta is a way to access factor premiums in a low-cost, transparent vehicle. It is not a way to capture alpha that traditional active managers couldn't capture. And the factor premiums it harvests are subject to the same multi-year drawdowns that hit any factor strategy.
+:::
+
+## Factor Crowding and Future Returns
+
+A central concern in factor investing is that as more capital flows into factor strategies, the premiums get arbitraged away. If millions of investors are systematically buying value stocks and shorting growth stocks, the buying pressure should drive value stock prices up (lowering future returns) and growth stock prices down (raising future returns). The factor premium should compress.
+
+The empirical evidence on this concern is mixed. Some factor premiums (size, in particular) have been weaker since they were first published. Others (momentum, quality) have remained more stable. Whether the remaining premiums will eventually compress is genuinely uncertain.
+
+The structural reasons factor premiums might persist:
+
+- **Behavioral biases are durable.** Investors continue to chase recent winners, overpay for exciting growth, and underweight unfashionable industries — even after academic research has identified these as predictable mistakes.
+- **Implementation friction limits arbitrage.** Pure factor portfolios face transaction costs, capacity constraints, and tracking error vs. cap-weighted benchmarks that limit how much capital can rationally pursue them.
+- **Career risk discourages contrarian positioning.** A manager who under-weights growth during a long growth-led market cycle (as 2010-2020) faces severe career risk even if the factor premium is real over longer horizons. This discourages enough capital from pursuing factor strategies to fully arbitrage the premiums.
+
+The honest conclusion is that factor premiums are likely to persist in some form, but probably at compressed levels relative to historical averages. Investors using factor strategies should expect lower realized returns than the historical literature implies and should size their factor allocations with appropriate humility about future performance.
+
+## Multi-Factor Portfolios
+
+In practice, sophisticated factor strategies combine multiple factors rather than concentrating in any single one. The arguments for multi-factor combinations:
+
+**Diversification across factors.** Different factors do well in different environments. Value tends to do well in early recoveries; momentum does well in trending markets; quality does well in stress. Combining them produces a more stable return profile.
+
+**Correlation patterns.** Some factors (like value and momentum) have historically been negatively correlated — they tend to do well at different times. Combining them produces lower volatility than either alone.
+
+**Reduction of single-factor drawdown risk.** A pure value strategy faced a 30%+ drawdown during 2007-2020; a pure momentum strategy faced 50%+ drawdowns during momentum crashes. A multi-factor portfolio with exposure to both is much more robust to either single-factor's underperformance.
+
+The practical implementation can be either *integrated* (a single portfolio scoring stocks on multiple factors) or *bottom-up* (combining several single-factor portfolios). The integrated approach is theoretically more efficient; the bottom-up approach is more transparent and easier to attribute.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **Factor investing is the bridge from academic finance to practical portfolio construction.** The CAPM's empirical failures didn't invalidate the framework — they just showed it was incomplete. Multi-factor models are direct extensions, and they connect to investable strategies.
+
+2. **Factor premiums are real but compressed.** The premiums documented in academic research have been smaller in recent decades, and post-cost realized returns have been lower still. Investors should expect lower factor returns than historical averages and size their allocations accordingly.
+
+3. **Multi-factor combinations are more robust than any single factor.** Different factors do well at different times. Combining them reduces single-factor drawdown risk while preserving most of the return premium.
+
+## My Take
+
+What I find most valuable about working through factor investing is the way it reframes the active vs. passive debate. The traditional framing pits "stockpickers" against "indexers" — active managers who try to beat the market vs. passive investors who accept market returns. Factor investing is something different: a *systematic, rule-based* approach to capturing specific risk premia that the academic literature has identified.
+
+This is neither pure active nor pure passive. It's systematic active management. The portfolio decisions are rule-based, but they're not market-cap weighted. The implementation is transparent and low-cost, but it deviates from the broad market in deliberate ways.
+
+The discipline of factor investing, in the right form, is appealing because it doesn't require predicting the future. It requires only believing that the historical patterns will continue to be at least partly true going forward — that value stocks will tend to outperform growth, that momentum will tend to persist, that quality companies will deliver excess returns. These are weaker claims than "I can pick the winning stocks," and they have much stronger empirical support.
+
+The honest limitation is that factor premiums vary enormously over short and medium horizons. An investor in a 30%+ value drawdown like 2007-2020 needs a very long horizon and strong conviction to stay invested. The strategies are not "set and forget" — they require behavioral discipline to maintain through the inevitable drawdowns. That discipline is what most retail investors lack, and it's why factor strategies, despite being well-supported by academic evidence, often produce disappointing realized returns for the investors who pursue them.

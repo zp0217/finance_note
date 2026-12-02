@@ -1,0 +1,26 @@
+---
+title: "About"
+subtitle: "Why I am writing this"
+---
+
+::: {.page-meta}
+About
+:::
+
+## Background
+
+::: {.mv-placeholder}
+To be written. Personal background, why finance, what drew you in.
+:::
+
+## Why a Public Site
+
+::: {.mv-placeholder}
+To be written. The argument for self-teaching in public — why writing publicly forces clarity, why the process matters as much as the output.
+:::
+
+## How to Reach Me
+
+::: {.mv-placeholder}
+To be written. Email, LinkedIn, etc.
+:::

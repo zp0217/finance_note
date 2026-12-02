@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Zoo Un Park">
+
+<title>4. Real Assets – Notes on Finance</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Notes on Finance</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fixed_income/index.html"> 
+<span class="menu-text">Fixed Income</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../equity/index.html"> 
+<span class="menu-text">Equity</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../derivatives/index.html"> 
+<span class="menu-text">Derivatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../alternatives/index.html"> 
+<span class="menu-text">Alternatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../portfolio_management/index.html"> 
+<span class="menu-text">Portfolio Management</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fx/index.html"> 
+<span class="menu-text">FX</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-real-assets-are" id="toc-what-real-assets-are" class="nav-link active" data-scroll-target="#what-real-assets-are">What Real Assets Are</a></li>
+  <li><a href="#real-estate" id="toc-real-estate" class="nav-link" data-scroll-target="#real-estate">Real Estate</a></li>
+  <li><a href="#the-cap-rate-framework" id="toc-the-cap-rate-framework" class="nav-link" data-scroll-target="#the-cap-rate-framework">The Cap Rate Framework</a></li>
+  <li><a href="#infrastructure" id="toc-infrastructure" class="nav-link" data-scroll-target="#infrastructure">Infrastructure</a></li>
+  <li><a href="#commodities" id="toc-commodities" class="nav-link" data-scroll-target="#commodities">Commodities</a></li>
+  <li><a href="#natural-resources" id="toc-natural-resources" class="nav-link" data-scroll-target="#natural-resources">Natural Resources</a></li>
+  <li><a href="#what-i-took-away-from-this-chapter" id="toc-what-i-took-away-from-this-chapter" class="nav-link" data-scroll-target="#what-i-took-away-from-this-chapter">What I Took Away From This Chapter</a></li>
+  <li><a href="#my-take" id="toc-my-take" class="nav-link" data-scroll-target="#my-take">My Take</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">4. Real Assets</h1>
+<p class="subtitle lead">Real estate, infrastructure, commodities, and natural resources</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Zoo Un Park </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="what-real-assets-are" class="level2">
+<h2 class="anchored" data-anchor-id="what-real-assets-are">What Real Assets Are</h2>
+<p>Real assets are tangible, physical assets that derive their value from their intrinsic properties — usefulness, scarcity, productivity — rather than from contractual claims on someone else’s cash flows. A bond is a financial asset (a contractual claim on coupon and principal payments). A share of stock is a financial asset (a residual claim on a corporation’s cash flows). A piece of farmland, an office tower, a copper mine, a solar farm — these are real assets. Their value comes from what they physically produce or provide.</p>
+<p>The category is unified by a shared set of investment characteristics:</p>
+<ul>
+<li><strong>Inflation linkage</strong> — real asset values tend to track inflation more closely than financial assets, because the underlying goods and services they produce are themselves part of the inflation basket.</li>
+<li><strong>Long duration</strong> — most real assets have very long economic lives (decades for buildings; centuries for forests; perpetually for land).</li>
+<li><strong>Heavy capital intensity</strong> — they require large upfront investment and ongoing maintenance.</li>
+<li><strong>Illiquidity</strong> — real assets transact infrequently and at high cost, with no continuous public market.</li>
+</ul>
+<p>The four major sub-categories are real estate, infrastructure, commodities, and natural resources. Each has its own dynamics, but the structural reasons institutional investors hold them are similar across the category.</p>
+</section>
+<section id="real-estate" class="level2">
+<h2 class="anchored" data-anchor-id="real-estate">Real Estate</h2>
+<p>Real estate is the largest real-asset category by global market value, estimated at $300+ trillion globally — larger than the combined value of all global stocks and bonds. It is also the real asset that most retail investors have direct exposure to through home ownership, even when they don’t think of themselves as real-asset investors.</p>
+<p><strong>Investable forms:</strong></p>
+<ul>
+<li><strong>Direct property ownership</strong> — buying buildings, land, or homes outright</li>
+<li><strong>Real estate investment trusts (REITs)</strong> — publicly traded companies that own portfolios of real estate, distributing most of their income as dividends</li>
+<li><strong>Private real estate funds</strong> — closed-end funds, similar to private equity, that invest in property over multi-year holding periods</li>
+<li><strong>Real estate debt</strong> — loans secured by property (mortgages, CMBS)</li>
+</ul>
+<p>The major property types — office, retail, industrial, residential, hotel, specialty (data centers, cell towers, healthcare) — have different risk and return profiles, and their relative attractiveness shifts dramatically with macroeconomic conditions and structural change.</p>
+<div class="practitioner-note">
+<p><strong>A simplified real estate return decomposition</strong></p>
+<p>A real estate investment’s total return is typically decomposed into three components:</p>
+<ol type="1">
+<li><strong>Income return</strong> — rental income net of operating costs, divided by property value. For a stabilized commercial building this is typically 4-8% annually.</li>
+<li><strong>Appreciation</strong> — the change in property value over time, driven by NOI (net operating income) growth and changes in cap rates.</li>
+<li><strong>Leverage effect</strong> — most institutional real estate is held with 50-70% debt; the leverage amplifies both income and appreciation returns (and losses).</li>
+</ol>
+<p>Worked example: a $10M property purchased with $3M equity and $7M debt at 5% interest. - Year 1 NOI: $600K (6% cap rate) - Interest expense: $350K - Cash income to equity: $250K, or 8.3% on $3M equity - Property appreciates 3% to $10.3M; equity value rises to $3.3M - Total equity return: $250K cash + $300K appreciation = $550K, or 18.3% on $3M</p>
+<p>The leverage transforms a 9% unlevered return ($600K + $300K on $10M) into an 18% levered return on the equity. This is the basic arithmetic of real estate investment — and it is why downturns in property values are so painful: the same leverage that amplifies returns in good years amplifies losses in bad years.</p>
+</div>
+</section>
+<section id="the-cap-rate-framework" class="level2">
+<h2 class="anchored" data-anchor-id="the-cap-rate-framework">The Cap Rate Framework</h2>
+<p>The single most important valuation concept in real estate is the <strong>capitalization rate</strong> (cap rate):</p>
+<p><span class="math display">\[
+\text{Cap Rate} = \frac{\text{Net Operating Income (NOI)}}{\text{Property Value}}
+\]</span></p>
+<p>A property with $600K of NOI selling for $10M trades at a 6% cap rate. Conceptually, the cap rate is roughly the unlevered yield on the property — what the buyer earns annually as a fraction of the price paid.</p>
+<p>Cap rates compress when investors are willing to pay higher prices for the same NOI (signaling optimism about future growth, low competing yields, or strong capital flows into real estate). They expand when investors demand more income relative to the price (signaling pessimism, rising rates, or weakening fundamentals).</p>
+<p>The relationship between cap rates and interest rates is loose but real. When interest rates fall, cap rates tend to fall too — because the alternative (bond yields) is less attractive, and because lower borrowing costs allow buyers to bid more for the same property. When rates rise, cap rates tend to expand. This is one of the cleanest real-asset linkages to broader monetary conditions.</p>
+</section>
+<section id="infrastructure" class="level2">
+<h2 class="anchored" data-anchor-id="infrastructure">Infrastructure</h2>
+<p>Infrastructure investing means buying or building long-lived physical assets that provide essential services — toll roads, airports, seaports, power generation, water utilities, pipelines, telecom towers, fiber networks. The category has grown substantially over the past two decades as governments have shifted from owning these assets directly to leasing or selling them to private investors.</p>
+<p>The investment thesis is structural. Infrastructure assets typically have:</p>
+<ul>
+<li><strong>Long contracted cash flows</strong> — many infrastructure assets operate under regulated tariffs or long-term contracts, providing predictable income for 20-30+ years.</li>
+<li><strong>Inflation pass-through</strong> — most regulatory frameworks index tariffs to inflation, so infrastructure income rises with the price level.</li>
+<li><strong>Limited competition</strong> — it’s hard to build a competing toll road next to an existing one.</li>
+<li><strong>High entry barriers</strong> — the capital required to enter the asset class deters most non-institutional capital.</li>
+</ul>
+<p>These characteristics make infrastructure attractive to long-horizon institutions like pension funds and sovereign wealth funds, which need durable cash flows that match their long-dated liabilities. The category is dominated by institutional capital — Australian and Canadian pension funds, in particular, have been pioneers in direct infrastructure investing.</p>
+<div class="misconception">
+<p><strong>Infrastructure isn’t always “boring and stable”</strong></p>
+<p>The marketing case for infrastructure presents it as low-risk, bond-like, with stable inflation-linked cash flows. The reality varies considerably:</p>
+<ul>
+<li><strong>Regulated utilities</strong> approximately fit the description — predictable returns within tight bands.</li>
+<li><strong>Demand-based infrastructure</strong> — toll roads, airports — have substantial economic sensitivity. Toll road traffic in the 2008 recession fell 10-20%; airport passenger numbers in 2020 collapsed 60%+.</li>
+<li><strong>Greenfield projects</strong> (building from scratch) are venture-like in their risk profile — construction overruns, regulatory delays, and demand uncertainty can make returns highly variable.</li>
+</ul>
+<p>Lumping these together under “infrastructure” obscures very different risk profiles. The “stable” portion of infrastructure is a subset, and it is the smallest and most expensive sub-category.</p>
+</div>
+</section>
+<section id="commodities" class="level2">
+<h2 class="anchored" data-anchor-id="commodities">Commodities</h2>
+<p>Commodities are the most volatile and most specialized of the real asset categories. They include energy (oil, natural gas), metals (gold, copper, aluminum), agricultural products (wheat, corn, soybeans), and other tangible inputs to production.</p>
+<p>Direct ownership of commodities is operationally difficult — you can’t easily store crude oil in your portfolio. Most commodity exposure is gained through futures contracts, ETFs that hold futures, or equity in companies that produce commodities. Each has its own challenges:</p>
+<ul>
+<li><strong>Futures-based exposure</strong> suffers from “roll yield” issues. When the futures curve is in contango (longer-dated contracts more expensive than near-dated), each rollover is a small loss. For oil in particular, this has historically eroded long-only commodity returns substantially.</li>
+<li><strong>ETF exposure</strong> inherits the same roll-yield problem if the ETF holds futures.</li>
+<li><strong>Producer-equity exposure</strong> is correlated with commodity prices but also exposed to operational, financial, and managerial factors of the specific companies.</li>
+</ul>
+<div class="practitioner-note">
+<p><strong>Why long oil futures hasn’t worked over the long run</strong></p>
+<p>Crude oil prices have risen substantially over the past 30 years, but a long-only futures position in crude has not. The reason is the structural cost of rolling futures contracts.</p>
+<p>Oil futures spend most of the time in contango — meaning a contract for delivery 6 months out costs more than the spot price. Each time a long-only investor rolls their position from the expiring contract to the next one, they sell low and buy high, paying the contango “tax.”</p>
+<p>Over 30 years, this roll cost has compounded to wipe out most of the spot-price gains. The S&amp;P GSCI commodity index, which tracks long-only commodity futures positions, has substantially underperformed long-only equities despite the headline rise in commodity prices.</p>
+<p>The lesson: there is no straightforward way to “buy and hold” commodities. The structural costs of futures-based exposure are large, and producer-equity exposure carries equity risk on top of commodity risk.</p>
+</div>
+</section>
+<section id="natural-resources" class="level2">
+<h2 class="anchored" data-anchor-id="natural-resources">Natural Resources</h2>
+<p>Natural resources include timberland, farmland, mining royalties, water rights — productive assets that derive value from biological or geological growth over long periods. The category overlaps with commodities (which they ultimately produce) but has different investment characteristics because the assets themselves are durable.</p>
+<p>Timberland is the canonical institutional example. A pension fund that owns 100,000 acres of pine forest earns income from periodic harvests (typically every 30-50 years for timber), but the trees themselves grow physically over time, increasing the volume of harvestable wood by 4-8% per year. The biological return is real — and largely independent of financial markets.</p>
+<p>Farmland has similar characteristics. Returns come from a combination of cash rent (farmers paying to use the land) and land appreciation, both of which have historically outpaced inflation over long horizons.</p>
+<p>These categories are too small to materially affect most portfolios, and the investable supply is limited (most of the world’s farmland is held by individual farmers; most timberland by paper companies or governments). They are most relevant as a small specialized allocation for very large institutional investors with deep operational expertise — TIAA, the Yale endowment, large sovereign wealth funds — rather than as a mainstream asset-class allocation.</p>
+</section>
+<section id="what-i-took-away-from-this-chapter" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-took-away-from-this-chapter">What I Took Away From This Chapter</h2>
+<p>Three things stuck with me:</p>
+<ol type="1">
+<li><p><strong>Real assets are inflation-linked, but only loosely.</strong> The textbook claim that real assets hedge inflation is true on long horizons but fails over shorter ones. The cap-rate compression that drives real estate returns in low-rate environments can reverse rapidly when rates rise — even if inflation is also rising.</p></li>
+<li><p><strong>The label hides large differences.</strong> “Real estate” includes office, retail, industrial, residential, and specialty types with very different fundamentals. “Infrastructure” includes regulated utilities and demand-based assets with vastly different risk profiles. The category is too broad to be useful for asset allocation; the subcategories matter more.</p></li>
+<li><p><strong>Commodities are operationally difficult to own.</strong> Long-only commodity exposure via futures has historically delivered poor returns due to roll yield. The cleanest way to get commodity exposure is via producer equities, which carries its own equity-market exposure. There is no “buy and hold” commodity strategy that has worked well historically.</p></li>
+</ol>
+</section>
+<section id="my-take" class="level2">
+<h2 class="anchored" data-anchor-id="my-take">My Take</h2>
+<p>What I find most interesting about real assets, having worked through them, is how much of the case for them turns on <em>long horizons</em>. The inflation-linkage argument, the illiquidity premium argument, the diversification argument — all become much stronger when the investor has decades to wait out cycles, and much weaker when the horizon is shorter.</p>
+<p>This is, again, the endowment-model framework I keep coming back to. Real assets work best for investors with effectively perpetual horizons (endowments, sovereign wealth funds), reasonable funding stability (so they don’t have to liquidate during cyclical downturns), and the operational expertise to manage illiquid holdings. For everyone else, the case is weaker — and retail-accessible real-asset products (REIT funds, commodity ETFs, infrastructure mutual funds) typically capture a sanitized version of the asset class with much of the illiquidity premium stripped out.</p>
+<p>The honest framing is: real assets are an asset class for sophisticated, long-horizon investors. The marketing of “inflation hedges” and “diversification” to retail investors usually oversells what these products can actually deliver. The category is real and useful — but only for investors equipped to use it.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/c2db6c1e-8136-40b0-8fe1-da5d16f39c51\.netlify\.app\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Notes on Finance — Zoo Un Park</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

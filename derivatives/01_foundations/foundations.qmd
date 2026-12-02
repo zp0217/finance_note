@@ -1,0 +1,109 @@
+---
+title: "1. Foundations"
+subtitle: "What a derivative is, and the two ideas that drive almost every pricing result in the field"
+---
+
+## Starting With a Cleaner Definition
+
+The first time I saw a textbook define a derivative, I thought the definition was useless. *"A derivative is a financial instrument whose value depends on the value of an underlying asset."* Technically correct, but it tells you nothing about why anyone would want one. The definition I eventually settled on — and the one I want to keep using throughout this section — is more operational:
+
+> A derivative is a contract that lets you take, give away, or transform a specific exposure to an underlying, without necessarily owning it.
+
+The "without necessarily owning it" part is what makes derivatives interesting. If I want exposure to oil prices, I do not need to actually buy and store barrels of oil. I can buy a futures contract. If I want to give away the risk of my stock portfolio falling, I do not need to sell my stocks. I can buy a put option. The derivative is the contract that lets the exposure travel separately from the asset.
+
+## The Four Categories
+
+The CFA curriculum splits derivatives into a small number of categories, and the split is genuinely useful because each category has a different shape of payoff.
+
+| Category | Payoff Shape | Example |
+|:---|:---|:---|
+| Forward / Future | Linear (symmetric) | Wheat futures contract |
+| Swap | Linear (a series of forwards) | Interest rate swap |
+| Option | Convex (asymmetric) | Equity call option |
+| Credit derivative | Conditional payoff | Credit default swap |
+
+The most important distinction, for me, is the one between **linear** and **non-linear** payoffs. Forwards, futures, and swaps are linear: if the underlying moves up by 1%, the payoff moves by some fixed multiple of 1%. Options are non-linear: the payoff bends. That bending is what makes options both more expensive and more interesting than forwards on the same underlying — and it is the reason options need their own [section](../03_options/options.qmd).
+
+## OTC vs. Exchange-Traded
+
+The other distinction worth getting straight from the start is *where* the contract trades.
+
+**Exchange-traded derivatives** are standardized contracts that trade on a central exchange. The exchange acts as the counterparty to both sides — when I buy a futures contract, my counterparty is technically the clearinghouse, not the person on the other side of the trade. This eliminates counterparty risk almost entirely, but it requires the contracts to be standardized: every contract has the same size, the same delivery date, the same specification. You cannot ask for a "slightly different" version.
+
+**Over-the-counter (OTC) derivatives** are bilateral contracts negotiated directly between two parties — usually a corporation or asset manager on one side, and a dealer bank on the other. The terms are whatever the two parties agree to. The cost of this flexibility is counterparty risk: if the bank on the other side of my swap goes bankrupt, my contract is worth whatever the bankruptcy estate eventually pays me, which is often much less than what the contract was supposed to be worth.
+
+This distinction matters because it shapes what kinds of derivatives exist where. Almost all options on individual stocks are exchange-traded. Almost all interest rate swaps are OTC (though they are now centrally cleared, which is a halfway point). The choice between OTC and exchange-traded is a choice between flexibility and counterparty safety.
+
+## The Argument That Drives All Pricing
+
+There is one argument in derivatives that gets used over and over, in different forms, to price everything from the simplest forward to the most complex structured product. It is worth slowing down on, because once you understand it the rest of the math becomes much less mysterious.
+
+The argument is **no-arbitrage by replication**. It goes like this:
+
+> Suppose I can construct a portfolio of underlying assets and cash whose payoff *exactly matches* the payoff of a derivative, in every possible state of the world. Then the derivative must cost the same as that portfolio. If the derivative costs more, I can sell the derivative and buy the portfolio, locking in a riskless profit. If the derivative costs less, I can buy the derivative and short the portfolio, locking in a riskless profit. Either of these is an arbitrage, and competitive markets do not allow arbitrages to persist.
+
+Every derivative pricing formula I encountered in the curriculum is a worked-out version of this argument. The Black-Scholes formula for option prices is just the cost of a particular replicating portfolio (a dynamically rebalanced position in stock and cash). The forward price formula is the cost of buying the underlying today and carrying it to the forward date. The swap rate is whatever rate makes the present value of the fixed leg equal to the present value of the floating leg.
+
+::: {.misconception}
+**What no-arbitrage is, and what it isn't**
+
+No-arbitrage is *not* the claim that markets are efficient or that prices are "right." It is a much weaker claim: prices cannot offer riskless profits. There can be enormous mispricings, dumb investors, and irrational momentum, and no-arbitrage will still hold — because if there were a riskless profit anywhere, sophisticated traders would close it in seconds.
+
+This is why no-arbitrage is the foundation of derivative pricing. It does not require any assumption about which way markets are going. It only requires that there are *some* traders willing to do an arbitrage when one appears, which is a much safer thing to assume.
+:::
+
+## A First Worked Example: Pricing a Forward
+
+Let me do the smallest possible version of the no-arbitrage argument, on the simplest possible derivative — a forward contract on a non-dividend-paying stock — to make this concrete.
+
+A **forward contract** is an agreement to buy a stock at a specified price $F$ on a specified future date $T$. No money changes hands today. At time $T$, the buyer pays $F$ and receives the stock; if the stock is then worth $S_T$, the buyer's payoff is $S_T - F$.
+
+The question is: what should $F$ be?
+
+I have two ways to acquire a share of stock at time $T$:
+
+**Strategy A.** Enter into a forward contract today. At time $T$, pay $F$ and receive the stock. My total cost in present-value terms is $F \cdot e^{-rT}$ (the present value of the future payment).
+
+**Strategy B.** Borrow $S_0$ today at the risk-free rate $r$. Use it to buy the stock today. At time $T$, I owe $S_0 \cdot e^{rT}$ on the loan, and I have the stock. My total cost in present-value terms is $S_0$.
+
+Both strategies leave me with one share of stock at time $T$. Both are riskless in the sense that the cost is locked in today. By no-arbitrage, the cost of both strategies must be equal:
+
+$$
+F \cdot e^{-rT} = S_0
+$$
+
+Solving for $F$:
+
+$$
+F = S_0 \cdot e^{rT}
+$$
+
+That is the forward price formula. It says the forward price is just the spot price grown at the risk-free rate to the forward date. The intuition is: if I want a stock at time $T$, I can either pay you $F$ then, or I can buy it now and finance it. The market will not let those two costs differ.
+
+::: {.practitioner-note}
+**A numerical version**
+
+A stock trades at $S_0 = \$100$. The risk-free rate is $r = 5\%$. What is the 1-year forward price?
+
+$$
+F = 100 \cdot e^{0.05 \times 1} = 100 \cdot 1.0513 = \$105.13
+$$
+
+If a dealer offered me a 1-year forward at $\$108$, I would: short the forward at $\$108$, borrow $\$100$, buy the stock today. At year 1: deliver the stock for $\$108$, repay $\$105.13$ on the loan, pocket $\$2.87$ riskless. Markets do not let that persist.
+:::
+
+This is the entire logic of derivative pricing in miniature. The rest of the section is variations on this argument — sometimes much harder ones, but always the same shape.
+
+## What I Took Away From This Chapter
+
+Three ideas, in order of importance:
+
+1. **A derivative's value is a function of an underlying and a contract.** Once you know what the contract specifies and what the underlying is doing, you have everything you need.
+
+2. **No-arbitrage by replication is the master pricing argument.** Every pricing formula in this section is an instance of it. When I get confused about why a formula has the form it does, I go back and ask: what is the replicating portfolio?
+
+3. **The split between linear and non-linear payoffs is the most important taxonomy.** It is the reason options need so much more machinery than forwards. Holding this distinction in mind makes the rest of the section much less overwhelming.
+
+## My Take
+
+The thing that surprised me about derivatives, once I worked through them seriously, is how *uncreative* the pricing logic is. Almost every result is the same argument applied to a slightly different setting. This is reassuring — it means the field is not as deep as the vocabulary makes it seem — but it is also a warning. Most of the danger in derivatives is not in the pricing. It is in the assumptions underneath: that you can actually borrow at the risk-free rate, that you can short the underlying, that markets are open, that your counterparty pays. The math is honest. The assumptions sometimes are not. That is something I want to keep coming back to in the later sections.

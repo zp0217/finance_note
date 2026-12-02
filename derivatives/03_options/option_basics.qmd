@@ -1,0 +1,137 @@
+---
+title: "Option Basics"
+subtitle: "Calls, puts, payoffs, intrinsic vs. time value, and put-call parity"
+---
+
+## The Two Building Blocks
+
+Almost every option strategy in existence is built out of two primitive contracts: calls and puts. Once you understand these two, the rest of the options world is recombination.
+
+A **call option** gives the buyer the right, but not the obligation, to *buy* the underlying at a fixed price (the strike, $K$) on or before a specified date.
+
+A **put option** gives the buyer the right, but not the obligation, to *sell* the underlying at the strike on or before a specified date.
+
+The buyer of either pays a premium upfront. The seller (also called the *writer*) receives the premium and takes on the obligation to deliver, if the buyer exercises.
+
+The "or before" qualifier separates two styles. **American** options can be exercised any time before expiration. **European** options can only be exercised at expiration. Most index options are European; most equity options are American. The distinction matters for pricing — American options are worth at least as much as European, and sometimes strictly more — but for almost all of what follows I will assume European, because the math is cleaner.
+
+## Payoff at Expiration
+
+The payoff of an option at expiration is a function of where the underlying ends up.
+
+**Long call**:
+$$
+\text{Payoff} = \max(S_T - K, 0)
+$$
+
+If the stock is above the strike, I exercise and pocket the difference. If below, I walk away. The payoff is never negative.
+
+**Long put**:
+$$
+\text{Payoff} = \max(K - S_T, 0)
+$$
+
+If the stock is below the strike, I sell at $K$ and pocket the difference. If above, I walk away.
+
+Notice that these are *gross* payoffs — they don't include the premium I paid. The actual P&L is the payoff minus the premium for buyers, plus the premium for sellers.
+
+::: {.practitioner-note}
+**Numerical example: a call option**
+
+Stock trades at $S_0 = \$100$. I buy a 1-year call with strike $K = \$105$ for a premium of $\$4$.
+
+- If $S_T = \$120$: payoff is $\max(120 - 105, 0) = \$15$. Net P&L = $15 - 4 = \$11$.
+- If $S_T = \$108$: payoff is $\max(108 - 105, 0) = \$3$. Net P&L = $3 - 4 = -\$1$. (I made the right call, but not by enough to recover the premium.)
+- If $S_T = \$95$: payoff is $\max(95 - 105, 0) = 0$. Net P&L = $-4$. I lose the entire premium.
+
+My breakeven is $S_T = \$109$ — strike plus premium.
+:::
+
+## Moneyness
+
+Three terms describe an option's status relative to current spot:
+
+- **In-the-money (ITM)** — the option would have positive payoff if exercised right now. For a call, $S_t > K$. For a put, $S_t < K$.
+- **At-the-money (ATM)** — strike is approximately equal to spot.
+- **Out-of-the-money (OTM)** — exercising right now would produce zero payoff. For a call, $S_t < K$. For a put, $S_t > K$.
+
+Moneyness matters because it correlates with how much of the option's price is "real" versus "potential." An ITM call is worth at least its intrinsic value; an OTM call is worth only its time value.
+
+## Intrinsic Value and Time Value
+
+The price of an option, before expiration, decomposes into two pieces:
+
+$$
+\text{Option Price} = \text{Intrinsic Value} + \text{Time Value}
+$$
+
+**Intrinsic value** is what the option would be worth if exercised right now. For a call, $\max(S_t - K, 0)$. For a put, $\max(K - S_t, 0)$. Intrinsic value is never negative.
+
+**Time value** is everything else — the additional premium the option carries because there is still time for the underlying to move favorably. Time value is always non-negative and decays toward zero as expiration approaches.
+
+::: {.misconception}
+**Time value's largest at the money**
+
+Time value is largest for ATM options and smallest for deep ITM or deep OTM options. Why?
+
+A deep ITM call is essentially equivalent to owning the stock — it has almost no optionality left, because the chance of going OTM is small. A deep OTM call is essentially worthless — the chance of going ITM is small.
+
+ATM is where there is real uncertainty about which side of the strike the stock will end up on, and that uncertainty is exactly what time value is pricing.
+:::
+
+## Put-Call Parity
+
+There is a relationship between the prices of a call and a put on the same underlying with the same strike and expiration that has to hold by no-arbitrage. It's called **put-call parity**, and it is one of the most important identities in options.
+
+For European options on a non-dividend-paying stock:
+
+$$
+C - P = S_0 - K \cdot e^{-rT}
+$$
+
+where $C$ is the call price, $P$ is the put price, $S_0$ is the current spot, $K$ is the common strike, $r$ is the risk-free rate, and $T$ is the time to expiration.
+
+The argument is the same kind of replication I used in the [foundations](../01_foundations/foundations.qmd) chapter. Consider two portfolios:
+
+- **Portfolio A**: long call, short put (both struck at $K$, expiration $T$). At expiration, the payoff is $S_T - K$ in every state — exactly the payoff of a forward contract on the stock with delivery price $K$.
+
+- **Portfolio B**: long stock, short cash position of $K \cdot e^{-rT}$ (i.e., borrow $K \cdot e^{-rT}$ today, repay $K$ at expiration). At expiration, the holder owns the stock worth $S_T$ and owes $K$, so the payoff is $S_T - K$.
+
+Both portfolios have the same payoff in every state, so they must cost the same today. That gives:
+
+$$
+C - P = S_0 - K \cdot e^{-rT}
+$$
+
+::: {.practitioner-note}
+**A numerical example of put-call parity**
+
+$S_0 = \$100$, $K = \$100$, $r = 5\%$, $T = 1$ year.
+
+If the call is priced at $\$10.50$, what should the put cost?
+
+$$
+P = C - S_0 + K \cdot e^{-rT} = 10.50 - 100 + 100 \cdot e^{-0.05}
+$$
+$$
+= 10.50 - 100 + 95.12 = \$5.62
+$$
+
+If a market maker quoted the put at $\$7$ instead, I could: buy the call ($\$10.50$), sell the put (+$\$7$), short the stock (+$\$100$), and lend $\$95.12$ at the risk-free rate. Net cash today is $-10.50 + 7 + 100 - 95.12 = +\$1.38$. At expiration, all positions exactly cancel ($S_T - K = -K + S_T$ from the options matches the stock and bond legs). I have made $\$1.38$ riskless.
+:::
+
+Put-call parity is more than a pricing relation. It is the reason every position in calls can be reproduced as a position in puts plus stock and cash, and vice versa. This is what people mean when they say "options are not really new instruments — they are repackagings of stock and cash."
+
+## What I Took Away From This Chapter
+
+Three things, in order of importance:
+
+1. **The asymmetry is the product.** I am buying the right to participate in upside without being committed to downside. The premium is the price of that asymmetry. Whenever I get confused about why an option moves the way it does, I come back to this.
+
+2. **An option's price has two parts: intrinsic and time value.** Intrinsic is what you'd get if you exercised today. Time value is the option pricing in *what could still happen*. Time value is what disappears as expiration approaches, and it is what I am really paying for when I buy options.
+
+3. **Put-call parity ties calls and puts together.** They are not two separate markets — they are two views of the same risk, and any pricing argument that holds for one has implications for the other.
+
+## My Take
+
+What I find genuinely surprising about options, having worked through the basics, is how little of the structure depends on the pricing model. Payoffs, intrinsic value, put-call parity — none of these require Black-Scholes. They are consequences of the contract definition and the no-arbitrage argument, both of which are completely general. Black-Scholes is the answer to the harder question — *what is the time value, in particular, worth right now?* — but the framework I've laid out here is independent of any model and stays useful even when the model is wrong. That separation is something I want to keep in mind when the math gets harder in the next pages.

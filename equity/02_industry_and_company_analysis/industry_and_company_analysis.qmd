@@ -1,0 +1,155 @@
+---
+title: "2. Industry and Company Analysis"
+subtitle: "Top-down vs. bottom-up, industry life cycle, and competitive positioning"
+---
+
+## What Comes Before Valuation
+
+Before you can value a company, you need to understand what kind of company it is, what industry it operates in, and what determines whether it will succeed or fail. This is the qualitative analytical work that precedes financial modeling. Done well, it's the part of equity analysis that produces real edge. Done poorly, it's where most retail investors go wrong — buying companies they don't really understand because the recent stock chart looks good.
+
+This chapter walks through the major frameworks for industry and company analysis: the top-down vs. bottom-up debate, industry life cycles, competitive positioning, and the question of what actually distinguishes good businesses from bad ones.
+
+## Top-Down vs. Bottom-Up
+
+The most fundamental choice in equity analysis is the order of the work:
+
+**Top-down** starts with macroeconomic conditions, identifies favorable industries, and then picks the best companies within those industries. The question is: which sectors will benefit from current conditions, and which companies are best positioned within them?
+
+**Bottom-up** starts with individual companies, evaluates their business quality and valuation in isolation, and only secondarily considers their industry or macro context. The question is: which specific companies are great businesses available at attractive prices?
+
+Both approaches have famous proponents. Macro-driven funds like Bridgewater Associates and Brevan Howard work primarily top-down. Stock-pickers like Warren Buffett and Peter Lynch work primarily bottom-up. The two approaches require different skill sets and produce different kinds of portfolios.
+
+The empirical evidence on which approach works better is mixed. Top-down requires correctly forecasting macroeconomic conditions, which most analysts do badly. Bottom-up requires identifying superior companies, which also has high failure rates. The successful practitioners of each approach are minorities in their respective camps.
+
+::: {.misconception}
+**Most "top-down" analysis is just narrative justification**
+
+A common pattern in equity analysis: a manager has a directional view (bullish on tech, bearish on retail) and constructs a top-down argument to support it. The analysis sounds rigorous — citing demographic trends, technology adoption curves, regulatory shifts — but the conclusion was largely determined before the analysis began.
+
+The honest version of top-down analysis requires being willing to follow the argument wherever it leads, including to conclusions that contradict prior beliefs. This is much rarer than it sounds. Most top-down analysis I read in market commentary works backward from a conclusion to supporting evidence, not forward from evidence to conclusion.
+
+The bottom-up alternative has its own version of this problem (cherry-picking favorable metrics about a stock you already wanted to buy), but the discipline is somewhat easier to enforce because individual company financials are more concrete than macroeconomic trends. A DCF that comes out at $80 when the stock is at $120 is hard to ignore. A top-down argument that "tech is overvalued" is easier to dismiss when prices keep rising.
+:::
+
+## Industry Life Cycle
+
+The classical framework for industry analysis is the **industry life cycle**, which categorizes industries by their stage of development:
+
+**Pioneer / embryonic stage**: a new industry forms around a novel product or technology. Few companies, high failure rates, rapid product iteration. Early electric vehicles, early-stage biotech, early commercial space all fit here. Most companies in this stage will fail; the few survivors may produce extraordinary returns.
+
+**Growth stage**: the industry has proven viable and is expanding rapidly. Many entrants, growing margins as scale economies emerge, increasing capital deployment. Cloud computing in the early 2010s, smartphones in the late 2000s.
+
+**Mature stage**: industry growth has slowed to roughly GDP rates. Competitive structure has stabilized. Margins are compressed by competition. Most listed companies are in mature industries — packaged foods, telecom, automakers.
+
+**Decline stage**: industry revenue is shrinking as substitutes emerge. Industry consolidation as weaker players exit. Low capital expenditure. Print newspapers, wired telephony, coal.
+
+The life cycle framework is useful but has limitations:
+
+- Industries can return to growth stages after disruption (record industry → streaming)
+- Industries can have very long mature stages (consumer staples have been "mature" for decades)
+- The "growth" label is often applied retroactively to recent winners, which is a survivorship bias
+
+The more rigorous version of life cycle analysis asks: what stage does the industry's *underlying technology adoption curve* suggest? What is industry capital expenditure relative to depreciation telling us about expected future growth? What are the new-entrant patterns indicating about competitive intensity?
+
+## Porter's Five Forces
+
+The most-cited framework for industry analysis is Michael Porter's **Five Forces**, developed in 1979 and still taught in essentially every business school curriculum. The framework categorizes the competitive forces shaping an industry's profitability:
+
+1. **Threat of new entrants**: how easy is it for new competitors to enter? High barriers (capital requirements, regulatory licenses, network effects) protect incumbent profitability.
+
+2. **Bargaining power of suppliers**: how concentrated and powerful are suppliers? Few suppliers with many customers can extract rents from the industry.
+
+3. **Bargaining power of buyers**: how concentrated and powerful are customers? Few buyers with many suppliers can pressure margins.
+
+4. **Threat of substitutes**: are there alternative products that customers could switch to? Available substitutes cap pricing power.
+
+5. **Competitive rivalry**: how intense is competition among existing players? Highly competitive industries have lower aggregate profitability.
+
+The framework's enduring usefulness comes from its specificity. Rather than vague claims about "industry attractiveness," it forces analysts to specify *which* forces are favorable or unfavorable and how strongly. This produces more rigorous analysis than narrative-only approaches.
+
+::: {.practitioner-note}
+**Five Forces applied to two industries**
+
+**Industry A — Cable TV** (in the early 2010s, before streaming displacement):
+
+- New entrants: Very low threat. Massive capital cost to lay cable infrastructure, regulatory franchises required.
+- Supplier power: Moderate. Content providers (Disney, ESPN) had pricing power, but cable companies had alternatives.
+- Buyer power: Low. Consumers had limited alternatives in any given geography.
+- Substitutes: Moderate. Satellite TV existed; OTA broadcast existed; internet streaming was emerging.
+- Rivalry: Low. Most local markets had at most 1-2 cable providers.
+
+Aggregate score: very attractive industry. Predictable cash flows, high margins, defensive positioning. Cable companies traded at premium multiples through this period.
+
+**Industry B — US Airlines** (most of post-deregulation history):
+
+- New entrants: High threat. Aircraft can be leased; airline startups regularly happened (and often failed).
+- Supplier power: High. Aircraft manufacturers (Boeing, Airbus) had near-duopoly. Labor unions were powerful. Fuel was a commodity but oil prices set externally.
+- Buyer power: High. Consumers had multiple airline choices and used price-comparison websites.
+- Substitutes: Moderate. Cars, trains, video conferencing all substitute for some airline travel.
+- Rivalry: Very high. Multiple competitors on most routes; price competition was intense.
+
+Aggregate score: very unattractive industry. Low margins, frequent bankruptcies, poor returns to capital. Buffett famously called airlines "a death trap" for investors based on this analysis.
+
+The cable case has changed dramatically since the early 2010s as streaming substitutes emerged. The Five Forces framework would correctly identify that the substitute threat had increased, predicting margin compression — which is exactly what happened.
+:::
+
+## Competitive Advantage
+
+Within an industry, individual companies can have **competitive advantages** — sustainable reasons they earn higher returns than industry averages. The major sources of competitive advantage:
+
+**Cost advantages**: producing at lower cost than competitors. Can come from scale (Walmart), technology (Amazon Web Services), or geographic position (low-cost commodity producers).
+
+**Differentiation**: offering products that customers value enough to pay premium prices. Brand-driven (Apple, LVMH), feature-driven (Bloomberg terminals), service-driven (Salesforce).
+
+**Network effects**: products that become more valuable as more users adopt them. Marketplaces (eBay, Visa), social networks (Meta), payment systems (PayPal).
+
+**Switching costs**: customers who would face significant cost or hassle to change providers. ERP software (Oracle, SAP), enterprise databases, banking relationships.
+
+**Regulatory protection**: licenses, patents, or government-granted monopolies. Pharmaceutical patents, telecom spectrum licenses, casino licenses.
+
+**Distribution advantages**: control over how products reach customers. Coca-Cola's bottler network, Costco's warehouse footprint.
+
+Companies with sustained competitive advantages — often called **"moats"** in Buffett's language — tend to earn higher returns on capital than competitors and to maintain those returns longer than economic theory would predict. The persistence of moats is one of the more empirically-supported regularities in equity analysis.
+
+## The "What Could Go Wrong" Test
+
+A useful discipline in company analysis is to explicitly enumerate what could go wrong. Most analysis focuses on the bull case — why the company will succeed. The bear case is often treated as an afterthought. This asymmetry produces overconfident estimates.
+
+The disciplined approach is to write down, before forming a view:
+
+- What are the 2-3 most plausible scenarios in which this investment loses money?
+- What would have to be true for those scenarios to occur?
+- What probability would I assign to each?
+- What would early warning signs of those scenarios look like?
+
+Doing this explicitly serves multiple purposes. It forces engagement with disconfirming evidence. It provides a framework for ongoing monitoring. And it produces better calibrated investment sizing — bets I'm only modestly confident in get smaller positions.
+
+::: {.misconception}
+**The "wide moat" framework can become a justification engine**
+
+Buffett popularized the idea of investing in "wide moat" companies — businesses with durable competitive advantages. The framework is genuinely useful, but it has a failure mode I see repeatedly in retail investment analysis.
+
+The failure: the analyst identifies a company they like, then looks for moats to justify the position. Almost every successful company has *some* competitive advantages, so the analyst always finds them. The "moat" becomes a label applied to whatever the company is good at, retroactively. This isn't analysis — it's justification.
+
+The disciplined version of moat analysis specifies the moat *before* deciding if the investment is attractive. What specific source of competitive advantage exists? Is it durable against the threats Five Forces identifies? How does it show up in financial metrics (high ROIC, low capital intensity, premium pricing)? Has the moat been tested, or is it untested?
+
+The moat is real if the answers are specific and grounded in evidence. The moat is just a label if the answers are vague or come too easily. The difference is consequential — companies with real moats sustain superior returns; companies with labeled moats often turn out to face the same competitive forces as everyone else, just less obviously.
+:::
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **The qualitative work matters more than the financial modeling.** A good DCF on a bad business is worth less than a rough estimate on a great one. The analytical edge in equity analysis comes from understanding the business, the industry, and the competitive position — not from spreadsheet sophistication.
+
+2. **Five Forces and competitive advantage analysis are the most useful frameworks.** Both are old (Five Forces dates from 1979; competitive advantage analysis is even older), but both retain their usefulness because they force specificity. They make analysts say *which* forces or advantages are at work, rather than just labeling industries as "attractive."
+
+3. **The "what could go wrong" discipline is underused.** Most equity analysis is bull-case framing with bearish risks treated as afterthoughts. Explicitly enumerating bearish scenarios and their probabilities produces better-calibrated views and proper position sizing.
+
+## My Take
+
+What I find most striking about the qualitative side of equity analysis is how much it depends on disciplined judgment rather than analytical technique. A well-trained analyst with mediocre judgment will produce mediocre analysis. An untrained analyst with good judgment can produce surprisingly good analysis if they're disciplined about engaging with disconfirming evidence.
+
+This is part of why equity investing has produced so much variance in outcomes among professionals. The skills that separate top-quartile from bottom-quartile equity analysts aren't primarily technical — they're judgment, intellectual honesty, willingness to update views in the face of evidence, and humility about the limits of one's understanding. These are difficult to teach and easy to lose under pressure.
+
+The discipline I'm trying to develop, working through this material, is to recognize that *most* of the analytical edge in equity investing comes from the qualitative chapters of this section — industry analysis, competitive positioning, qualitative judgment about management and capital allocation. The valuation models in the next chapter are useful, but they're the easier part. Getting the inputs right is what's hard, and that's where the qualitative frameworks I've covered here become essential.

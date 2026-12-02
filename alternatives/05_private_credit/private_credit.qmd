@@ -1,0 +1,129 @@
+---
+title: "5. Private Credit"
+subtitle: "Direct lending, mezzanine, distressed, and the post-2008 shift"
+---
+
+## What Private Credit Is
+
+Private credit is lending that takes place outside the traditional banking system and outside the public bond market. The borrowers are typically middle-market companies — large enough to need substantial debt financing, small enough that public bond markets don't economically serve them. The lenders are private credit funds, structured similarly to private equity funds: limited partnerships with multi-year lock-ups, raising capital from institutional investors, and originating loans directly rather than buying them in secondary markets.
+
+The category has been the fastest-growing segment of alternatives over the past decade. From a relatively small niche before 2008, private credit assets under management have grown to over $1.5 trillion globally — comparable to the high-yield bond market. The growth has been so dramatic that "private credit" has become a focus of policy concern, with regulators warning about systemic risks the market may have absorbed from the banking system without the corresponding oversight.
+
+This chapter covers what private credit actually is, why it grew, and what the structural risks of the rapid expansion might be.
+
+## The Post-2008 Shift
+
+Before 2008, banks were the primary lenders to middle-market companies. A company with $50M in EBITDA looking for $200M of debt would borrow from a syndicate of commercial banks, sometimes supplemented by a public high-yield bond issue.
+
+The 2008 financial crisis and the subsequent regulatory response changed this. Basel III capital requirements made it more expensive for banks to hold middle-market loans. The Volcker Rule restricted bank trading activities. Increased compliance costs made smaller, more bespoke loans uneconomical for the largest banks. Banks pulled back from middle-market lending, especially for non-investment-grade borrowers.
+
+Private credit funds filled the gap. Asset managers — Apollo, Ares, Blackstone, Oaktree, KKR, and many others — raised dedicated funds to make direct loans to companies that banks were no longer eager to serve. The first wave was opportunistic, capturing the immediate post-crisis dislocation. The second wave became a structural feature of credit markets: a permanent shift of intermediation away from banks toward private credit funds.
+
+The capital flowing into private credit has come overwhelmingly from institutional investors — pension funds, insurance companies, sovereign wealth funds — seeking yield in a low-rate environment. Insurance companies have been especially aggressive allocators, in part because the long-duration, low-volatility characteristics of private credit fit well with their long-dated liabilities.
+
+::: {.practitioner-note}
+**The economics for the lender**
+
+A direct lending fund makes a 5-year senior secured loan of $50M to a middle-market company at SOFR + 600 basis points. With SOFR at 4%, the all-in coupon is 10%.
+
+Annual interest income on $50M = $5M, or 10%. After fund-level fees (typically 1.5% management + 15% carry above an 8% hurdle), the net IRR to LPs is about 8-9% — assuming no defaults.
+
+If 5% of the portfolio defaults each year with 30% recovery on average, the credit losses subtract roughly 350 basis points from gross returns. Net IRR after losses and fees: roughly 5-6%.
+
+This is a meaningful spread over public investment-grade bonds (which yielded 5-6% at the same time) but with worse credit quality, no liquidity, and meaningful tail risk. Whether the spread is adequate compensation depends entirely on whether default rates and recoveries match expectations — which is where the discipline of credit underwriting matters most.
+:::
+
+## Direct Lending
+
+Direct lending is the largest segment of private credit. The fund originates senior secured loans directly to corporate borrowers, typically without a bank intermediary. The loans are usually:
+
+- **Floating rate**: tied to a benchmark like SOFR plus a spread of 400-700 basis points
+- **Senior secured**: first claim on the company's assets in case of default
+- **Covenant-light or covenant-lite**: with fewer restrictive financial covenants than traditional bank loans (a notable trend over the past decade)
+- **Held to maturity**: not traded in any liquid secondary market
+
+The borrowers are typically private-equity-owned middle-market companies. A typical deal: a PE fund owns a $500M-EBITDA company, refinances or recapitalizes it with $1.5B of debt; the senior portion is provided by a private credit fund directly. The PE owner gets capital efficiency; the credit fund gets a high-yielding, secured loan.
+
+This symbiosis between private equity and private credit is one of the structural features of the modern alternatives market. The two categories have grown together because they need each other — PE deals require debt financing, and private credit funds need PE-owned borrowers as their primary source of deal flow.
+
+## Mezzanine and Subordinated Debt
+
+Mezzanine debt sits below senior debt in the capital structure but above equity. It has higher yields than senior debt (typically 12-15% all-in) but takes more risk in default scenarios. Mezzanine is often combined with equity warrants — small equity participation that lets the lender share in upside if the company performs well.
+
+The category has shrunk somewhat as senior direct lending has grown. Borrowers and PE sponsors increasingly prefer to put more of the capital structure into senior debt (where it's cheaper) and equity (which they're already raising), squeezing the mezzanine layer. Mezzanine still exists but has become a smaller, more specialized strategy.
+
+## Distressed Debt
+
+Distressed debt investing is buying the debt of companies in financial difficulty — either approaching bankruptcy or already in restructuring — at significant discounts to face value, with the expectation of profiting from the workout outcome.
+
+Two sub-strategies dominate:
+
+**Distressed-for-control** — buying the senior debt of a distressed company with the intent of acquiring control of the company through bankruptcy or restructuring. The investor effectively turns debt into equity at a discount.
+
+**Distressed-for-trading** — buying distressed debt purely for its return profile, expecting either a successful workout, a debt-for-equity exchange, or a recovery in the bond's market price.
+
+Distressed investing requires deep credit analysis, restructuring expertise, and patience. The successful distressed funds — Oaktree, Elliott Management, Cerberus — are among the highest-returning specialized funds in the alternatives universe, though they also have substantial dispersion and the strategy is highly cyclical (more opportunities in recessions, fewer in booms).
+
+::: {.misconception}
+**Distressed investing is not "vulture capitalism"**
+
+The popular framing of distressed investing — buying troubled companies cheap and squeezing them — captures part of the picture but misses the economic role.
+
+Distressed investors provide liquidity to forced sellers (banks, insurance companies, mutual funds) that need to dispose of distressed positions for regulatory or fiduciary reasons. Without distressed buyers, those positions would simply sit unsold, depressing recovery values further. The distressed investor takes on risk that other market participants are unwilling or unable to bear.
+
+The distressed investor's profit comes from the gap between the depressed market price and the eventual recovery value — which depends on rigorous analysis of the company's underlying assets, the bankruptcy process, and the negotiations among creditor classes. Distressed funds that get this right consistently are doing genuinely sophisticated credit work, not just exploiting market dislocations.
+:::
+
+## Why Private Credit Has Worked
+
+Three structural advantages explain why private credit has delivered attractive returns:
+
+**Illiquidity premium**: borrowers pay an additional spread for the convenience of certain, multi-year financing without the disclosure requirements of public bond markets. This spread accrues to the lender.
+
+**Information advantages**: private credit lenders have direct relationships with management, financial covenants that allow ongoing monitoring, and the ability to negotiate workouts before formal default. Public bond investors typically have far less information and influence.
+
+**Origination capabilities**: the larger private credit firms have developed deep origination networks — relationships with PE sponsors, advisors, and management teams that bring deal flow at favorable pricing.
+
+These advantages are real and durable for established firms. New entrants face higher barriers — they have to build origination capabilities and credit underwriting that the incumbents have spent years developing.
+
+## The Concerns About Private Credit
+
+The rapid growth of private credit has attracted regulatory and academic attention, and several concerns are worth taking seriously:
+
+**Concentration of risk in fewer institutions.** Private credit has migrated lending activity from regulated banks to non-bank funds. The risks of those loans haven't disappeared — they've concentrated in fund holdings that face less regulation and stress testing.
+
+**Maturity mismatches.** Some private credit funds have offered semi-liquid structures (interval funds, BDCs) to retail investors. These promise periodic liquidity to investors but hold underlying loans that are illiquid until maturity. In stress scenarios, these vehicles could face redemption pressures they cannot easily meet — a structural risk reminiscent of money market funds in 2008.
+
+**Valuation reliability.** Private credit loans are valued by managers themselves, often using internal models. There is no liquid secondary market price to anchor valuations to reality. In normal times, this is largely a non-issue; in stress, the gap between reported NAV and realized value can be substantial.
+
+**Default cycle uncertainty.** Most of the modern private credit market has not been tested through a full default cycle. The 2008 crisis hit when private credit was much smaller; the 2020 COVID dislocation was brief and softened by massive fiscal and monetary support. Whether private credit's default rates and recoveries will match expectations in a sustained recession is, frankly, untested.
+
+::: {.misconception}
+**"It's like high yield, but with better protection" — partly**
+
+A common framing of private credit is that it offers high-yield bond returns with better downside protection because the loans are senior secured. This is partly true and partly marketing.
+
+The "senior secured" part is real — direct lending typically has first claim on company assets, and recovery rates in default have historically been higher than for unsecured high-yield bonds.
+
+But "better downside protection" can be misleading. Private credit loans are *less liquid* than high-yield bonds, which matters in stress. They are *covenant-lite* (most modern direct loans), which limits the lender's ability to intervene before default. They are *concentrated* — a fund typically holds 30-80 loans, far less diversification than a high-yield bond fund. And they are *valued by the manager*, not by the market.
+
+The structural protections are real but not comprehensive. The question is whether they offset the additional risks introduced by illiquidity and concentration. The answer probably is "yes" for top-tier managers in normal cycles. Whether it remains "yes" through a deep recession is genuinely uncertain.
+:::
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **Private credit grew because banks pulled back, not because it discovered a new asset class.** The post-2008 regulatory shift made middle-market lending uneconomic for banks. Private credit funds filled the gap. The "innovation" is in the fund structure, not in the underlying loans.
+
+2. **The economics depend on the cycle.** Reported returns reflect a benign credit environment with low default rates and strong recoveries. Whether those metrics survive a sustained recession is the unanswered question. The category has not been stress-tested at its current size.
+
+3. **Retail-accessible private credit is the most concerning sub-segment.** Interval funds and BDCs offer retail investors liquidity that the underlying loans cannot support. This is a structural mismatch that has been benign so far but could become acute in stress.
+
+## My Take
+
+Private credit is the part of alternatives where I have the most uncertainty about my own conclusions. The case for it as an institutional asset class is real: an illiquidity premium that compensates long-horizon investors for accepting locked-up capital, with origination capabilities and information advantages that public-market lenders don't have. Top-tier private credit funds have delivered attractive risk-adjusted returns over the past 15 years.
+
+The concern is that the *aggregate size* of the asset class has grown faster than the underlying capacity for sound credit underwriting. Origination capabilities are scarce; the supply of high-quality middle-market borrowers is finite; experienced workout teams are limited. As more and more capital chases the same opportunities, lending standards have eroded — covenant-lite loans, higher leverage multiples, more aggressive valuations on underlying companies. This is the same pattern that played out in leveraged loans before 2008 and high-yield bonds before previous cycles.
+
+What makes private credit different is that the loans are not held in regulated banks or visible public markets. The first sign of trouble may not be widely visible until well after problems have developed. The category is growing into a major part of the financial system without the surveillance infrastructure that the banking system has. Whether this will end smoothly or badly is the question I would most want to be wrong about, and the one that will be worth watching most carefully in the coming credit cycle.

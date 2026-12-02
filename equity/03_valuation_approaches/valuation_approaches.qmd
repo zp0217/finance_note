@@ -1,0 +1,38 @@
+---
+title: "3. Valuation Approaches"
+subtitle: "DCF, relative valuation, and asset-based methods"
+---
+
+## Three Approaches, One Question
+
+Equity valuation comes down to three major approaches, each answering the same question — *what is this company worth?* — from a different angle. Each approach has merits and limitations. The most rigorous valuations triangulate across all three, looking for ranges where the methods converge rather than relying on any single number.
+
+The three approaches are:
+
+**Discounted Cash Flow (DCF)**: project the company's future cash flows and discount them back to present value. The most theoretically grounded method but heavily dependent on long-range forecasting assumptions that are hard to make accurately.
+
+**Relative valuation (multiples)**: compare the company to similar companies on standardized ratios (P/E, EV/EBITDA, P/B). Faster and more practical, but inherits whatever mispricing exists in the comparable set.
+
+**Asset-based valuation**: value the company at the sum of the values of its individual assets, net of liabilities. Most useful for companies with substantial tangible assets (real estate, financial firms) and least useful for asset-light businesses where most value is in growth options or intangibles.
+
+## How These Connect
+
+The three methods aren't independent. A DCF is implicitly a multiples valuation — the resulting price will correspond to some P/E or EV/EBITDA. A multiples valuation is implicitly a DCF — the multiple comes from somewhere, and that somewhere is some implicit assumption about growth and discount rates.
+
+The reason to do all three is that each makes different assumptions explicit. DCF forces you to specify long-term growth and discount rates. Relative valuation forces you to specify which companies are truly comparable. Asset-based valuation forces you to specify what each asset is actually worth. When the methods agree, you have triangulated to a reasonable estimate. When they disagree, the disagreement itself is informative — it tells you which assumption is most uncertain.
+
+## What This Section Covers
+
+::: {.page-map}
+#### Pages in this section
+
+1. [**DCF Models**](./dcf_models.qmd) — Discounted cash flow, dividend discount models, FCFE/FCFF, and the limits of long-range forecasting
+2. [**Relative Valuation**](./relative_valuation.qmd) — Comparables, multiples (P/E, EV/EBITDA, P/B), and selecting peer groups
+3. [**Asset-Based Valuation**](./asset_based.qmd) — Net asset value, replacement cost, and the cases where this method actually works
+:::
+
+## Where to Start
+
+Front to back. DCF establishes the theoretical foundation that the other methods reference. Relative valuation is the practical workhorse. Asset-based valuation is the specialty case for specific industries.
+
+If you only have time for one page, [Relative Valuation](./relative_valuation.qmd) is the one I would point to. It's the method most practitioners actually use most of the time, and the page where I cover the common errors in multiples analysis.

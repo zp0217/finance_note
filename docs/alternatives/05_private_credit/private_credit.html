@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Zoo Un Park">
+
+<title>5. Private Credit – Notes on Finance</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Notes on Finance</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fixed_income/index.html"> 
+<span class="menu-text">Fixed Income</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../equity/index.html"> 
+<span class="menu-text">Equity</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../derivatives/index.html"> 
+<span class="menu-text">Derivatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../alternatives/index.html"> 
+<span class="menu-text">Alternatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../portfolio_management/index.html"> 
+<span class="menu-text">Portfolio Management</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fx/index.html"> 
+<span class="menu-text">FX</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-private-credit-is" id="toc-what-private-credit-is" class="nav-link active" data-scroll-target="#what-private-credit-is">What Private Credit Is</a></li>
+  <li><a href="#the-post-2008-shift" id="toc-the-post-2008-shift" class="nav-link" data-scroll-target="#the-post-2008-shift">The Post-2008 Shift</a></li>
+  <li><a href="#direct-lending" id="toc-direct-lending" class="nav-link" data-scroll-target="#direct-lending">Direct Lending</a></li>
+  <li><a href="#mezzanine-and-subordinated-debt" id="toc-mezzanine-and-subordinated-debt" class="nav-link" data-scroll-target="#mezzanine-and-subordinated-debt">Mezzanine and Subordinated Debt</a></li>
+  <li><a href="#distressed-debt" id="toc-distressed-debt" class="nav-link" data-scroll-target="#distressed-debt">Distressed Debt</a></li>
+  <li><a href="#why-private-credit-has-worked" id="toc-why-private-credit-has-worked" class="nav-link" data-scroll-target="#why-private-credit-has-worked">Why Private Credit Has Worked</a></li>
+  <li><a href="#the-concerns-about-private-credit" id="toc-the-concerns-about-private-credit" class="nav-link" data-scroll-target="#the-concerns-about-private-credit">The Concerns About Private Credit</a></li>
+  <li><a href="#what-i-took-away-from-this-chapter" id="toc-what-i-took-away-from-this-chapter" class="nav-link" data-scroll-target="#what-i-took-away-from-this-chapter">What I Took Away From This Chapter</a></li>
+  <li><a href="#my-take" id="toc-my-take" class="nav-link" data-scroll-target="#my-take">My Take</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">5. Private Credit</h1>
+<p class="subtitle lead">Direct lending, mezzanine, distressed, and the post-2008 shift</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Zoo Un Park </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="what-private-credit-is" class="level2">
+<h2 class="anchored" data-anchor-id="what-private-credit-is">What Private Credit Is</h2>
+<p>Private credit is lending that takes place outside the traditional banking system and outside the public bond market. The borrowers are typically middle-market companies — large enough to need substantial debt financing, small enough that public bond markets don’t economically serve them. The lenders are private credit funds, structured similarly to private equity funds: limited partnerships with multi-year lock-ups, raising capital from institutional investors, and originating loans directly rather than buying them in secondary markets.</p>
+<p>The category has been the fastest-growing segment of alternatives over the past decade. From a relatively small niche before 2008, private credit assets under management have grown to over $1.5 trillion globally — comparable to the high-yield bond market. The growth has been so dramatic that “private credit” has become a focus of policy concern, with regulators warning about systemic risks the market may have absorbed from the banking system without the corresponding oversight.</p>
+<p>This chapter covers what private credit actually is, why it grew, and what the structural risks of the rapid expansion might be.</p>
+</section>
+<section id="the-post-2008-shift" class="level2">
+<h2 class="anchored" data-anchor-id="the-post-2008-shift">The Post-2008 Shift</h2>
+<p>Before 2008, banks were the primary lenders to middle-market companies. A company with $50M in EBITDA looking for $200M of debt would borrow from a syndicate of commercial banks, sometimes supplemented by a public high-yield bond issue.</p>
+<p>The 2008 financial crisis and the subsequent regulatory response changed this. Basel III capital requirements made it more expensive for banks to hold middle-market loans. The Volcker Rule restricted bank trading activities. Increased compliance costs made smaller, more bespoke loans uneconomical for the largest banks. Banks pulled back from middle-market lending, especially for non-investment-grade borrowers.</p>
+<p>Private credit funds filled the gap. Asset managers — Apollo, Ares, Blackstone, Oaktree, KKR, and many others — raised dedicated funds to make direct loans to companies that banks were no longer eager to serve. The first wave was opportunistic, capturing the immediate post-crisis dislocation. The second wave became a structural feature of credit markets: a permanent shift of intermediation away from banks toward private credit funds.</p>
+<p>The capital flowing into private credit has come overwhelmingly from institutional investors — pension funds, insurance companies, sovereign wealth funds — seeking yield in a low-rate environment. Insurance companies have been especially aggressive allocators, in part because the long-duration, low-volatility characteristics of private credit fit well with their long-dated liabilities.</p>
+<div class="practitioner-note">
+<p><strong>The economics for the lender</strong></p>
+<p>A direct lending fund makes a 5-year senior secured loan of $50M to a middle-market company at SOFR + 600 basis points. With SOFR at 4%, the all-in coupon is 10%.</p>
+<p>Annual interest income on $50M = $5M, or 10%. After fund-level fees (typically 1.5% management + 15% carry above an 8% hurdle), the net IRR to LPs is about 8-9% — assuming no defaults.</p>
+<p>If 5% of the portfolio defaults each year with 30% recovery on average, the credit losses subtract roughly 350 basis points from gross returns. Net IRR after losses and fees: roughly 5-6%.</p>
+<p>This is a meaningful spread over public investment-grade bonds (which yielded 5-6% at the same time) but with worse credit quality, no liquidity, and meaningful tail risk. Whether the spread is adequate compensation depends entirely on whether default rates and recoveries match expectations — which is where the discipline of credit underwriting matters most.</p>
+</div>
+</section>
+<section id="direct-lending" class="level2">
+<h2 class="anchored" data-anchor-id="direct-lending">Direct Lending</h2>
+<p>Direct lending is the largest segment of private credit. The fund originates senior secured loans directly to corporate borrowers, typically without a bank intermediary. The loans are usually:</p>
+<ul>
+<li><strong>Floating rate</strong>: tied to a benchmark like SOFR plus a spread of 400-700 basis points</li>
+<li><strong>Senior secured</strong>: first claim on the company’s assets in case of default</li>
+<li><strong>Covenant-light or covenant-lite</strong>: with fewer restrictive financial covenants than traditional bank loans (a notable trend over the past decade)</li>
+<li><strong>Held to maturity</strong>: not traded in any liquid secondary market</li>
+</ul>
+<p>The borrowers are typically private-equity-owned middle-market companies. A typical deal: a PE fund owns a $500M-EBITDA company, refinances or recapitalizes it with $1.5B of debt; the senior portion is provided by a private credit fund directly. The PE owner gets capital efficiency; the credit fund gets a high-yielding, secured loan.</p>
+<p>This symbiosis between private equity and private credit is one of the structural features of the modern alternatives market. The two categories have grown together because they need each other — PE deals require debt financing, and private credit funds need PE-owned borrowers as their primary source of deal flow.</p>
+</section>
+<section id="mezzanine-and-subordinated-debt" class="level2">
+<h2 class="anchored" data-anchor-id="mezzanine-and-subordinated-debt">Mezzanine and Subordinated Debt</h2>
+<p>Mezzanine debt sits below senior debt in the capital structure but above equity. It has higher yields than senior debt (typically 12-15% all-in) but takes more risk in default scenarios. Mezzanine is often combined with equity warrants — small equity participation that lets the lender share in upside if the company performs well.</p>
+<p>The category has shrunk somewhat as senior direct lending has grown. Borrowers and PE sponsors increasingly prefer to put more of the capital structure into senior debt (where it’s cheaper) and equity (which they’re already raising), squeezing the mezzanine layer. Mezzanine still exists but has become a smaller, more specialized strategy.</p>
+</section>
+<section id="distressed-debt" class="level2">
+<h2 class="anchored" data-anchor-id="distressed-debt">Distressed Debt</h2>
+<p>Distressed debt investing is buying the debt of companies in financial difficulty — either approaching bankruptcy or already in restructuring — at significant discounts to face value, with the expectation of profiting from the workout outcome.</p>
+<p>Two sub-strategies dominate:</p>
+<p><strong>Distressed-for-control</strong> — buying the senior debt of a distressed company with the intent of acquiring control of the company through bankruptcy or restructuring. The investor effectively turns debt into equity at a discount.</p>
+<p><strong>Distressed-for-trading</strong> — buying distressed debt purely for its return profile, expecting either a successful workout, a debt-for-equity exchange, or a recovery in the bond’s market price.</p>
+<p>Distressed investing requires deep credit analysis, restructuring expertise, and patience. The successful distressed funds — Oaktree, Elliott Management, Cerberus — are among the highest-returning specialized funds in the alternatives universe, though they also have substantial dispersion and the strategy is highly cyclical (more opportunities in recessions, fewer in booms).</p>
+<div class="misconception">
+<p><strong>Distressed investing is not “vulture capitalism”</strong></p>
+<p>The popular framing of distressed investing — buying troubled companies cheap and squeezing them — captures part of the picture but misses the economic role.</p>
+<p>Distressed investors provide liquidity to forced sellers (banks, insurance companies, mutual funds) that need to dispose of distressed positions for regulatory or fiduciary reasons. Without distressed buyers, those positions would simply sit unsold, depressing recovery values further. The distressed investor takes on risk that other market participants are unwilling or unable to bear.</p>
+<p>The distressed investor’s profit comes from the gap between the depressed market price and the eventual recovery value — which depends on rigorous analysis of the company’s underlying assets, the bankruptcy process, and the negotiations among creditor classes. Distressed funds that get this right consistently are doing genuinely sophisticated credit work, not just exploiting market dislocations.</p>
+</div>
+</section>
+<section id="why-private-credit-has-worked" class="level2">
+<h2 class="anchored" data-anchor-id="why-private-credit-has-worked">Why Private Credit Has Worked</h2>
+<p>Three structural advantages explain why private credit has delivered attractive returns:</p>
+<p><strong>Illiquidity premium</strong>: borrowers pay an additional spread for the convenience of certain, multi-year financing without the disclosure requirements of public bond markets. This spread accrues to the lender.</p>
+<p><strong>Information advantages</strong>: private credit lenders have direct relationships with management, financial covenants that allow ongoing monitoring, and the ability to negotiate workouts before formal default. Public bond investors typically have far less information and influence.</p>
+<p><strong>Origination capabilities</strong>: the larger private credit firms have developed deep origination networks — relationships with PE sponsors, advisors, and management teams that bring deal flow at favorable pricing.</p>
+<p>These advantages are real and durable for established firms. New entrants face higher barriers — they have to build origination capabilities and credit underwriting that the incumbents have spent years developing.</p>
+</section>
+<section id="the-concerns-about-private-credit" class="level2">
+<h2 class="anchored" data-anchor-id="the-concerns-about-private-credit">The Concerns About Private Credit</h2>
+<p>The rapid growth of private credit has attracted regulatory and academic attention, and several concerns are worth taking seriously:</p>
+<p><strong>Concentration of risk in fewer institutions.</strong> Private credit has migrated lending activity from regulated banks to non-bank funds. The risks of those loans haven’t disappeared — they’ve concentrated in fund holdings that face less regulation and stress testing.</p>
+<p><strong>Maturity mismatches.</strong> Some private credit funds have offered semi-liquid structures (interval funds, BDCs) to retail investors. These promise periodic liquidity to investors but hold underlying loans that are illiquid until maturity. In stress scenarios, these vehicles could face redemption pressures they cannot easily meet — a structural risk reminiscent of money market funds in 2008.</p>
+<p><strong>Valuation reliability.</strong> Private credit loans are valued by managers themselves, often using internal models. There is no liquid secondary market price to anchor valuations to reality. In normal times, this is largely a non-issue; in stress, the gap between reported NAV and realized value can be substantial.</p>
+<p><strong>Default cycle uncertainty.</strong> Most of the modern private credit market has not been tested through a full default cycle. The 2008 crisis hit when private credit was much smaller; the 2020 COVID dislocation was brief and softened by massive fiscal and monetary support. Whether private credit’s default rates and recoveries will match expectations in a sustained recession is, frankly, untested.</p>
+<div class="misconception">
+<p><strong>“It’s like high yield, but with better protection” — partly</strong></p>
+<p>A common framing of private credit is that it offers high-yield bond returns with better downside protection because the loans are senior secured. This is partly true and partly marketing.</p>
+<p>The “senior secured” part is real — direct lending typically has first claim on company assets, and recovery rates in default have historically been higher than for unsecured high-yield bonds.</p>
+<p>But “better downside protection” can be misleading. Private credit loans are <em>less liquid</em> than high-yield bonds, which matters in stress. They are <em>covenant-lite</em> (most modern direct loans), which limits the lender’s ability to intervene before default. They are <em>concentrated</em> — a fund typically holds 30-80 loans, far less diversification than a high-yield bond fund. And they are <em>valued by the manager</em>, not by the market.</p>
+<p>The structural protections are real but not comprehensive. The question is whether they offset the additional risks introduced by illiquidity and concentration. The answer probably is “yes” for top-tier managers in normal cycles. Whether it remains “yes” through a deep recession is genuinely uncertain.</p>
+</div>
+</section>
+<section id="what-i-took-away-from-this-chapter" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-took-away-from-this-chapter">What I Took Away From This Chapter</h2>
+<p>Three things stuck with me:</p>
+<ol type="1">
+<li><p><strong>Private credit grew because banks pulled back, not because it discovered a new asset class.</strong> The post-2008 regulatory shift made middle-market lending uneconomic for banks. Private credit funds filled the gap. The “innovation” is in the fund structure, not in the underlying loans.</p></li>
+<li><p><strong>The economics depend on the cycle.</strong> Reported returns reflect a benign credit environment with low default rates and strong recoveries. Whether those metrics survive a sustained recession is the unanswered question. The category has not been stress-tested at its current size.</p></li>
+<li><p><strong>Retail-accessible private credit is the most concerning sub-segment.</strong> Interval funds and BDCs offer retail investors liquidity that the underlying loans cannot support. This is a structural mismatch that has been benign so far but could become acute in stress.</p></li>
+</ol>
+</section>
+<section id="my-take" class="level2">
+<h2 class="anchored" data-anchor-id="my-take">My Take</h2>
+<p>Private credit is the part of alternatives where I have the most uncertainty about my own conclusions. The case for it as an institutional asset class is real: an illiquidity premium that compensates long-horizon investors for accepting locked-up capital, with origination capabilities and information advantages that public-market lenders don’t have. Top-tier private credit funds have delivered attractive risk-adjusted returns over the past 15 years.</p>
+<p>The concern is that the <em>aggregate size</em> of the asset class has grown faster than the underlying capacity for sound credit underwriting. Origination capabilities are scarce; the supply of high-quality middle-market borrowers is finite; experienced workout teams are limited. As more and more capital chases the same opportunities, lending standards have eroded — covenant-lite loans, higher leverage multiples, more aggressive valuations on underlying companies. This is the same pattern that played out in leveraged loans before 2008 and high-yield bonds before previous cycles.</p>
+<p>What makes private credit different is that the loans are not held in regulated banks or visible public markets. The first sign of trouble may not be widely visible until well after problems have developed. The category is growing into a major part of the financial system without the surveillance infrastructure that the banking system has. Whether this will end smoothly or badly is the question I would most want to be wrong about, and the one that will be worth watching most carefully in the coming credit cycle.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/c2db6c1e-8136-40b0-8fe1-da5d16f39c51\.netlify\.app\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Notes on Finance — Zoo Un Park</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

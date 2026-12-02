@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Zoo Un Park">
+
+<title>5. Factor Investing – Notes on Finance</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Notes on Finance</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fixed_income/index.html"> 
+<span class="menu-text">Fixed Income</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../equity/index.html"> 
+<span class="menu-text">Equity</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../derivatives/index.html"> 
+<span class="menu-text">Derivatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../alternatives/index.html"> 
+<span class="menu-text">Alternatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../portfolio_management/index.html"> 
+<span class="menu-text">Portfolio Management</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fx/index.html"> 
+<span class="menu-text">FX</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#why-factor-investing-exists" id="toc-why-factor-investing-exists" class="nav-link active" data-scroll-target="#why-factor-investing-exists">Why Factor Investing Exists</a></li>
+  <li><a href="#the-original-fama-french-three-factors" id="toc-the-original-fama-french-three-factors" class="nav-link" data-scroll-target="#the-original-fama-french-three-factors">The Original Fama-French Three Factors</a></li>
+  <li><a href="#why-factors-earn-premiums" id="toc-why-factors-earn-premiums" class="nav-link" data-scroll-target="#why-factors-earn-premiums">Why Factors Earn Premiums</a></li>
+  <li><a href="#the-major-factors-beyond-size-and-value" id="toc-the-major-factors-beyond-size-and-value" class="nav-link" data-scroll-target="#the-major-factors-beyond-size-and-value">The Major Factors Beyond Size and Value</a></li>
+  <li><a href="#factor-crowding-and-future-returns" id="toc-factor-crowding-and-future-returns" class="nav-link" data-scroll-target="#factor-crowding-and-future-returns">Factor Crowding and Future Returns</a></li>
+  <li><a href="#multi-factor-portfolios" id="toc-multi-factor-portfolios" class="nav-link" data-scroll-target="#multi-factor-portfolios">Multi-Factor Portfolios</a></li>
+  <li><a href="#what-i-took-away-from-this-chapter" id="toc-what-i-took-away-from-this-chapter" class="nav-link" data-scroll-target="#what-i-took-away-from-this-chapter">What I Took Away From This Chapter</a></li>
+  <li><a href="#my-take" id="toc-my-take" class="nav-link" data-scroll-target="#my-take">My Take</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">5. Factor Investing</h1>
+<p class="subtitle lead">Fama-French, smart beta, and the academic case for systematic style premia</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Zoo Un Park </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="why-factor-investing-exists" class="level2">
+<h2 class="anchored" data-anchor-id="why-factor-investing-exists">Why Factor Investing Exists</h2>
+<p>The CAPM, covered in the <a href="../../portfolio_management/01_foundations/foundations.html">foundations chapter</a>, claims that an asset’s expected return depends only on its beta — its exposure to the broad market. The empirical literature, going back to the 1970s, has shown this single-factor model to be incomplete. Other characteristics — a stock’s size, its valuation multiples, its recent return — also predict expected returns, in ways that CAPM cannot explain.</p>
+<p>The response in academic finance has been to add additional factors. The most influential framework is the <strong>Fama-French three-factor model</strong>, published in 1993, which extended CAPM by adding size and value factors. Subsequent extensions added momentum (Carhart 1997), profitability and investment (Fama-French 2015), and many others.</p>
+<p>The practical consequence is <strong>factor investing</strong> — strategies that systematically tilt portfolios toward exposures that the academic literature has identified as historically rewarded. This is the bridge between academic finance and applied portfolio management, and it is now a multi-trillion-dollar industry called variously “smart beta,” “factor investing,” or “systematic equity strategies.”</p>
+<p>This chapter walks through the major factors, what each one captures, and the deeper question of whether factor premia will continue to exist now that they’re widely known.</p>
+</section>
+<section id="the-original-fama-french-three-factors" class="level2">
+<h2 class="anchored" data-anchor-id="the-original-fama-french-three-factors">The Original Fama-French Three Factors</h2>
+<p>The Fama-French model expresses an asset’s expected excess return as a linear combination of three factors:</p>
+<p><span class="math display">\[
+E(R_i) - R_f = \beta_{Mkt} \cdot \text{Mkt} + \beta_{SMB} \cdot \text{SMB} + \beta_{HML} \cdot \text{HML}
+\]</span></p>
+<p>where:</p>
+<ul>
+<li><strong>Mkt</strong> is the market excess return (same as in CAPM)</li>
+<li><strong>SMB</strong> (“Small Minus Big”) is the return on small-cap stocks minus the return on large-cap stocks</li>
+<li><strong>HML</strong> (“High Minus Low”) is the return on high book-to-market (value) stocks minus low book-to-market (growth) stocks</li>
+</ul>
+<p>The empirical claim is that small-cap stocks earn a premium over large-cap stocks (positive SMB premium), and value stocks earn a premium over growth stocks (positive HML premium). These premiums exist <em>after</em> controlling for market beta — meaning they’re not just compensation for having more market exposure.</p>
+<div class="practitioner-note">
+<p><strong>Historical factor premiums (US, 1963-2024)</strong></p>
+<p>Approximate annualized returns to the long-short factor portfolios:</p>
+<ul>
+<li><strong>Mkt-Rf</strong> (market over risk-free): ~7%</li>
+<li><strong>SMB</strong> (small minus big): ~2-3%</li>
+<li><strong>HML</strong> (value minus growth): ~3-4% (over the full period; much weaker in 2010s)</li>
+<li><strong>MOM</strong> (winners minus losers, momentum): ~6-8%</li>
+<li><strong>PR1YR</strong> (profitability premium): ~3-4%</li>
+<li><strong>CMA</strong> (conservative minus aggressive investment): ~3%</li>
+</ul>
+<p>These are gross premiums before transaction costs, taxes, and implementation friction. Real-world realized returns to factor strategies have been meaningfully lower than these numbers — often by 1-3 percentage points after costs.</p>
+<p>The <strong>value factor (HML)</strong> had a particularly difficult period from roughly 2007-2020, with cumulative drawdown of more than 30% — meaning value stocks substantially underperformed growth over that 13-year period. This was the longest and deepest value drawdown in modern history. Whether the post-2020 reversion (during which value strongly outperformed) represents the resumption of a long-run premium or a temporary cyclical effect is one of the live debates in factor investing.</p>
+</div>
+</section>
+<section id="why-factors-earn-premiums" class="level2">
+<h2 class="anchored" data-anchor-id="why-factors-earn-premiums">Why Factors Earn Premiums</h2>
+<p>A natural question is: if factor premiums are real, why don’t they get arbitraged away? Multiple explanations have been proposed:</p>
+<p><strong>Risk-based explanations</strong>: factor premiums compensate investors for taking on specific kinds of risk. Small-cap stocks are riskier in ways CAPM doesn’t capture (less liquid, more sensitive to macroeconomic conditions). Value stocks tend to underperform during economic stress, exactly when investors need their portfolios to hold up. The premiums are real returns for real risks.</p>
+<p><strong>Behavioral explanations</strong>: factor premiums result from investors making systematic errors. Investors overpay for “exciting” growth stocks and avoid “boring” value stocks. Investors chase recent winners (creating momentum) rather than buying recent losers. These behaviors are predictable and persistent enough that systematic strategies can profit by taking the other side.</p>
+<p><strong>Limits-to-arbitrage explanations</strong>: even if rational investors recognize factor premiums, structural constraints limit their ability to fully arbitrage them away. Short-selling is expensive and risky. Drawdowns to factor strategies can persist for years (as the 2007-2020 value drawdown showed), pushing capital out of factor strategies even as the long-run case remains intact.</p>
+<p>The honest answer is probably a combination of all three. Factor premiums are real, but they exist for multiple reasons, not all of them stable across time and regime.</p>
+</section>
+<section id="the-major-factors-beyond-size-and-value" class="level2">
+<h2 class="anchored" data-anchor-id="the-major-factors-beyond-size-and-value">The Major Factors Beyond Size and Value</h2>
+<p>Subsequent research extended the Fama-French framework with additional factors:</p>
+<p><strong>Momentum</strong>. Stocks that have outperformed over the past 6-12 months tend to continue outperforming over the next 6-12 months. The momentum effect is one of the most robust factors in academic finance — it has been documented across asset classes (stocks, bonds, commodities, currencies) and across time periods. The MOM premium has historically been one of the largest factor premiums (6-8% per year), but it comes with significant tail risk — momentum strategies have occasional severe drawdowns (“momentum crashes”) during market reversals.</p>
+<p><strong>Quality / Profitability</strong>. Companies with high return on equity, stable earnings, and strong balance sheets earn higher returns than companies with weak fundamentals, even after controlling for size and value. The quality premium has been more reliable in recent decades than some other factors. Warren Buffett’s success has been substantially attributed to a combination of quality and value factor exposures.</p>
+<p><strong>Low Volatility / Low Beta</strong>. The CAPM predicts that high-beta stocks should earn higher returns than low-beta stocks. The empirical reality is the opposite — low-volatility stocks have historically <em>outperformed</em> high-volatility stocks on a risk-adjusted basis. This “low volatility anomaly” is one of the strongest empirical contradictions of CAPM. The likely explanation involves leverage constraints — investors who can’t borrow seek high-beta exposure to amplify returns, bidding up high-beta stocks beyond fair value.</p>
+<p><strong>Size</strong>. The size premium (small caps over large caps) was a major focus of early factor research but has been more controversial recently. The premium has been weaker since the original Fama-French paper was published, leading some to argue it never existed (and was a data-mining artifact) while others argue it has just been compressed by increased small-cap institutional ownership.</p>
+<div class="misconception">
+<p><strong>“Smart beta” is mostly factor investing in marketing-friendly packaging</strong></p>
+<p>The term “smart beta” became popular in the 2010s as a marketing label for systematic factor strategies. The implication is that these strategies offer “alpha-like” returns at “beta-like” costs.</p>
+<p>The reality is more mundane. Smart beta strategies are systematic exposures to the same factors academic research has identified — usually some combination of value, quality, low-volatility, and momentum. They are typically delivered as ETFs with expense ratios of 15-50 basis points, vs.&nbsp;5-10 basis points for cap-weighted index funds. The “alpha” they offer is just the expected factor premium, which is real but not magical.</p>
+<p>This is fine — factor investing is a sensible portfolio management approach for many investors. But the marketing should be calibrated to the reality. Smart beta is a way to access factor premiums in a low-cost, transparent vehicle. It is not a way to capture alpha that traditional active managers couldn’t capture. And the factor premiums it harvests are subject to the same multi-year drawdowns that hit any factor strategy.</p>
+</div>
+</section>
+<section id="factor-crowding-and-future-returns" class="level2">
+<h2 class="anchored" data-anchor-id="factor-crowding-and-future-returns">Factor Crowding and Future Returns</h2>
+<p>A central concern in factor investing is that as more capital flows into factor strategies, the premiums get arbitraged away. If millions of investors are systematically buying value stocks and shorting growth stocks, the buying pressure should drive value stock prices up (lowering future returns) and growth stock prices down (raising future returns). The factor premium should compress.</p>
+<p>The empirical evidence on this concern is mixed. Some factor premiums (size, in particular) have been weaker since they were first published. Others (momentum, quality) have remained more stable. Whether the remaining premiums will eventually compress is genuinely uncertain.</p>
+<p>The structural reasons factor premiums might persist:</p>
+<ul>
+<li><strong>Behavioral biases are durable.</strong> Investors continue to chase recent winners, overpay for exciting growth, and underweight unfashionable industries — even after academic research has identified these as predictable mistakes.</li>
+<li><strong>Implementation friction limits arbitrage.</strong> Pure factor portfolios face transaction costs, capacity constraints, and tracking error vs.&nbsp;cap-weighted benchmarks that limit how much capital can rationally pursue them.</li>
+<li><strong>Career risk discourages contrarian positioning.</strong> A manager who under-weights growth during a long growth-led market cycle (as 2010-2020) faces severe career risk even if the factor premium is real over longer horizons. This discourages enough capital from pursuing factor strategies to fully arbitrage the premiums.</li>
+</ul>
+<p>The honest conclusion is that factor premiums are likely to persist in some form, but probably at compressed levels relative to historical averages. Investors using factor strategies should expect lower realized returns than the historical literature implies and should size their factor allocations with appropriate humility about future performance.</p>
+</section>
+<section id="multi-factor-portfolios" class="level2">
+<h2 class="anchored" data-anchor-id="multi-factor-portfolios">Multi-Factor Portfolios</h2>
+<p>In practice, sophisticated factor strategies combine multiple factors rather than concentrating in any single one. The arguments for multi-factor combinations:</p>
+<p><strong>Diversification across factors.</strong> Different factors do well in different environments. Value tends to do well in early recoveries; momentum does well in trending markets; quality does well in stress. Combining them produces a more stable return profile.</p>
+<p><strong>Correlation patterns.</strong> Some factors (like value and momentum) have historically been negatively correlated — they tend to do well at different times. Combining them produces lower volatility than either alone.</p>
+<p><strong>Reduction of single-factor drawdown risk.</strong> A pure value strategy faced a 30%+ drawdown during 2007-2020; a pure momentum strategy faced 50%+ drawdowns during momentum crashes. A multi-factor portfolio with exposure to both is much more robust to either single-factor’s underperformance.</p>
+<p>The practical implementation can be either <em>integrated</em> (a single portfolio scoring stocks on multiple factors) or <em>bottom-up</em> (combining several single-factor portfolios). The integrated approach is theoretically more efficient; the bottom-up approach is more transparent and easier to attribute.</p>
+</section>
+<section id="what-i-took-away-from-this-chapter" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-took-away-from-this-chapter">What I Took Away From This Chapter</h2>
+<p>Three things stuck with me:</p>
+<ol type="1">
+<li><p><strong>Factor investing is the bridge from academic finance to practical portfolio construction.</strong> The CAPM’s empirical failures didn’t invalidate the framework — they just showed it was incomplete. Multi-factor models are direct extensions, and they connect to investable strategies.</p></li>
+<li><p><strong>Factor premiums are real but compressed.</strong> The premiums documented in academic research have been smaller in recent decades, and post-cost realized returns have been lower still. Investors should expect lower factor returns than historical averages and size their allocations accordingly.</p></li>
+<li><p><strong>Multi-factor combinations are more robust than any single factor.</strong> Different factors do well at different times. Combining them reduces single-factor drawdown risk while preserving most of the return premium.</p></li>
+</ol>
+</section>
+<section id="my-take" class="level2">
+<h2 class="anchored" data-anchor-id="my-take">My Take</h2>
+<p>What I find most valuable about working through factor investing is the way it reframes the active vs.&nbsp;passive debate. The traditional framing pits “stockpickers” against “indexers” — active managers who try to beat the market vs.&nbsp;passive investors who accept market returns. Factor investing is something different: a <em>systematic, rule-based</em> approach to capturing specific risk premia that the academic literature has identified.</p>
+<p>This is neither pure active nor pure passive. It’s systematic active management. The portfolio decisions are rule-based, but they’re not market-cap weighted. The implementation is transparent and low-cost, but it deviates from the broad market in deliberate ways.</p>
+<p>The discipline of factor investing, in the right form, is appealing because it doesn’t require predicting the future. It requires only believing that the historical patterns will continue to be at least partly true going forward — that value stocks will tend to outperform growth, that momentum will tend to persist, that quality companies will deliver excess returns. These are weaker claims than “I can pick the winning stocks,” and they have much stronger empirical support.</p>
+<p>The honest limitation is that factor premiums vary enormously over short and medium horizons. An investor in a 30%+ value drawdown like 2007-2020 needs a very long horizon and strong conviction to stay invested. The strategies are not “set and forget” — they require behavioral discipline to maintain through the inevitable drawdowns. That discipline is what most retail investors lack, and it’s why factor strategies, despite being well-supported by academic evidence, often produce disappointing realized returns for the investors who pursue them.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/c2db6c1e-8136-40b0-8fe1-da5d16f39c51\.netlify\.app\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Notes on Finance — Zoo Un Park</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -1,0 +1,120 @@
+---
+title: "5. Central Bank Intervention"
+subtitle: "How and why central banks intervene, and what the historical record says about whether it works"
+---
+
+## The Question Worth Starting With
+
+Central bank intervention in FX is the topic where the gap between political rhetoric and empirical reality is largest. Politicians and finance ministers routinely talk about "defending" or "supporting" their currencies as if that were a clear and effective policy tool. The economic record is much more ambiguous: sometimes intervention works, sometimes it fails spectacularly, and the conditions that determine which outcome occurs are not always obvious in advance.
+
+This chapter walks through the mechanics — how intervention actually happens — and then turns to the harder question of when it succeeds and when it doesn't. The honest summary is that intervention is a real tool with real limits, and understanding those limits is most of the work.
+
+## What Intervention Actually Looks Like
+
+When a central bank "intervenes" in FX, it is buying or selling its own currency in the open market, using its foreign reserves (or its own currency, when buying foreign assets). The mechanics depend on which direction:
+
+**To weaken the domestic currency**: the central bank prints (or creates electronically) more domestic currency and uses it to buy foreign currency. This increases the supply of domestic currency relative to foreign, depressing its value. The accumulated foreign currency typically goes into FX reserves, often invested in foreign government bonds.
+
+**To strengthen the domestic currency**: the central bank uses its FX reserves to buy back its own currency. This reduces the supply of domestic currency, supporting its value. The cost is reserve depletion — and reserves are finite.
+
+::: {.misconception}
+**The asymmetry of intervention**
+
+There is a fundamental asymmetry between weakening and strengthening interventions that is worth being explicit about.
+
+A central bank can weaken its currency essentially without limit. It can always print more of its own currency. The constraint is not technical but political — printing too much produces domestic inflation, which is usually unacceptable.
+
+A central bank can only strengthen its currency to the extent it has reserves to spend. Once reserves are exhausted, the support stops. This is why currency *defenses* (against depreciation) often fail and currency *suppression* (against appreciation) usually succeeds.
+:::
+
+## Sterilized vs. Unsterilized Intervention
+
+A subtle but important distinction. When a central bank intervenes, its action also changes the domestic monetary base — buying foreign currency increases domestic money supply, selling foreign currency decreases it.
+
+**Unsterilized intervention** lets that monetary effect pass through. The central bank intervenes and accepts the resulting change in domestic monetary conditions. This is, effectively, a combination of FX policy and monetary policy.
+
+**Sterilized intervention** offsets the monetary effect by simultaneously buying or selling domestic government bonds. If the central bank intervenes by buying $10 billion of foreign currency (which would normally expand domestic money supply by the equivalent), it sells $10 billion of domestic government bonds simultaneously, leaving the monetary base unchanged.
+
+The empirical question — whether sterilized intervention works on its own, without monetary policy support — is the heart of the academic debate on FX intervention. The consensus is roughly:
+
+- **Unsterilized intervention** can be effective, because it amounts to a monetary policy shift, and monetary policy reliably affects exchange rates.
+- **Sterilized intervention** has at most modest, short-lived effects on exchange rates. It can work as a *signaling* mechanism but does not durably change market prices on its own.
+
+This is consequential. It means that a central bank trying to defend its currency *without* changing its monetary stance is fighting a losing battle. To durably move the exchange rate, the central bank generally has to be willing to change interest rates or the monetary base — and many central banks are not, because doing so conflicts with domestic policy goals.
+
+## The Historical Successes and Failures
+
+The historical record gives several useful case studies.
+
+**Plaza Accord (1985)** — successful coordinated intervention. The US, Japan, West Germany, France, and the UK agreed to coordinate sales of dollars to weaken the dollar against other major currencies. The dollar fell roughly 50% against the yen and 40% against the deutschemark over the following two years. This is the most-cited example of intervention working at scale, and it worked because (a) it was coordinated across major central banks, (b) it was supported by underlying monetary policy actions, and (c) the dollar was already widely seen as overvalued.
+
+**Soros vs. the Bank of England (1992)** — failed defense. The UK was attempting to keep the pound within a target band against the deutschemark as part of the European Exchange Rate Mechanism. Speculators, led publicly by George Soros, took massive short positions in sterling. The Bank of England spent its reserves trying to defend the parity and ultimately gave up, devaluing sterling and exiting the ERM. Soros made roughly $1 billion. The lesson: when a central bank's reserves are finite and speculators can mobilize larger positions, currency defense can fail catastrophically.
+
+**Swiss National Bank floor (2011-2015)** — successful for years, then unwound abruptly. The SNB committed to selling unlimited amounts of Swiss francs to keep EUR/CHF above 1.20. For several years, this worked — the SNB accumulated huge euro reserves, but the floor held. In January 2015, the SNB announced it was abandoning the floor; EUR/CHF fell from 1.20 to below parity in minutes. This case is interesting because it shows that even successful interventions have to be sustained, and the unwind can be more chaotic than the intervention itself.
+
+**Asian Crisis (1997-98)** — multiple failed defenses. Thailand, Indonesia, South Korea, and others tried to defend their currency pegs against speculative attacks. All eventually failed. The defenses depleted reserves (in Korea's case, reserves fell so low that the country needed an IMF bailout) without preventing devaluation. The lesson: defending against fundamental misalignments is much harder than defending against temporary deviations.
+
+**Japan (recurring)** — intermittent interventions with mixed results. The BOJ (acting through the Ministry of Finance) has intervened periodically since the 1990s, sometimes successfully slowing yen moves, sometimes failing to. The 2022 intervention to support the yen, when USD/JPY broke 150, briefly halted the yen's slide but did not reverse it. The yen continued to weaken after the intervention faded.
+
+## Why Some Interventions Work and Others Don't
+
+Distilling the lessons from the case studies:
+
+**Intervention works best when:**
+
+- **Aligned with monetary policy fundamentals.** Intervention to slow a move that is consistent with the underlying interest rate path is more likely to succeed.
+- **Coordinated across central banks.** Joint intervention by multiple major central banks is far more effective than unilateral action.
+- **Done at extremes.** Intervention against a currency that is widely seen as overvalued or undervalued has a chance of catalyzing a turn. Intervention against a fairly-valued currency mostly fails.
+- **Backed by sufficient reserves.** Defenses against depreciation only work if the central bank's reserves are larger than the speculative position against the currency. This favors very large reserve holders (China, Saudi Arabia) and disadvantages smaller economies.
+- **Used as signaling.** Sterilized intervention sometimes works as a *signal* that monetary policy will follow, even without directly affecting market prices. This requires credibility, which is hard to build and easy to lose.
+
+**Intervention tends to fail when:**
+
+- **Defending against fundamentals.** A currency that "should" be weakening due to monetary divergence or productivity differentials cannot be permanently propped up.
+- **Used in isolation.** A central bank fighting global flows alone almost always loses.
+- **Done without policy follow-through.** Intervention without subsequent monetary policy support is mostly ineffective beyond very short horizons.
+- **Reserves are limited.** Once a central bank is seen as running out of ammunition, speculators sense weakness and pile on.
+
+## Currency Pegs and Bands
+
+A specific form of long-run intervention is the **currency peg**: the central bank commits to keeping its exchange rate within a narrow range (or at a fixed level) against another currency or basket. Pegs are most common among smaller economies that want exchange rate stability against a dominant trading partner.
+
+The Hong Kong dollar has been pegged to the US dollar since 1983. Saudi Arabia has effectively pegged the riyal to the dollar for decades. Several Caribbean and Gulf states have similar arrangements.
+
+Pegs work through *automatic intervention*. The central bank stands ready to buy or sell unlimited amounts of its own currency at the peg price. This requires:
+
+- Sufficient reserves to defend against depreciation pressure.
+- Willingness to abandon independent monetary policy. A pegged currency must follow the monetary policy of the anchor currency. Hong Kong has US monetary policy by default; it cannot run independently of the Fed.
+
+The trade-off — exchange-rate stability in exchange for monetary independence — is the **impossible trinity** of international economics: a country can have at most two of (a) a fixed exchange rate, (b) free capital movement, and (c) independent monetary policy. Pegging the exchange rate while maintaining open capital markets means giving up monetary independence.
+
+::: {.misconception}
+**The impossible trinity in practice**
+
+The framework explains many of the major monetary regimes in the world:
+
+- **Hong Kong**: peg + open capital + no independent monetary policy.
+- **China (historically)**: peg + restricted capital + independent monetary policy. Capital controls were the price of having both stability and policy independence.
+- **United States**: floating + open capital + independent monetary policy.
+- **Eurozone members**: pegged to each other (single currency) + open capital + no independent monetary policy.
+
+Every monetary regime in the world is some choice of two-out-of-three from the trinity. The particular trade-offs different countries make tell you a lot about their policy priorities.
+:::
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **Sterilized intervention has limited durable effect.** Central bank action that doesn't change the monetary stance can affect exchange rates only briefly. Sustained shifts require sustained monetary policy.
+
+2. **Defense is harder than suppression.** Weakening a currency is mechanically easy (just print). Strengthening one is bounded by reserves. This asymmetry explains why most failed interventions are defensive ones.
+
+3. **The impossible trinity is a real constraint.** A country cannot have a fixed exchange rate, open capital flows, and independent monetary policy simultaneously. Every monetary regime is a choice of two out of three. Recognizing this clarifies a lot of the apparent contradictions in different countries' policies.
+
+## My Take
+
+What I find most striking about central bank intervention, having worked through it, is how much of the *political* discussion around it ignores the empirical record. Politicians regularly call for currency interventions in ways that, based on history, would either fail or be enormously costly. Central bankers, who are usually more empirically literate, are quieter about what they actually expect intervention to accomplish.
+
+The pattern I see is that successful interventions are usually well-timed, coordinated, and supported by underlying policy actions. They are rarely the "decisive shows of force" that political rhetoric calls for. The most effective central bank tool in FX is not intervention per se but *credible monetary policy* — and intervention is at most a complement to that, not a substitute.
+
+This is a useful framework when reading current FX news. When a finance minister threatens intervention, the right question is: what monetary policy is supporting this? When a central bank actually intervenes, the right question is: is this aligned with fundamentals, or fighting them? The first kind of intervention has a chance. The second kind almost always fails — eventually.

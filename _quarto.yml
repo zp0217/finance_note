@@ -1,0 +1,46 @@
+project:
+  type: website
+  output-dir: docs
+author: Zoo Un Park
+
+website:
+  title: "Notes on Finance"
+  description: "A self-study journal on markets, written from the outside."
+  navbar:
+    left:
+      - text: Home
+        href: index.qmd
+      - text: About
+        href: about.qmd
+      - text: Fixed Income
+        href: fixed_income/index.qmd
+      - text: Equity
+        href: equity/index.qmd
+      - text: Derivatives
+        href: derivatives/index.qmd
+      - text: Alternatives
+        href: alternatives/index.qmd
+      - text: Portfolio Management
+        href: portfolio_management/index.qmd
+      - text: FX
+        href: fx/index.qmd
+    collapse: true
+  page-footer:
+    center: "Notes on Finance — Zoo Un Park"
+
+format:
+  html:
+    theme:
+      - cosmo
+      - custom.scss
+    toc: true
+    toc-depth: 3
+    toc-location: right
+    code-fold: true
+    code-tools: false
+    code-block-bg: true
+    code-line-numbers: false
+    fontsize: 1.0rem
+    linkcolor: "#8b3a1f"
+execute:
+  echo: false

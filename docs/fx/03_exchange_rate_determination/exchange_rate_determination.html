@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Zoo Un Park">
+
+<title>3. Exchange Rate Determination – Notes on Finance</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Notes on Finance</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fixed_income/index.html"> 
+<span class="menu-text">Fixed Income</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../equity/index.html"> 
+<span class="menu-text">Equity</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../derivatives/index.html"> 
+<span class="menu-text">Derivatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../alternatives/index.html"> 
+<span class="menu-text">Alternatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../portfolio_management/index.html"> 
+<span class="menu-text">Portfolio Management</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fx/index.html"> 
+<span class="menu-text">FX</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#why-this-is-the-hardest-chapter" id="toc-why-this-is-the-hardest-chapter" class="nav-link active" data-scroll-target="#why-this-is-the-hardest-chapter">Why This Is the Hardest Chapter</a></li>
+  <li><a href="#short-run-flows-and-positioning" id="toc-short-run-flows-and-positioning" class="nav-link" data-scroll-target="#short-run-flows-and-positioning">Short Run: Flows and Positioning</a></li>
+  <li><a href="#medium-run-monetary-policy-and-the-cycle" id="toc-medium-run-monetary-policy-and-the-cycle" class="nav-link" data-scroll-target="#medium-run-monetary-policy-and-the-cycle">Medium Run: Monetary Policy and the Cycle</a></li>
+  <li><a href="#long-run-ppp-and-productivity" id="toc-long-run-ppp-and-productivity" class="nav-link" data-scroll-target="#long-run-ppp-and-productivity">Long Run: PPP and Productivity</a></li>
+  <li><a href="#capital-flows-and-the-modern-asset-market-view" id="toc-capital-flows-and-the-modern-asset-market-view" class="nav-link" data-scroll-target="#capital-flows-and-the-modern-asset-market-view">Capital Flows and the Modern Asset-Market View</a></li>
+  <li><a href="#what-actually-moves-currencies-on-a-given-day" id="toc-what-actually-moves-currencies-on-a-given-day" class="nav-link" data-scroll-target="#what-actually-moves-currencies-on-a-given-day">What Actually Moves Currencies on a Given Day</a></li>
+  <li><a href="#why-fx-forecasting-is-hard" id="toc-why-fx-forecasting-is-hard" class="nav-link" data-scroll-target="#why-fx-forecasting-is-hard">Why FX Forecasting Is Hard</a></li>
+  <li><a href="#what-i-took-away-from-this-chapter" id="toc-what-i-took-away-from-this-chapter" class="nav-link" data-scroll-target="#what-i-took-away-from-this-chapter">What I Took Away From This Chapter</a></li>
+  <li><a href="#my-take" id="toc-my-take" class="nav-link" data-scroll-target="#my-take">My Take</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">3. Exchange Rate Determination</h1>
+<p class="subtitle lead">What actually moves currencies in the short, medium, and long run</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Zoo Un Park </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="why-this-is-the-hardest-chapter" class="level2">
+<h2 class="anchored" data-anchor-id="why-this-is-the-hardest-chapter">Why This Is the Hardest Chapter</h2>
+<p>After working through the parity conditions, the obvious question is: if UIP and PPP fail in the short run, what <em>does</em> drive currencies day-to-day, month-to-month? This chapter is the textbook’s attempt to answer, and it is the one where I had to be most careful about distinguishing what is well-supported from what is just plausible.</p>
+<p>The honest summary is that economists and FX practitioners have several competing models of what drives exchange rates, none of them work consistently across all environments, and the <em>time horizon</em> turns out to matter more than almost anything else. Different forces dominate at different horizons. Trying to use the wrong-horizon framework for a particular trade is one of the most common mistakes in FX.</p>
+<p>I’ll work through the three horizon frameworks in order: short run (flow-driven), medium run (cyclical and policy-driven), long run (PPP and structural).</p>
+</section>
+<section id="short-run-flows-and-positioning" class="level2">
+<h2 class="anchored" data-anchor-id="short-run-flows-and-positioning">Short Run: Flows and Positioning</h2>
+<p>Over hours to weeks, exchange rates are driven primarily by <strong>order flow</strong> and <strong>positioning</strong>. This is the horizon where the parity conditions are most useless and the institutional knowledge of who is buying what most useful.</p>
+<p>The major short-run drivers:</p>
+<p><strong>Trade flows.</strong> Exporters need to sell their foreign-currency revenues for their domestic currency. Importers need to buy foreign currency to pay suppliers. These flows are large but generally predictable — they rarely cause sudden moves on their own.</p>
+<p><strong>Capital flows.</strong> Cross-border investment, M&amp;A activity, and portfolio rebalancing create currency demand. A large foreign acquisition of a US company creates dollar demand. A pension fund rebalancing from US equities to European equities sells dollars, buys euros. These flows are lumpy and can move rates sharply when concentrated.</p>
+<p><strong>Speculative positioning.</strong> Hedge funds, CTAs, macro traders, and bank prop desks take directional bets. Their positions accumulate, and when sentiment shifts, they unwind in the same direction at the same time, which is what produces the largest short-run moves.</p>
+<p><strong>Central bank flows.</strong> Reserve management by central banks — buying US Treasuries with FX reserves, or selling reserves to defend their currency — can be large enough to move major pairs.</p>
+<div class="misconception">
+<p><strong>What “flow-driven” actually means in practice</strong></p>
+<p>A flow-driven view of FX says: the price is whatever clears the day’s supply and demand. If $50 billion of euros need to be bought today (because of an M&amp;A deal, end-of-month rebalancing, and short-covering), and only $30 billion is for sale at current prices, the price has to rise until enough sellers come in to clear the imbalance.</p>
+<p>This is structurally different from how equity markets are sometimes described, where “fundamentals” pull prices around. In FX over short horizons, fundamentals are essentially absent. The “fundamentals” are the flows themselves.</p>
+</div>
+</section>
+<section id="medium-run-monetary-policy-and-the-cycle" class="level2">
+<h2 class="anchored" data-anchor-id="medium-run-monetary-policy-and-the-cycle">Medium Run: Monetary Policy and the Cycle</h2>
+<p>Over months to years, the largest driver of FX is <strong>monetary policy divergence</strong> between economies. When two central banks are moving rates in opposite directions, or at different speeds, the currency of the country with relatively tighter policy tends to strengthen.</p>
+<p>The mechanism. Tighter monetary policy raises domestic interest rates. Higher rates attract capital flows from abroad, raising demand for the currency. The currency strengthens. The strengthening also helps lower imported inflation, which is part of what tighter policy is trying to achieve in the first place. The whole cycle is self-reinforcing.</p>
+<div class="practitioner-note">
+<p><strong>Numerical example: monetary policy divergence</strong></p>
+<p>In 2022-2023, the Federal Reserve raised the US policy rate from 0.25% to 5.5%. The Bank of Japan kept its policy rate at -0.1%, then raised only modestly. The interest rate differential between the dollar and the yen grew from ~1% to ~5.5%.</p>
+<p>Over the same period, USD/JPY rose from about 115 to over 160 — a yen depreciation of nearly 40%. The move was the largest sustained yen weakening since the early 1990s.</p>
+<p>Several forces contributed: actual interest carry on yen-funded dollar deposits, expected continued divergence, and speculative positioning. But the basic story was monetary policy divergence playing out over a multi-year cycle, with the currency adjusting in the textbook direction.</p>
+</div>
+<p>The complication is that monetary policy divergence is itself a function of the underlying economic cycles. So the medium-run framework reduces to: which economy is running hotter, which central bank is responding more aggressively, and how quickly can the market price in the implications. This is what most macro hedge funds spend their time analyzing.</p>
+<p>The <strong>Mundell-Fleming model</strong>, taught in most international economics courses, formalizes this. In simplified form, with floating exchange rates and free capital flows: tighter monetary policy strengthens the currency, looser fiscal policy strengthens the currency (through higher rates needed to fund the deficit), and the relative speeds of these adjustments across countries determine the FX path. The model is stylized but has been a useful organizing framework for medium-run FX analysis for decades.</p>
+</section>
+<section id="long-run-ppp-and-productivity" class="level2">
+<h2 class="anchored" data-anchor-id="long-run-ppp-and-productivity">Long Run: PPP and Productivity</h2>
+<p>Over horizons of 5+ years, exchange rates do tend to revert toward purchasing power parity, as I covered in the <a href="../../fx/02_parity_conditions/parity_conditions.html">previous chapter</a>. Currencies that have become structurally overvalued tend to weaken; structurally undervalued ones tend to strengthen. This is the horizon where the textbook fundamentals start to dominate again.</p>
+<p>Underneath PPP, the deeper driver is <strong>productivity growth</strong>. Countries whose tradable-goods sectors become more productive faster than their trading partners’ tend to see their currencies appreciate in real terms. The mechanism — sometimes called the <strong>Balassa-Samuelson effect</strong> — is that productivity gains in tradables raise wages in the broader economy, including in non-tradable services, which raises the domestic price level relative to abroad. The currency adjusts to keep PPP roughly in line.</p>
+<p>This is why fast-growing developing economies have historically tended to see real currency appreciation as they industrialized. Japan in the 1960s-80s, the Asian Tigers in the 1980s-90s, China in the 2000s-2010s — all saw substantial real currency appreciation as their productivity caught up to developed-world levels. The pattern is not deterministic, but it is consistent enough to be a useful long-run framework.</p>
+</section>
+<section id="capital-flows-and-the-modern-asset-market-view" class="level2">
+<h2 class="anchored" data-anchor-id="capital-flows-and-the-modern-asset-market-view">Capital Flows and the Modern Asset-Market View</h2>
+<p>A more modern view of exchange-rate determination, especially for major currencies, treats them as <strong>asset prices</strong> — driven by the same kinds of forces that drive equity and bond markets. Under this view, currencies are not primarily determined by trade flows but by <em>desired portfolio allocations</em> across countries.</p>
+<p>If global investors want a higher allocation to US assets, they bid up the dollar. If they want lower exposure, the dollar weakens. The “fundamental” inputs are the relative attractiveness of investing in different countries, which depends on:</p>
+<ul>
+<li>Relative growth prospects</li>
+<li>Relative interest rates</li>
+<li>Relative risk premia</li>
+<li>Relative geopolitical stability</li>
+</ul>
+<p>This is the framework that explains “<strong>dollar exceptionalism</strong>” — the tendency of the dollar to strengthen during periods of global financial stress, even when those crises originate in the US itself. The dollar is the world’s reserve currency, the deepest financial market, and the safest sovereign credit. When stress rises globally, capital flows toward dollar assets regardless of what’s happening in the US economy. This is hard to explain through trade flows or monetary policy divergence; it makes sense through asset-allocation framework.</p>
+<div class="misconception">
+<p><strong>The “dollar smile”</strong></p>
+<p>A useful framework I’ve come across is the so-called dollar smile: the dollar tends to strengthen in two scenarios — (1) when the US economy is booming and rates are high (textbook monetary divergence) and (2) when the global economy is in crisis and investors flee to safety. The dollar tends to weaken in the middle scenario — when the global economy is doing well but the US is no longer leading.</p>
+<p>This explains the dollar’s strong rallies in 1995-2000 (US tech boom), 2008-2009 (global financial crisis), and 2014-2016 (US rate hike cycle while EM stagnated), as well as its weakness in the mid-2000s (global growth, US relatively unremarkable).</p>
+<p>The dollar smile is a stylized observation rather than a formal model, but it captures something real about how the dollar trades that pure interest-rate or growth differentials don’t.</p>
+</div>
+</section>
+<section id="what-actually-moves-currencies-on-a-given-day" class="level2">
+<h2 class="anchored" data-anchor-id="what-actually-moves-currencies-on-a-given-day">What Actually Moves Currencies on a Given Day</h2>
+<p>A useful exercise is to look at what kinds of news actually produce large daily FX moves. Watching this for a while gives a feel for what the market is currently most sensitive to:</p>
+<ul>
+<li><strong>Central bank decisions</strong> — rate decisions, statements, press conferences. The largest single source of intraday FX volatility.</li>
+<li><strong>Inflation data</strong> — CPI, PCE, wage data. Markets read these as inputs to central bank reaction functions.</li>
+<li><strong>Employment data</strong> — non-farm payrolls in the US, employment changes in the EU/UK. Same logic.</li>
+<li><strong>Trade data and capital flow data</strong> — less impactful than they once were, but still drivers.</li>
+<li><strong>Political events</strong> — elections, policy shifts, crises. Particularly important for emerging-market currencies.</li>
+<li><strong>Geopolitical events</strong> — wars, sanctions, oil supply disruptions. Affect both safe-haven currencies (dollar, yen, Swiss franc) and commodity currencies (CAD, AUD, NOK).</li>
+</ul>
+<p>The pattern that emerges is that markets are mostly trading the <em>path of monetary policy</em>. Almost every major data release matters because of what it implies about what central banks will do next. The interest rate channel is the dominant transmission mechanism for FX in the modern era.</p>
+</section>
+<section id="why-fx-forecasting-is-hard" class="level2">
+<h2 class="anchored" data-anchor-id="why-fx-forecasting-is-hard">Why FX Forecasting Is Hard</h2>
+<p>Putting this all together: FX is hard to forecast because at any given moment, multiple drivers are pulling in different directions, the relative weights of those drivers shift over time, and the time horizon you care about determines which framework even applies.</p>
+<p>A short-term FX trader is reading flow data, central bank speeches, and positioning indicators. A medium-term macro fund is modeling monetary policy paths and growth differentials. A long-term real-money investor (sovereign wealth fund, pension fund) is thinking about PPP and productivity differentials and barely cares about the day-to-day moves.</p>
+<p>These are <em>different markets</em>, in a meaningful sense, even though they all show up in the same EUR/USD chart. Many failed FX trades are failures of horizon selection — using a monthly framework on a daily trade, or a daily framework on a multi-year position.</p>
+</section>
+<section id="what-i-took-away-from-this-chapter" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-took-away-from-this-chapter">What I Took Away From This Chapter</h2>
+<p>Three things stuck with me:</p>
+<ol type="1">
+<li><p><strong>The horizon is the framework.</strong> Short-run FX is flow-driven, medium-run is monetary-policy-driven, long-run is PPP-driven. Trying to use one framework on the wrong horizon is the most common analytical mistake.</p></li>
+<li><p><strong>In modern markets, FX is mostly about monetary policy paths.</strong> Almost every economic indicator the market cares about matters because of what it implies about central bank behavior. This is a less old-fashioned view than the trade-flow framework many textbooks open with.</p></li>
+<li><p><strong>The dollar is special.</strong> Almost every general statement about currency determination has to be modified when applied to the dollar. The dollar smile, dollar exceptionalism, and the dollar’s safe-haven role mean that “global risk-off” is its own driver of dollar strength, separate from US fundamentals. Most other currency analysis benefits from acknowledging this asymmetry.</p></li>
+</ol>
+</section>
+<section id="my-take" class="level2">
+<h2 class="anchored" data-anchor-id="my-take">My Take</h2>
+<p>What I find most interesting about exchange rate determination is how much of it remains genuinely unsettled. Equity valuation has well-developed frameworks (DCF, multiples) that practitioners largely agree on. Bond pricing has clean mathematics. FX has competing models, none of which work consistently, and most practitioners use whichever model fits their current trade.</p>
+<p>This is humbling but also instructive. It means that what often passes for “FX analysis” is really <em>narrative selection</em> — choosing which framework to invoke based on what the trader already believes. The careful version of FX analysis is to be explicit about the horizon, the framework being used, and the conditions under which that framework would fail. The sloppy version is to grab whatever framework supports the desired conclusion.</p>
+<p>The discipline I am trying to keep, when I read FX analysis, is to ask: what horizon is this analysis for? What framework is it using? What would falsify it? Most published FX analysis fails one or more of those tests, and recognizing that is most of the work.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/c2db6c1e-8136-40b0-8fe1-da5d16f39c51\.netlify\.app\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Notes on Finance — Zoo Un Park</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

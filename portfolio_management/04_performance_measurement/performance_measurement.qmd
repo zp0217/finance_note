@@ -1,0 +1,184 @@
+---
+title: "4. Performance Measurement"
+subtitle: "Sharpe, Sortino, Information ratio, and the difference between alpha and luck"
+---
+
+## Why This Question Is Hard
+
+The question of whether an investment strategy actually worked seems like it should have a simple answer: did it make money or not? In practice, it's one of the most difficult questions in finance. The reasons are statistical, behavioral, and structural.
+
+**Statistical**: returns are noisy. A strategy that genuinely has positive expected return will lose money in some periods. A strategy with no edge can produce strong returns by chance over short periods. Distinguishing skill from luck requires more data than most investors realize.
+
+**Behavioral**: investors and managers tell stories about returns that often don't match the underlying mechanics. A manager who got lucky one year may attribute success to skill; a manager who got unlucky may blame "the market environment" rather than the strategy.
+
+**Structural**: published return series are biased in subtle but important ways. Survivorship bias, look-ahead bias, and selection bias can make average industry performance look much better than it really was.
+
+This chapter walks through the major risk-adjusted performance measures, what each is trying to capture, and the deeper question of how to tell genuine skill from random good fortune.
+
+## Sharpe Ratio
+
+The most-cited risk-adjusted performance measure is the **Sharpe ratio**:
+
+$$
+\text{Sharpe} = \frac{R_P - R_f}{\sigma_P}
+$$
+
+where $R_P$ is the portfolio return, $R_f$ is the risk-free rate, and $\sigma_P$ is the portfolio's standard deviation.
+
+Conceptually, Sharpe asks: how much excess return (above the risk-free rate) did the portfolio generate per unit of volatility taken? A higher Sharpe means more return per unit of risk — which is, all else equal, a more attractive strategy.
+
+::: {.practitioner-note}
+**A Sharpe calculation**
+
+Portfolio: 10% return, 15% volatility. Risk-free rate: 4%.
+
+$$\text{Sharpe} = \frac{10\% - 4\%}{15\%} = 0.40$$
+
+Compare to a different portfolio: 8% return, 8% volatility. Risk-free rate same:
+
+$$\text{Sharpe} = \frac{8\% - 4\%}{8\%} = 0.50$$
+
+The second portfolio has a *lower* absolute return but a *higher* Sharpe ratio — it generated less excess return but with proportionally less risk. By Sharpe-ratio comparison, it's the better strategy.
+
+A useful benchmark: long-run S&P 500 Sharpe is roughly 0.40-0.50 (varying by period). A strategy with Sharpe of 1.0 is considered very good. Sharpe of 2.0 is exceptional. The Medallion Fund's reported pre-fee Sharpe is something like 7.0 — extraordinary, and one reason that fund is closed to outside investors.
+:::
+
+The Sharpe ratio has the virtue of compressing risk and return into a single comparable number. It also has the limitation of using standard deviation as the risk measure — which, as the [previous chapter](../02_risk_and_return/risk_and_return.qmd) discussed, captures only one dimension of risk and treats upside and downside symmetrically.
+
+## Sortino Ratio
+
+The **Sortino ratio** addresses Sharpe's symmetry problem by using only downside volatility:
+
+$$
+\text{Sortino} = \frac{R_P - R_{\text{target}}}{\sigma_{\text{downside}}}
+$$
+
+The target return is typically the risk-free rate or zero. Downside deviation is computed only from below-target returns.
+
+Sortino tends to be higher than Sharpe for strategies with positively-skewed returns (frequent small losses, occasional large gains) and lower for strategies with negatively-skewed returns (frequent small gains, rare large losses).
+
+This matters most for strategies where return distributions are clearly asymmetric. Trend-following CTAs typically have positively-skewed returns — their Sortino ratios tend to be much higher than their Sharpe ratios. Short-volatility strategies (selling options, merger arbitrage, carry trades) typically have negatively-skewed returns — their Sortino ratios tend to be lower than their Sharpe ratios despite similar headline volatility.
+
+The Sortino ratio is particularly informative when comparing strategies with different return shapes. Two strategies can have identical Sharpe ratios but very different Sortino ratios, reflecting genuinely different risk profiles.
+
+## Information Ratio
+
+For active managers benchmarked to an index, the relevant measure is **Information Ratio** (covered briefly in [the previous chapter](../02_risk_and_return/risk_and_return.qmd)):
+
+$$
+\text{IR} = \frac{R_P - R_B}{\text{Tracking Error}}
+$$
+
+The IR is the active management equivalent of the Sharpe ratio. It measures excess return per unit of *active* risk taken (relative to the benchmark).
+
+A widely-cited rule of thumb: an IR above 0.5 is good; above 1.0 is exceptional. Achieving an IR of 1.0 sustainably is rare and is the hallmark of a genuinely skilled active manager. Most active equity mutual funds have IRs near zero (or slightly negative after fees), which is why passive indexing has gained so much market share.
+
+::: {.misconception}
+**The Sharpe ratio is not directly comparable across strategies**
+
+A common error is comparing Sharpe ratios across very different strategies as if they were directly comparable. They are not, for several reasons:
+
+**Time horizon mismatch.** Sharpe ratios are typically annualized, but the underlying volatility behaves differently at different horizons. Strategies with mean-reverting returns (like short-volatility) look better at longer horizons; trend strategies look worse. Comparing daily-sampled Sharpes to monthly-sampled Sharpes can be very misleading.
+
+**Distribution shape.** A 1.0 Sharpe with normal returns is genuinely different from a 1.0 Sharpe with fat-tailed, negatively-skewed returns. The latter has the same mean and standard deviation but much higher tail risk that Sharpe doesn't capture.
+
+**Sample period.** The same strategy can have very different Sharpe ratios depending on which years are sampled. A strategy with a 20-year track record might show 0.6 Sharpe over the full period but 1.5 Sharpe over the most recent 5 years. Choosing which window to report is itself a choice that biases the headline number.
+
+**Sequence of returns.** Sharpe is a per-period statistic; it doesn't account for *when* returns happen. Two managers with identical return series in different orders will have identical Sharpe ratios but very different practical outcomes for investors who entered or exited mid-period.
+
+The point is not that Sharpe is useless — it's just that it's a starting point for comparison, not an ending point. Useful manager evaluation uses Sharpe alongside drawdown statistics, return distribution analysis, and qualitative judgment about the strategy itself.
+:::
+
+## Alpha and Beta Decomposition
+
+The most fundamental performance question is: did the manager beat what could have been achieved by a passive exposure to the same risk factors? This is the alpha-beta decomposition.
+
+Starting from CAPM (covered in the [foundations chapter](../01_foundations/foundations.qmd)), the manager's expected return is:
+
+$$
+E(R_P) = R_f + \beta_P \cdot (E(R_m) - R_f) + \alpha_P
+$$
+
+where $\alpha_P$ is **alpha** — the excess return that cannot be explained by market exposure. Positive alpha means the manager is earning returns above what their beta would predict. Negative alpha means they're underperforming what beta would imply.
+
+Estimating alpha requires regressing the manager's returns against the market (or a benchmark). The intercept of that regression is the alpha estimate. The slope is the beta estimate.
+
+::: {.practitioner-note}
+**Estimating alpha — a worked example**
+
+Five years of monthly returns for a manager and the market:
+
+| Manager Avg. Monthly Return | Market Avg. Monthly Return | Risk-Free | Manager Beta (estimated) |
+|:---:|:---:|:---:|:---:|
+| 1.1% | 0.9% | 0.3% | 1.2 |
+
+Annualized: Manager 13.2%, Market 10.8%, Risk-free 3.6%. Manager beta of 1.2.
+
+Expected return given the manager's beta:
+$$E(R_{\text{expected}}) = 3.6\% + 1.2 \times (10.8\% - 3.6\%) = 3.6\% + 8.64\% = 12.24\%$$
+
+Actual return: 13.2%. Alpha: $13.2\% - 12.24\% = 0.96\%$ per year.
+
+The manager generated about 100 basis points of alpha — meaningful but not extraordinary. The question is whether this 0.96% is genuine skill or statistical noise. With only 5 years of monthly data, the alpha estimate has substantial uncertainty. A standard t-test on this alpha would likely not reject the null hypothesis that true alpha is zero — meaning we can't statistically distinguish 0.96% per year from random luck given the sample size.
+
+This is a common situation. Alpha looks positive on paper. The signal-to-noise ratio in the data is too low to conclude with confidence that the manager actually has skill. The next subsection covers why this is so important.
+:::
+
+## How Long It Takes to Detect Skill
+
+The single most underappreciated finding in performance evaluation is how long it takes, statistically, to distinguish a skilled manager from a lucky one. The answer is *much* longer than most investors realize.
+
+A simple calculation: if a manager has true alpha of 1% per year and tracking error of 4%, their Information Ratio is 0.25. To detect this alpha at 95% confidence (standard t-statistic of 2), you need:
+
+$$
+T = \left(\frac{2}{IR}\right)^2 = \left(\frac{2}{0.25}\right)^2 = 64 \text{ years}
+$$
+
+64 years of data are required to confidently distinguish this manager from a no-skill one. Few managers have track records that long. Most retail investors evaluate managers based on 3-5 year track records, which is statistically inadequate.
+
+For a manager with stronger skill (IR of 0.5), the required period drops to:
+$$T = \left(\frac{2}{0.5}\right)^2 = 16 \text{ years}$$
+
+Still long. For an exceptional manager (IR of 1.0), 4 years would suffice — but IRs of 1.0 are rare in practice.
+
+::: {.misconception}
+**Track records of 3-5 years are statistically meaningless for most managers**
+
+The implication is uncomfortable. The mutual fund industry markets short track records (3-year or 5-year returns) as evidence of manager quality. The statistics say these track records have very limited diagnostic value.
+
+A manager with a 3-year track record showing 200 basis points of alpha and 5% tracking error has an apparent IR of 0.4. The standard error on this estimate, given only 36 monthly observations, is roughly 0.4 — meaning the true IR could be anywhere from -0.4 to 1.2, statistically.
+
+In other words: based on a 3-year track record, you cannot reliably distinguish a manager with strong skill from one with no skill at all. Both could produce the observed pattern.
+
+This is part of why selection bias in the mutual fund industry is so consequential. Funds with poor early returns get closed; surviving funds disproportionately had good early returns; and the survivors' track records look more impressive than their underlying skills justify. The aggregate fund industry has not delivered alpha to investors net of fees, but selection bias makes it appear that some funds have genuine skill — when much of that apparent skill is actually random variation that selection has propagated forward.
+:::
+
+## Attribution Analysis
+
+For institutional portfolios, performance is typically broken down into its drivers using **attribution analysis**. The standard decomposition (Brinson-Fachler) splits excess return into three components:
+
+**Allocation effect**: how much excess return came from over- or under-weighting asset classes vs. the benchmark
+**Selection effect**: how much came from picking specific securities within each asset class
+**Interaction effect**: the combination of the two (typically small)
+
+This decomposition lets investors evaluate where their managers actually add value. A manager whose returns come predominantly from allocation skill is doing something different from one whose returns come from security selection. The two require different analytical capabilities and should be evaluated against different benchmarks.
+
+For multi-manager portfolios, attribution can also be done at the manager level, identifying which managers are contributing positive vs. negative excess return. This is the foundation of manager evaluation in institutional asset management — and it's where the alpha-vs.-luck question gets most rigorously addressed.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **Risk-adjusted measures are necessary, not sufficient.** Sharpe, Sortino, IR — each captures useful information but misses important dimensions. Comparing managers requires multiple measures plus qualitative judgment about strategy and process.
+
+2. **Distinguishing skill from luck takes much longer than most investors realize.** With realistic IRs of 0.25-0.50, statistical detection of skill requires 16-64 years of data. Track records shorter than that are statistically uninformative — yet most manager selection happens with much shorter histories.
+
+3. **Attribution analysis is the proper response to the skill-vs.-luck problem.** Decomposing returns into allocation, selection, and interaction effects lets you isolate where managers actually add value (or don't). This is the analytical foundation of rigorous manager evaluation.
+
+## My Take
+
+What surprised me most about working through performance measurement is how much investment industry marketing depends on statistical naïveté. Headline returns and short track records are easy to interpret as evidence of skill. The more rigorous analysis — required time periods, statistical significance, attribution decomposition — gives much more sober answers, and almost always reduces the apparent edge of active managers.
+
+This isn't a critique of all active management. There are managers with genuine, sustainable skill, and identifying them is enormously valuable. The point is that *most* active managers don't have demonstrable skill in any rigorous sense, and the methods we typically use to choose among them (recent returns, manager interviews, qualitative impressions) are not well-suited to making the distinction.
+
+The discipline I'm trying to keep, when reading performance data, is to ask: how long is the track record, how much edge would I expect given that length, and is what I'm seeing materially different from what randomness would produce? Most of the time, the answer is "no, this is consistent with chance." That doesn't mean every manager is unskilled — it means the data we have isn't sufficient to tell. Acting on that uncertainty, rather than on the false confidence of headline returns, is most of what informed manager selection actually consists of.

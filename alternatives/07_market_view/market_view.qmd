@@ -1,0 +1,42 @@
+---
+title: "Market View"
+subtitle: "My ongoing analysis of alternatives markets"
+---
+
+::: {.page-meta}
+Market View · No entries yet
+:::
+
+This section is reserved for my ongoing market analysis on alternatives. Entries will be added over time, each following the structure below.
+
+::: {.mv-section}
+### Current Setup
+
+::: {.mv-placeholder}
+The market environment as I read it.
+:::
+:::
+
+::: {.mv-section}
+### My Read
+
+::: {.mv-placeholder}
+My interpretation — what the consensus is, where I agree, where I see it differently.
+:::
+:::
+
+::: {.mv-section}
+### What I'm Watching
+
+::: {.mv-placeholder}
+The indicators, data releases, or events I'm using to test my view.
+:::
+:::
+
+::: {.mv-section}
+### Risks to My View
+
+::: {.mv-placeholder}
+The scenarios in which I'd be wrong, and what would convince me to change my mind.
+:::
+:::

@@ -1,0 +1,122 @@
+---
+title: "1. FX Basics"
+subtitle: "Spot and forward quotes, conventions, and the structure of the market"
+---
+
+## Starting With the Quote
+
+The first thing I had to get straight was how to read a currency quote, because the convention is more confusing than it looks. An FX quote is written as a pair: **EUR/USD = 1.10**. The currency on the left is the **base currency**. The currency on the right is the **quote currency**. The number is how many units of the quote currency it takes to buy one unit of the base currency.
+
+EUR/USD = 1.10 means: one euro costs 1.10 US dollars.
+
+This convention trips people up because the slash isn't a division sign — it's just the separator. EUR/USD is *not* "euros divided by dollars." It is "the price of euros, expressed in dollars."
+
+Once you have that, every other FX statement becomes clearer. "The dollar strengthened against the euro" means EUR/USD fell — fewer dollars per euro means each dollar buys more. "The yen weakened" means USD/JPY rose — more yen per dollar means each yen buys less. The direction of the *quoted number* and the direction of the *base currency's strength* are the same. The quote currency moves the opposite way.
+
+::: {.misconception}
+**Some currencies always go in a specific position**
+
+By market convention, certain currencies almost always go on the left (as the base): EUR, GBP, AUD, NZD. Others almost always go on the right (as the quote): JPY, CHF, CAD, and most others against USD. So the dollar/yen pair is quoted USD/JPY, not JPY/USD; the euro/dollar pair is EUR/USD, not USD/EUR. This is purely tradition — there's no economic reason for the asymmetry — but it's strict enough that getting it wrong in conversation marks you immediately.
+:::
+
+## Bid, Ask, and the Spread
+
+Like every other market, FX has a bid (the price at which a dealer will buy the base currency from you) and an ask (the price at which the dealer will sell it to you). The dealer's profit is the **bid-ask spread**, the gap between the two.
+
+EUR/USD might be quoted as 1.0998 / 1.1002. If I want to *sell* euros, I get 1.0998 dollars per euro. If I want to *buy* euros, I pay 1.1002 dollars per euro. The 0.0004 spread on a 1.10 quote is about 4 basis points — tight, because EUR/USD is the most liquid currency pair in the world.
+
+For less-liquid pairs, spreads get wider fast. USD/MXN might trade with a 5-10 basis point spread; an exotic pair like USD/TRY might be 20-50 basis points; a frontier-market currency might quote 100+. The spread is one of the cleanest measures of liquidity in any market.
+
+## Spot vs. Forward
+
+A **spot** transaction is for delivery in two business days (T+2) for most currency pairs. This is just operational — it gives banks time to actually move the money through correspondent banking systems. T+2 is treated as "now" for FX purposes.
+
+A **forward** transaction is for delivery on a specific later date — typically 1 month, 3 months, 6 months, or 1 year out, though forwards can be customized to any date. The forward rate is locked in today, but no money changes hands until the delivery date.
+
+The relationship between spot and forward rates is not a forecast — it is dictated by **interest rate parity**, which is the topic of the [next chapter](../02_parity_conditions/parity_conditions.qmd). For now, the operational point is just that forwards are how participants lock in future exchange rates today.
+
+::: {.practitioner-note}
+**A numerical example**
+
+Spot EUR/USD = 1.1000. The 6-month forward is quoted at 1.1050.
+
+This means a market participant can lock in *today* a transaction to buy euros 6 months from now at 1.1050 dollars per euro, regardless of what the spot rate is then. The forward is 50 pips above spot — euros are at a *forward premium* against dollars. The reason has to do with the interest rate differential between the eurozone and the US, which I'll cover in the parity chapter.
+:::
+
+The unit "**pip**" (percentage in point) is the smallest standard increment in an FX quote. For most currency pairs, a pip is the fourth decimal place — 0.0001. For USD/JPY and other yen pairs, a pip is the second decimal place — 0.01. Quoting in pips is just a convention to make small moves discussable without saying "0.0001."
+
+## Cross Rates
+
+A **cross rate** is the exchange rate between two currencies neither of which is the dollar. For example, EUR/JPY (the euro/yen rate) is a cross rate — neither side is the dollar.
+
+In practice, most cross rates are calculated from the two dollar pairs:
+
+$$
+\text{EUR/JPY} = \text{EUR/USD} \times \text{USD/JPY}
+$$
+
+If EUR/USD = 1.10 and USD/JPY = 150, then EUR/JPY = 1.10 × 150 = 165. One euro buys 165 yen.
+
+This relationship has to hold by no-arbitrage — otherwise a trader could buy euros with dollars, sell euros for yen, and buy back dollars from yen at a profit. Triangular arbitrage opportunities exist briefly during stress events (when one of the three rates lags the others), but they get closed in seconds by automated systems.
+
+::: {.practitioner-note}
+**Triangular arbitrage example**
+
+Suppose at one moment:
+- EUR/USD = 1.10 (one euro buys 1.10 dollars)
+- USD/JPY = 150 (one dollar buys 150 yen)
+- EUR/JPY quoted as 168 (one euro buys 168 yen)
+
+The implied cross rate is $1.10 \times 150 = 165$. The market is quoting EUR/JPY at 168 — too high.
+
+A trader could: sell euros at 168 (getting yen), convert yen to dollars at 150 (getting dollars), convert dollars to euros at 1.10 (getting euros back). Starting with €1,000,000:
+
+- Sell euros: receive 1,000,000 × 168 = ¥168,000,000
+- Convert yen to dollars: 168,000,000 / 150 = $1,120,000
+- Convert dollars to euros: 1,120,000 / 1.10 = €1,018,182
+
+Riskless profit of €18,182 per million traded. Markets do not let this persist — the trade itself moves the EUR/JPY rate down toward 165 within milliseconds.
+:::
+
+## Market Structure and Participants
+
+The FX market has no central exchange. It is an **OTC market** that runs 24 hours a day across major financial centers — Sydney, Tokyo, Singapore, London, New York — handing off as the trading day moves around the globe. London is the largest center, accounting for about 40% of daily turnover.
+
+The participants form a tiered structure:
+
+**Top tier — large banks**. A small group of dealer banks (about 10 of them) handle the majority of global FX volume. They quote prices to each other in the **interbank market**, which is where the most liquid pricing originates. JPMorgan, Citi, UBS, Deutsche Bank, and a few others dominate this layer.
+
+**Second tier — smaller banks and institutional clients**. Regional banks, hedge funds, and asset managers trade with the top-tier banks at slightly wider spreads. This is where most macro hedge fund and pension fund FX activity happens.
+
+**Third tier — corporates and retail**. Multinational corporations hedging foreign-currency exposures, and (much smaller in volume) retail FX traders, transact with their banks at wider spreads still. The retail FX market is small relative to total volume but visible because of the proliferation of retail FX brokerages.
+
+**Central banks**. Almost every central bank participates in FX markets, either to manage foreign reserves, to influence their currency's value, or to provide liquidity to domestic banks. Their volumes are usually small relative to private flows but their *signaling* impact can be very large.
+
+## What Drives Volume
+
+Daily FX volume of $7.5 trillion is, frankly, a hard number to make sense of. It is more than 25 times the daily volume of all equities globally combined. Where does the volume come from?
+
+The answer is that very little of FX volume is what most people would call "FX trading." The breakdown by purpose is roughly:
+
+- **Spot trading**: 30%. Direct currency exchanges.
+- **FX swaps**: 50%. Swapping currencies for short periods, mostly for funding and liquidity management between banks. These are not directional trades on the currency.
+- **Forwards and outright forwards**: 15%. Hedging by corporates and institutions.
+- **Options**: 5%. Smaller share than in equity or rates markets.
+
+Half of all FX volume is FX swaps used for short-term funding — something that has nothing to do with directional bets on currencies. This is part of the reason raw volume statistics overstate the speculative content of the FX market.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **Quotes are relative prices.** Every FX move is simultaneously a move up in one currency and down in another. Reading "the dollar got stronger" requires asking against what.
+
+2. **The forward isn't a forecast.** Forward rates differ from spot because of interest rate differentials, not because the market thinks the spot will move. This is a point I had to keep coming back to.
+
+3. **The market is not what it looks like from the outside.** Most FX volume is plumbing — short-term funding swaps between banks, corporate hedging, central bank operations. Speculative directional trading is a small share of total turnover.
+
+## My Take
+
+What surprised me most about FX, working through it, is how much of the market's behavior depends on *who is trading and why* rather than on any model of fundamental value. Currencies don't have intrinsic values that markets converge to. They have flows — trade flows, capital flows, central bank flows, hedging flows — and the price is whatever clears those flows in real time.
+
+This makes FX a market where institutional knowledge about *which participants are doing what right now* matters more than in equities or fixed income. A great equity analyst can build a DCF without talking to anyone. A great FX trader needs to know whether the Saudi central bank is rebalancing reserves this week, whether the BOJ is intervening, whether a corporate hedger has a large quarterly rebalance coming. That informational asymmetry is part of why the FX market has remained relatively concentrated in a small number of dealer banks despite the rise of electronic trading. The flow information they see is a competitive advantage that doesn't show up on any screen.

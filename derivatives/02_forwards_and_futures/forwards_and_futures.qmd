@@ -1,0 +1,139 @@
+---
+title: "2. Forwards and Futures"
+subtitle: "The simplest derivatives, and why their differences matter more than they look"
+---
+
+## Why These Come First
+
+Forwards and futures are the cleanest derivatives in the curriculum, and they are where the no-arbitrage logic from the [previous section](../01_foundations/foundations.qmd) gets its first real workout. There is no convexity to worry about, no volatility input, no Greeks. The payoff is linear, and the pricing reduces to a single idea: *what does it cost to carry the underlying from today to the delivery date?*
+
+Once that question is answered cleanly, almost everything else in this section is bookkeeping. But the bookkeeping matters, because the structural difference between a forward (OTC, customized) and a future (exchange-traded, standardized) is what actually causes them to behave differently in practice — even when their pricing is theoretically the same.
+
+## Forwards
+
+A **forward contract** is a bilateral agreement: party A agrees to buy an underlying from party B on a specified future date $T$, at a specified price $F$. No money changes hands today. The two parties simply exchange the asset and the cash at time $T$.
+
+The payoff at expiration, from the buyer's perspective, is:
+
+$$
+\text{Payoff}_T^{\text{long}} = S_T - F
+$$
+
+If the underlying ends up worth more than the forward price ($S_T > F$), the buyer profits. If less, the buyer loses. The seller's payoff is the mirror image:
+
+$$
+\text{Payoff}_T^{\text{short}} = F - S_T
+$$
+
+The two payoffs sum to zero. Forwards, like all derivatives, are zero-sum contracts in the strict sense — every dollar one side gains, the other loses.
+
+## The Cost-of-Carry Formula
+
+The [foundations section](../01_foundations/foundations.qmd) derived the simplest case: a forward on a non-dividend-paying stock prices to $F = S_0 \cdot e^{rT}$. The full version of this formula has to account for the costs and benefits of holding the underlying between now and time $T$.
+
+If holding the underlying generates income (dividends on a stock, coupons on a bond) or imposes costs (storage on a commodity), those have to be added in:
+
+$$
+F = S_0 \cdot e^{(r + u - q)T}
+$$
+
+where $r$ is the risk-free rate, $u$ is the storage cost rate, and $q$ is the income yield from holding the underlying.
+
+The intuition is the same replication argument. To deliver one unit of the underlying at time $T$, I can either:
+
+- Enter the forward and pay $F$ at time $T$, or
+- Buy the underlying today, borrow to finance it, pay storage costs, and collect any income it generates along the way.
+
+The forward price is whatever makes those two strategies cost the same. If income exceeds carrying costs, the forward price is *below* spot — that is what people mean when they say a market is in **backwardation**. If carrying costs exceed income, the forward is above spot — **contango**.
+
+::: {.practitioner-note}
+**A numerical example: stock with dividends**
+
+A stock trades at $S_0 = \$100$. The risk-free rate is 5%, and the stock has a continuous dividend yield of 2%. What is the 1-year forward price?
+
+$$
+F = 100 \cdot e^{(0.05 - 0.02) \times 1} = 100 \cdot 1.0305 = \$103.05
+$$
+
+The dividend reduces the cost of carrying — because owning the stock pays me 2% per year — so the forward price is lower than if there were no dividend.
+:::
+
+::: {.practitioner-note}
+**A numerical example: commodity with storage**
+
+Crude oil spot is $\$80$. The risk-free rate is 5%, storage costs are 4% per year, and there is no income from holding it. What is the 1-year forward?
+
+$$
+F = 80 \cdot e^{(0.05 + 0.04) \times 1} = 80 \cdot 1.0942 = \$87.54
+$$
+
+Both the borrowing cost and the storage cost push the forward price *above* spot. This is contango — and it is the normal state for commodities that are expensive to store.
+:::
+
+## Mark-to-Market and the Value of an Existing Forward
+
+The forward price is fixed when the contract is signed. But as time passes and the underlying moves, the *value* of being on one side of the contract changes. At any time $t$ before expiration, the value of a long forward position originally entered at price $F_0$ is:
+
+$$
+V_t^{\text{long}} = S_t - F_0 \cdot e^{-r(T-t)}
+$$
+
+This is just the spot price today minus the present value of the price I am locked into paying. If the spot has risen and rates haven't changed much, the long position has positive value. If the spot has fallen, negative.
+
+This valuation matters because it determines how much one side would need to pay the other to unwind the contract early. It is also the basis for **counterparty exposure** — the amount one party would lose if the other defaulted.
+
+## Futures
+
+A **future** is a forward contract that has been industrialized. The economics are nearly identical, but the operational differences are large enough to matter.
+
+A futures contract is:
+
+- **Standardized.** Contract size, delivery date, delivery location, and underlying specification are fixed by the exchange.
+- **Exchange-traded.** Both parties trade with the exchange's clearinghouse rather than each other. Counterparty risk is effectively eliminated.
+- **Marked to market daily.** Each day, the exchange calculates the change in the futures price and credits or debits each party's margin account by that amount.
+
+The mark-to-market mechanism is the operationally important difference. With a forward, no money changes hands until expiration. With a future, the gain or loss is realized every single day. If the futures price moves against me by $1, my margin account is debited $1 today. If it moves in my favor, I receive $1 today.
+
+## Why Daily Settlement Matters
+
+The daily settlement creates a real economic difference between forwards and futures, even though the theoretical fair price is the same. The difference is about *interest on the daily cash flows*.
+
+If interest rates and the underlying's price are positively correlated, the long futures holder benefits: they receive cash on days the futures price rises, and rates are likely also higher on those days, so the cash earns more interest. Conversely, when they pay out, rates are likely lower. This makes the long futures position slightly more valuable than the equivalent forward — and hence the futures price slightly higher than the forward price.
+
+In practice, for short-dated contracts, the difference is small enough that it's usually ignored. For long-dated interest-rate futures, where the correlation between the underlying and rates is mechanical, the difference matters and gets accounted for explicitly.
+
+::: {.misconception}
+**Margin and leverage in futures**
+
+When I open a futures position, I do not pay the full notional value of the contract. I post **initial margin** — typically 5–15% of notional — into a margin account. Daily P&L flows into and out of this account. If my balance falls below a **maintenance margin** threshold, I get a margin call: deposit more cash or have my position liquidated.
+
+This is the source of futures' famous leverage. A $\$10{,}000$ position controlling $\$100{,}000$ of underlying is real leverage, and it is the reason futures can wipe accounts out fast. The exposure is the same as owning the asset outright — what's different is the capital required to take it.
+:::
+
+## Basis and Hedging
+
+When a futures contract is used to hedge an underlying exposure, the hedge is not perfect because the futures price and the spot price do not move in lockstep. The difference between them is called the **basis**:
+
+$$
+\text{Basis} = S_t - F_t
+$$
+
+The basis is zero at expiration (the futures price must converge to spot, otherwise arbitrage). But before expiration, it can move around as carrying costs change, supply and demand for the futures shifts, or the contract specification doesn't quite match the underlying being hedged.
+
+This last problem — when the futures contract doesn't perfectly match what is being hedged — is called **cross-hedge** risk or **basis risk**. A jet fuel buyer hedging with crude oil futures has basis risk because jet fuel and crude don't always move together. A bond manager hedging a corporate bond portfolio with Treasury futures has basis risk because credit spreads can move independently of the Treasury curve.
+
+In a clean theoretical world, hedges are perfect. In practice, they almost never are, and basis risk is usually the largest residual exposure left after hedging.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **The cost-of-carry formula is the single piece of math that matters.** Once I had it, every variation — dividends, storage costs, foreign currencies — was a small adjustment, not a new formula.
+
+2. **Futures and forwards are economically the same, but operationally different.** Daily settlement and margin are not bookkeeping details — they change who can use these instruments and how much capital it takes.
+
+3. **Basis risk is what makes real-world hedging imperfect.** The textbook examples assume the hedge instrument matches the underlying exactly. The interesting cases are the ones where it doesn't.
+
+## My Take
+
+What I find most interesting about forwards and futures is the way the two have evolved into very different markets despite being economically twins. Forwards are still used heavily in FX and in customized hedges, where the flexibility matters. Futures dominate in commodities, equity indexes, and short-term rates, where standardization and clearing matter more. The choice between them is almost never about the math — it is about whether you need the customization and are willing to take the counterparty risk, or whether you'd rather give up the customization and have the clearinghouse stand between you and the world. That choice maps onto a lot of decisions in finance, and forwards-vs-futures is the cleanest place to see it.

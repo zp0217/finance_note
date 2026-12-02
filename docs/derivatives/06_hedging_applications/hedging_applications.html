@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Zoo Un Park">
+
+<title>6. Hedging Applications – Notes on Finance</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Notes on Finance</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fixed_income/index.html"> 
+<span class="menu-text">Fixed Income</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../equity/index.html"> 
+<span class="menu-text">Equity</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../derivatives/index.html"> 
+<span class="menu-text">Derivatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../alternatives/index.html"> 
+<span class="menu-text">Alternatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../portfolio_management/index.html"> 
+<span class="menu-text">Portfolio Management</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fx/index.html"> 
+<span class="menu-text">FX</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#why-this-chapter-exists" id="toc-why-this-chapter-exists" class="nav-link active" data-scroll-target="#why-this-chapter-exists">Why This Chapter Exists</a></li>
+  <li><a href="#corporate-hedging" id="toc-corporate-hedging" class="nav-link" data-scroll-target="#corporate-hedging">Corporate Hedging</a></li>
+  <li><a href="#asset-manager-hedging" id="toc-asset-manager-hedging" class="nav-link" data-scroll-target="#asset-manager-hedging">Asset Manager Hedging</a></li>
+  <li><a href="#dealer-books" id="toc-dealer-books" class="nav-link" data-scroll-target="#dealer-books">Dealer Books</a></li>
+  <li><a href="#speculation" id="toc-speculation" class="nav-link" data-scroll-target="#speculation">Speculation</a></li>
+  <li><a href="#what-i-took-away-from-this-chapter" id="toc-what-i-took-away-from-this-chapter" class="nav-link" data-scroll-target="#what-i-took-away-from-this-chapter">What I Took Away From This Chapter</a></li>
+  <li><a href="#my-take" id="toc-my-take" class="nav-link" data-scroll-target="#my-take">My Take</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">6. Hedging Applications</h1>
+<p class="subtitle lead">How real institutions actually use derivatives</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Zoo Un Park </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="why-this-chapter-exists" class="level2">
+<h2 class="anchored" data-anchor-id="why-this-chapter-exists">Why This Chapter Exists</h2>
+<p>Everything in the previous chapters has been about <em>what</em> derivatives are and <em>how</em> they price. This chapter is about <em>who uses them, and why</em>. The pricing arguments are clean, but the institutional motivations are messier and arguably more important — they are what determines which markets exist, which contracts are liquid, and where the systemic risks accumulate.</p>
+<p>I worked through this chapter last because I needed the previous five to make sense of it. A wheat farmer hedging a harvest with futures, a corporate treasurer locking in foreign-currency revenues with forwards, a pension fund hedging interest rate risk with swaps, an asset manager buying tail-risk protection with options — each is using one of the instruments I’ve covered, but the <em>reason</em> they’re using it is what tells you why the instrument matters.</p>
+</section>
+<section id="corporate-hedging" class="level2">
+<h2 class="anchored" data-anchor-id="corporate-hedging">Corporate Hedging</h2>
+<p><strong>The setup.</strong> Most large corporations have natural exposures to commodity prices, interest rates, and exchange rates that aren’t part of their core business. An airline owns planes and sells tickets — its core business has nothing to do with oil prices, but its largest variable cost is jet fuel. A US technology company that sells globally earns revenue in dozens of currencies but reports in dollars. A real estate developer pays construction crews now and earns rents over decades, with cash flows sensitive to interest rates.</p>
+<p>These exposures are <em>byproducts</em> of doing business in a particular industry. They show up on the income statement and balance sheet whether the company wants them or not. Hedging is the choice to neutralize them so that the financial results reflect the operating business and not the commodity, currency, or rate environment.</p>
+<p><strong>The instruments.</strong> Corporates use the full derivatives toolkit:</p>
+<ul>
+<li><strong>FX forwards</strong> to lock in the exchange rate at which future foreign-currency revenues will be repatriated.</li>
+<li><strong>Commodity futures or swaps</strong> to fix the price of inputs (jet fuel, copper, wheat).</li>
+<li><strong>Interest rate swaps</strong> to convert floating-rate debt to fixed, or vice versa, depending on whether the company wants payment certainty or rate flexibility.</li>
+<li><strong>Options</strong> for asymmetric hedges — caps, floors, collars — when the company wants protection but doesn’t want to give up favorable moves.</li>
+</ul>
+<div class="practitioner-note">
+<p><strong>Numerical example: an airline hedges fuel</strong></p>
+<p>Southwest Airlines famously hedged a large portion of its fuel costs in the 2000s, locking in lower jet fuel prices via forward contracts before the spike. In 2007-2008, when oil ran from <span class="math inline">\(\$60\)</span> to <span class="math inline">\(\$140\)</span>, Southwest was paying close to <span class="math inline">\(\$60\)</span> on a meaningful share of its fuel because it had already locked in.</p>
+<p>The mechanics: Southwest enters into forward contracts to buy jet fuel (or a closely-correlated proxy like crude oil futures) at a fixed price for delivery 1-2 years out. Each forward locks in some portion of the airline’s expected fuel needs at a known price. If spot fuel rises, the forwards are profitable (and the company has effectively pre-bought fuel cheap). If spot falls, the forwards are unprofitable (and the company is paying above-market for fuel it could now buy cheaper).</p>
+<p>What Southwest gave up by hedging was the upside if fuel fell. What it bought was the certainty that if fuel rose, the cost was already locked in. For most of the late 2000s, that bet paid off enormously.</p>
+</div>
+<p><strong>What hedging is not.</strong> It is worth being precise about something the textbook is sometimes vague on: hedging is <em>not</em> a way to make money. It is a way to <em>remove</em> a particular source of variance from the income statement. A perfectly hedged airline will have the same fuel cost regardless of where oil prices go — which means it will look like a genius if fuel rises and a fool if fuel falls. Both reactions are wrong. The point of the hedge was to make the company’s earnings reflect its operating performance rather than its exposure to fuel.</p>
+<p>This distinction is the source of a lot of misunderstanding. Hedging programs are often criticized in retrospect when prices move favorably and the hedge “lost money” — but the hedge did exactly what it was supposed to do, which was eliminate price uncertainty. The value of a hedge is judged ex ante, not ex post.</p>
+</section>
+<section id="asset-manager-hedging" class="level2">
+<h2 class="anchored" data-anchor-id="asset-manager-hedging">Asset Manager Hedging</h2>
+<p><strong>The setup.</strong> Asset managers — pension funds, mutual funds, endowments, sovereign wealth funds — use derivatives to adjust portfolio exposures without trading the underlying securities. The advantages are usually around speed, cost, and tax treatment.</p>
+<p>A pension fund that wants to reduce equity exposure can either sell stocks (which incurs trading costs and potentially realizes capital gains) or short index futures (which is fast, cheap, and doesn’t disturb the underlying portfolio). The economic effect is similar; the operational efficiency is much greater for the futures route.</p>
+<p><strong>Common applications:</strong></p>
+<ul>
+<li><strong>Tactical asset allocation.</strong> A fund’s strategic allocation is 60% equities, 40% bonds. The portfolio manager wants to be 50% equities, 50% bonds tactically. Rather than sell stocks and buy bonds, they sell equity futures and buy bond futures, leaving the underlying portfolio intact.</li>
+<li><strong>Currency overlay.</strong> A US-based fund holds international equities. The dollar value of those holdings depends on FX as well as on the equity returns. By selling FX forwards on the foreign currencies, the fund can hedge out the FX exposure and isolate the local-currency equity returns.</li>
+<li><strong>Liability-driven investing (LDI).</strong> Pension funds have long-dated liabilities that are sensitive to interest rates. By using interest rate swaps and long-duration bond futures, they can match the duration of their assets to their liabilities, reducing the funding-ratio volatility that matters most to them.</li>
+</ul>
+<p><strong>The 2022 LDI crisis.</strong> A vivid example of what can go wrong with derivatives-based hedging. UK pension funds had used swaps and gilt futures heavily to hedge interest rate exposure on their liabilities. When gilt yields spiked sharply after the September 2022 mini-budget, the hedges produced large mark-to-market losses, triggering margin calls. Funds had to sell gilts to meet the calls, which pushed yields even higher, triggering more margin calls. The Bank of England intervened to break the spiral.</p>
+<p>The lesson isn’t that hedging was wrong. The hedges were doing what they were designed to do — they were reducing the funds’ interest rate risk on their liability side. The problem was that the <em>liquidity</em> required to maintain those hedges hadn’t been adequately stress-tested. A position that is the right size for normal market conditions can become impossible to maintain in a tail event, and the liquidation of the hedge can itself become the tail event.</p>
+</section>
+<section id="dealer-books" class="level2">
+<h2 class="anchored" data-anchor-id="dealer-books">Dealer Books</h2>
+<p><strong>The setup.</strong> A bank’s derivatives dealer makes markets in derivatives — quoting bids and offers, taking the other side of customer trades, and managing the resulting risk. The dealer’s business is not to take directional positions but to capture bid-ask spreads while staying as close to flat as possible on the residual risk.</p>
+<p>This is where most of what I covered in the <a href="../../derivatives/03_options/greeks.html">Greeks</a> chapter actually gets used in practice. A dealer that has just sold an option to a customer is now short the option — short delta, gamma, vega, theta, etc. To reduce the directional risk, the dealer immediately delta-hedges by buying or selling the underlying. What’s left after delta-hedging is a portfolio of higher-order Greek exposures across thousands of trades, which the dealer manages collectively rather than trade-by-trade.</p>
+<p>The dealer’s P&amp;L decomposes roughly into:</p>
+<ul>
+<li><strong>Bid-ask income.</strong> Customers pay the offer; dealers buy at the bid. The spread, accumulated across many trades, is the gross revenue.</li>
+<li><strong>Hedging costs.</strong> Hedges have to be rebalanced as the market moves, and rebalancing isn’t free — it costs the bid-ask spread on each adjustment. Volatile markets are more expensive to hedge in.</li>
+<li><strong>Vega P&amp;L.</strong> A dealer with a net long-vega book (because customers were net sellers of volatility, say) makes money if implied vol rises and loses if it falls. The opposite for a net short-vega book.</li>
+<li><strong>Gamma P&amp;L.</strong> A dealer with a net long-gamma book makes money if realized vol exceeds the implied vol they sold the options at; loses if not.</li>
+</ul>
+<p>This is the daily P&amp;L decomposition that options market makers actually live by, and it is the reason understanding the Greeks matters for understanding how derivatives markets actually function.</p>
+</section>
+<section id="speculation" class="level2">
+<h2 class="anchored" data-anchor-id="speculation">Speculation</h2>
+<p>A note on speculation, because it always comes up. Speculation in derivatives gets a lot of press attention, but in terms of total notional outstanding, it is a relatively small share of derivatives volume. Most volume is hedging, infrastructure, or market-making.</p>
+<p>That said, derivatives are an unusually efficient way to express speculative views, for several reasons:</p>
+<ul>
+<li><strong>Leverage.</strong> A futures contract requires only a small fraction of notional in margin. Options require only the premium.</li>
+<li><strong>Specificity.</strong> A trader with a view on, say, the relative volatility of the German vs.&nbsp;Italian bond markets can express that view with a single trade in volatility derivatives. Doing it with cash bonds would require many more trades and much more capital.</li>
+<li><strong>Asymmetry.</strong> Options let speculators take directional positions with capped downside. The premium is the maximum loss; the upside is open.</li>
+</ul>
+<p>The fact that derivatives are useful for speculators is not, by itself, a problem. Speculators provide liquidity to hedgers — every farmer who hedges a crop with futures is selling to someone, and that someone is often a speculator taking the price-direction risk. The criticism that derivatives “enable speculation” is mostly correct as a statement of fact and mostly incorrect as a statement of policy. The system needs both hedgers and speculators to function.</p>
+</section>
+<section id="what-i-took-away-from-this-chapter" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-took-away-from-this-chapter">What I Took Away From This Chapter</h2>
+<p>Three things, in order of importance:</p>
+<ol type="1">
+<li><p><strong>Derivatives are mostly used to manage risk, not take it.</strong> The popular framing of derivatives as instruments of speculation is misleading. The vast majority of derivatives volume is hedging — corporate, asset-management, and market-making. Speculation is real but is not the main use case.</p></li>
+<li><p><strong>The math is the easy part.</strong> Pricing a swap, valuing an option, computing a Greek — these are mechanical given the inputs. The hard part is operational: managing collateral, modeling counterparty risk, stress-testing liquidity, structuring contracts that survive legally in stress events. This is where most of the actual labor in derivatives happens.</p></li>
+<li><p><strong>Hedging is judged ex ante, not ex post.</strong> A hedge that “loses money” because the underlying moved favorably did exactly what it was designed to do. Misunderstanding this leads to bad decision-making — companies abandoning hedging programs after a few unfavorable quarters, or doubling down on hedges after a few good ones. The discipline is to evaluate hedges by the variance they remove, not the P&amp;L they produce.</p></li>
+</ol>
+</section>
+<section id="my-take" class="level2">
+<h2 class="anchored" data-anchor-id="my-take">My Take</h2>
+<p>The thing I find most useful, having worked through the whole derivatives section, is that it gave me a different way of reading financial news. When I read about a bank with a “<span class="math inline">\(500\)</span> billion derivatives book,” I now understand that almost all of that is offsetting positions with customers and other dealers, and the <em>net</em> exposure is a much smaller number. When I read about a pension fund being “hit by interest rate moves,” I now think first about whether they are hedged, and how, and whether their hedge is adequately liquid. When I read about a corporate “earnings hit from FX,” I now read it as a hedging policy choice as much as an exchange rate event.</p>
+<p>This is what I think the section is <em>really</em> trying to teach. The pricing models are the surface layer. The deeper layer is the framework for thinking about who carries which risks in the financial system, and what the instruments are that they use to move those risks around. Once that framework is in place, almost all of finance starts to read differently.</p>
+<p>This is also where I now want to spend more time — moving from the curriculum to actual case studies. The 2008 CDS crisis, the 2022 UK gilt crisis, the various corporate hedging successes and failures, the question of why some hedging programs survive crises and others amplify them. That is the work I want to do in the <a href="../../derivatives/07_market_view/market_view.html">Market View</a> section as it gets built out over time.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/c2db6c1e-8136-40b0-8fe1-da5d16f39c51\.netlify\.app\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Notes on Finance — Zoo Un Park</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

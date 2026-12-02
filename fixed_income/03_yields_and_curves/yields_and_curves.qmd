@@ -1,0 +1,165 @@
+---
+title: "3. Yields and the Curve"
+subtitle: "YTM, spreads, and the spot/par/forward curves"
+---
+
+## Why the Curve Matters
+
+The yield curve is the single most-watched chart in finance. It compresses an enormous amount of information about expected interest rates, growth, inflation, and policy into a single line that updates continuously. Macro analysts read it for economic signals. Bond traders watch it for relative-value opportunities. Central banks monitor it as a reflection of how markets are interpreting their actions.
+
+This chapter unpacks what the yield curve actually is — which is more subtle than it first appears — and walks through the major curve constructions (par curve, spot curve, forward curve), how they relate to each other, and what their shapes mean. The mathematics is mostly the present-value framework from the [previous chapter](../02_pricing/pricing.qmd) applied carefully across different maturities.
+
+## What "the Yield Curve" Is
+
+When most commentators refer to "the yield curve," they mean the graph of US Treasury yields plotted against maturity — typically with maturities of 3 months, 6 months, 1 year, 2 years, 5 years, 10 years, and 30 years on the x-axis, and the corresponding yields on the y-axis. This is the most common version, but it is a simplification.
+
+::: {.big-question}
+A "yield curve" is whatever set of yields, plotted against time-to-maturity, you happen to be looking at. The curve depends on what kind of yield you're measuring and which set of bonds you're using.
+:::
+
+For US Treasuries alone, three different yield curves are in active use, and they tell you slightly different things:
+
+1. The **par yield curve** — yields on hypothetical bonds that trade at par
+2. The **spot curve** — yields on zero-coupon bonds (or zero-coupon equivalents derived from coupon bonds)
+3. The **forward curve** — implied forward rates between any two future dates
+
+Each is mathematically derivable from the others, but each has different uses. The relationships between them are worth working through.
+
+## Par Yield Curve
+
+The par yield curve plots, for each maturity, the coupon rate at which a newly-issued bond would trade exactly at par. This is the "yield" that gets reported in most public yield-curve displays.
+
+For a bond to trade at par, its coupon rate must equal its yield-to-maturity. So the par yield curve is the curve of YTMs for hypothetical par bonds at each maturity. In the US, the Treasury publishes constant-maturity Treasury (CMT) rates that approximate the par curve.
+
+The par curve is widely used because it's easy to read and corresponds to how new bond issuance is priced. When the Treasury announces a new 10-year auction, the coupon will be set close to the par 10-year yield, and the bond will trade close to par.
+
+## Spot Curve (Zero-Coupon Curve)
+
+The spot curve is the yield on zero-coupon bonds at each maturity. Mathematically, the **spot rate** for time $T$ is the discount rate that, when applied as $\frac{1}{(1+r_T)^T}$, gives the present value of $1 to be received at time $T$.
+
+Why this matters: when you actually price a bond using the present-value formula, *each cash flow should be discounted at the spot rate for its specific maturity*, not at a single YTM. The 6-month coupon should be discounted at the 6-month spot rate, the 1-year coupon at the 1-year spot rate, and so on.
+
+::: {.practitioner-note}
+**Bootstrapping the spot curve from coupon bonds**
+
+In practice, very few zero-coupon bonds trade in liquid markets at every maturity. The spot curve is usually constructed by **bootstrapping** from observed coupon bond prices.
+
+Start with the shortest maturity. A 6-month Treasury bill is essentially a zero (single payment at maturity), so its yield directly gives the 6-month spot rate.
+
+For a 1-year bond paying semi-annual coupons of $25 with $1,000 par, currently priced at $1,000 (so its YTM is 5%):
+
+$$
+1000 = \frac{25}{(1+r_{0.5}/2)} + \frac{1025}{(1+r_1/2)^2}
+$$
+
+We already know $r_{0.5}$ from the T-bill. We can solve for $r_1$ — the 1-year spot rate.
+
+Continue iteratively: with the 6-month and 1-year spot rates known, we can solve for the 18-month spot rate from a 1.5-year bond, then the 2-year, and so on. This bootstraps the spot curve out to the longest maturity for which we have observed bond prices.
+
+The spot curve constructed this way is what's actually used for pricing in trading desks and risk systems. The par curve is a derived display; the spot curve is the analytical foundation.
+:::
+
+## Forward Curve
+
+The forward curve plots, for each pair of dates $(t_1, t_2)$, the implied **forward rate** for borrowing or lending between $t_1$ and $t_2$, based on what current spot rates allow.
+
+The argument is no-arbitrage. If I want to lock in a 1-year investment starting 1 year from now, I have two choices:
+
+**Strategy A**: Invest at the 2-year spot rate today.
+**Strategy B**: Invest at the 1-year spot rate for the first year, then at whatever the 1-year rate turns out to be in year 2.
+
+If I want certainty about my 2-year return, Strategy A locks it in. To make Strategy B equivalent, I would need to lock in today the rate for the second year. The rate at which I could lock that in is the **1-year forward rate, 1 year forward** — denoted $f_{1,2}$ — and it must satisfy:
+
+$$
+(1 + r_2)^2 = (1 + r_1) \times (1 + f_{1,2})
+$$
+
+Solving:
+
+$$
+f_{1,2} = \frac{(1+r_2)^2}{1+r_1} - 1
+$$
+
+::: {.practitioner-note}
+**Computing a forward rate**
+
+If the 1-year spot rate is 4% and the 2-year spot rate is 4.5%, what is the implied 1-year forward rate, 1 year forward?
+
+$$
+f_{1,2} = \frac{(1.045)^2}{1.04} - 1 = \frac{1.0920}{1.04} - 1 = 5.00\%
+$$
+
+The market is implying that 1-year rates a year from now will average 5%. If you invested today for 2 years at 4.5%, your return would equal investing at 4% for one year and then rolling at 5% for the second year. By no-arbitrage, both paths must produce the same end value.
+
+Note: this is the *implied* forward rate, not a forecast. It's the rate the market is currently allowing investors to lock in for the future period — which incorporates expectations of future rates *and* a term premium for the uncertainty of locking in a future rate.
+:::
+
+## What the Curve Shape Means
+
+The yield curve has three canonical shapes, each with macroeconomic interpretation:
+
+**Upward-sloping (normal)** — long-term yields above short-term yields. This is the most common shape historically. The interpretations:
+
+- **Expectations**: markets expect short-term rates to rise (for example, because inflation or growth is expected to accelerate)
+- **Term premium**: investors require additional yield to lock up money for longer
+- **Risk aversion**: long-dated bonds carry interest rate risk; investors demand compensation
+
+The empirical evidence is that both expectations and term premium contribute, with the term premium component varying substantially over time. In the 2010s, persistent low inflation and central bank bond-buying pushed term premia very low — sometimes near zero or negative. After 2022, term premia rose substantially as inflation returned and central banks reduced bond holdings.
+
+**Downward-sloping (inverted)** — long-term yields below short-term yields. Historically, this is the most reliable single recession indicator. The interpretation:
+
+- Markets expect short-term rates to fall in the future
+- This expectation typically reflects expected economic weakness, which would prompt central bank rate cuts
+- The combination implies the market is pricing in slowdown or recession
+
+In the US, every recession since 1955 has been preceded by an inversion of the 10-year/3-month or 10-year/2-year yield curve, with lead times typically 6-24 months. The 2022-2024 inversion was the deepest and longest in 40 years; whether it would be followed by recession was a defining macro question of the period.
+
+**Flat** — short-term and long-term yields roughly equal. This usually represents a transition state — either between an upward-sloping and inverted curve as the economy turns, or between an inverted and upward-sloping curve as recovery begins.
+
+::: {.misconception}
+**An inverted curve doesn't predict recessions in the abstract — it reflects market expectations**
+
+A common framing is that "the yield curve predicts recessions." This is misleading in an important way.
+
+The yield curve doesn't have predictive power in itself. It reflects market expectations about future short-term rates. When markets expect rates to fall, they bid up long-dated bonds (lowering long yields), producing an inversion. The reason markets typically expect rates to fall is that they expect the economy to weaken enough that the central bank will cut rates.
+
+The "yield curve predicts recessions" pattern is therefore really "markets are usually right about expecting central bank rate cuts when they expect them, and central banks usually cut rates when the economy weakens."
+
+This matters because when the curve and the central bank's stated guidance diverge — as they did in 2022-2023 — the predictive power is weaker. The curve's track record reflects historical patterns of monetary policy and economic cycles. When those patterns change, the predictive power can change too.
+:::
+
+## Yield Spreads
+
+A **yield spread** is the difference in yield between two bonds, usually with one being a benchmark government bond and the other being a risky corporate or other bond. Spreads compress the credit-risk component of yield into a single number, allowing comparison across issuers.
+
+The most common spreads:
+
+**Treasury spread**: yield over the equivalent-maturity Treasury. A 10-year corporate bond yielding 6% when the 10-year Treasury yields 4.5% has a Treasury spread of 150 basis points.
+
+**G-spread**: similar to Treasury spread but using interpolated points on the Treasury curve to match the corporate's exact cash flow dates.
+
+**Z-spread**: the constant spread that, when added to each spot rate on the Treasury curve, makes the present value of the corporate bond's cash flows equal to its market price. More precise than Treasury spread because it accounts for the curve shape.
+
+**Option-adjusted spread (OAS)**: for bonds with embedded options (callable bonds, MBS), the spread after adjusting for the value of the embedded option. This is the cleanest measure of pure credit/liquidity spread when optionality is involved.
+
+Spreads compress and widen with the credit cycle. Investment-grade corporate spreads typically range from 80-150 basis points in normal times, widening to 300-500+ basis points in stress (the 2008-09 peak was around 600bp; the early COVID peak was about 400bp). High-yield spreads are wider and move more — 300-500bp normally, 1000-2000bp in deep stress.
+
+The spread is, in some sense, the price the market is charging for taking credit risk. It compensates investors for expected default losses, plus an additional risk premium for the uncertainty around those losses, plus liquidity considerations. Decomposing observed spreads into these components is one of the central analytical tasks in credit investing.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **There are multiple "yield curves," and they are not the same.** The par curve, spot curve, and forward curve are mathematically related but used for different purposes. Conflating them — using YTMs to discount cash flows when the spot curve would be more appropriate — produces small but real errors.
+
+2. **Forward rates are not forecasts.** They are no-arbitrage-implied rates that incorporate both expectations and term premium. Reading them as predictions of future spot rates ignores the term premium component, which can be large.
+
+3. **An inverted curve reflects market expectations, not magic.** The yield curve's track record at predicting recessions reflects the historical accuracy of market expectations, which depend on the policy environment. When the regime changes, the predictive power can change too.
+
+## My Take
+
+What I find most useful about working through yields and curves is the recognition that the yield curve is *not* a single object — it is a representation of the entire term structure of interest rates, and how that representation is constructed (par curve vs. spot curve vs. forward curve) determines what questions it can answer.
+
+For someone reading financial news, this means: when a commentator says "the curve is inverted," ask which curve. The 10-year/2-year inversion has different timing than the 10-year/3-month inversion. The forward curve might be inverted while the spot curve isn't. The par curve published by the Treasury versus the OIS-derived spot curve used by trading desks can move differently in stress. These distinctions are not pedantic — they reflect genuinely different views of the same underlying market.
+
+The bigger takeaway, though, is just how much information the curve carries. A single chart of Treasury yields against maturity tells you what the market is expecting about monetary policy, growth, inflation, and risk premia, all simultaneously, all updating in real time. Decomposing what the curve says into its components — and forming a view on whether each component is correctly priced — is one of the most fundamental analytical exercises in macro finance, and it is the foundation for almost every directional bond trade.

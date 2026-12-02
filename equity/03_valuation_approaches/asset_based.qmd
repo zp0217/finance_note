@@ -1,0 +1,145 @@
+---
+title: "Asset-Based Valuation"
+subtitle: "Net asset value, replacement cost, and the cases where this method actually works"
+---
+
+## When Assets Are What Matter
+
+Most equity valuation focuses on cash flows — present and future. **Asset-based valuation** takes a different angle: a company is worth the value of what it owns, less what it owes. The approach is less popular in modern equity analysis than DCF or multiples, but it remains the right tool for specific situations where the asset values are more reliable than cash flow projections.
+
+The basic equation:
+
+$$
+\text{Equity Value} = \text{Asset Value} - \text{Liability Value}
+$$
+
+The components are simple in principle. The complexity is in *how you measure* the asset and liability values — book value, market value, replacement cost, or liquidation value — and which method is appropriate for the specific company.
+
+## The Three Major Variants
+
+**Book value**: assets and liabilities at their accounting carrying values from the balance sheet. The simplest version of asset-based valuation but limited because book values often diverge significantly from economic values.
+
+**Replacement cost**: what it would cost to recreate the company's assets from scratch today. Useful for capital-intensive businesses where book values reflect historical cost (often much lower than current replacement cost due to inflation and useful-life depreciation).
+
+**Liquidation value**: what the assets would fetch in a forced sale. Almost always lower than book value or replacement cost. Used in distressed analysis and bankruptcy proceedings to estimate recovery values.
+
+Each method answers a different question. Book value tells you what the accounting says the company is worth. Replacement cost tells you what an entrant would have to pay to compete. Liquidation value tells you what a forced wind-down would produce. The methods can give very different answers for the same company.
+
+::: {.practitioner-note}
+**Three valuations of one company — a steel mill**
+
+A regional steel mill has:
+
+- Net plant, property, and equipment (PP&E) on the balance sheet: $800M (this is original cost minus accumulated depreciation, i.e. book value)
+- Original cost of the PP&E when built: $1,500M
+- Estimated cost to build a similar mill today: $2,200M (higher due to construction cost inflation and stricter environmental requirements)
+- Estimated proceeds if the mill were sold piecemeal in liquidation: $400M (specialized equipment with limited resale market)
+- Working capital and other assets net of liabilities: $300M
+- Total debt: $700M
+
+**Book value valuation:**
+Equity = $800M (PP&E) + $300M (other) − $700M (debt) = $400M
+
+**Replacement cost valuation:**
+Equity = $2,200M (replacement) + $300M − $700M = $1,800M
+
+**Liquidation valuation:**
+Equity = $400M + $300M − $700M = $0M
+
+Three "valuations" ranging from zero to $1.8 billion — all internally consistent given their different methodologies. Which is "right" depends entirely on what you're trying to know.
+
+For an investor wondering whether to buy the company at a market price of $600M: book value says it's slightly overvalued, replacement cost says it's deeply undervalued, liquidation value says it has no equity at all if the business fails. Each conclusion has a real interpretation, and all three are simultaneously correct.
+:::
+
+## Where Asset-Based Valuation Fits Best
+
+Asset-based methods are most useful for specific kinds of businesses:
+
+**Banks and financial institutions**: most assets and liabilities are financial (loans, deposits, securities) with relatively reliable mark-to-market values. Book value approximates economic value reasonably well, especially for banks with mostly liquid assets. The standard valuation metric is **price-to-book** (P/B), and the comparison is to other banks and to historical P/B ranges.
+
+**Real estate companies**: property values can be estimated from comparable sales and rental income. Net asset value (NAV) — properties at market value minus debt — is the standard valuation metric for REITs and real estate operating companies.
+
+**Closed-end funds and holding companies**: companies that hold portfolios of marketable securities (Berkshire Hathaway, Loews Corporation) have asset values that can be estimated relatively cleanly from the underlying holdings. Premium or discount to NAV is the relevant metric.
+
+**Insurance companies**: assets are mostly investment portfolios; liabilities are policy reserves with estimated values. Book value (or "embedded value" for life insurers) is used alongside earnings-based metrics.
+
+**Mining and natural resource companies**: assets are reserves of minerals, oil, gas, etc. Replacement cost analysis (or net asset value of reserves) is often used alongside cash flow models.
+
+**Distressed or potentially-failing companies**: when ongoing-business assumptions become questionable, asset-based valuation provides a floor estimate. Liquidation value sets the worst-case recovery for creditors and equity holders.
+
+## Where Asset-Based Valuation Fails
+
+For asset-light businesses, asset-based methods produce meaningless results. A software company's most valuable assets — code, brand, customer relationships, network effects — may not appear on the balance sheet at all, or may appear at trivial book values.
+
+Examples where asset-based valuation is useless:
+
+**Software and tech**: Microsoft's book value is a tiny fraction of its market value. The company's competitive advantages and cash flow generation come from intangibles that aren't capitalized.
+
+**Pharmaceutical and biotech**: drug companies have valuable patents and pipelines that may not be fully reflected on the balance sheet. R&D expenses are typically expensed rather than capitalized.
+
+**Brand-driven consumer products**: Coca-Cola's brand is enormously valuable but appears on the balance sheet at far less than its economic value (only at acquisition cost from past M&A).
+
+**Service businesses**: consulting firms, asset managers, and other service businesses have most of their value in human capital and client relationships — neither of which is capitalized.
+
+For these businesses, book value is uninformative. P/B ratios of 5x, 10x, or even higher are common and don't necessarily indicate overvaluation — they reflect the legitimate gap between accounting book value and economic value.
+
+::: {.misconception}
+**P/B ratios are useful for some industries, useless for others**
+
+A common error is applying the same valuation framework to all industries. P/B ratios are a major analytical tool for banks and REITs, where book value is reasonably close to economic value. The same ratios are essentially useless for software companies, where book value undermeasures economic value by 90% or more.
+
+The disciplined approach is to ask, *for each company,* whether asset-based valuation is appropriate at all. If yes (financials, real estate, miners), then variants of asset-based methods are primary tools. If no (software, services, brands), asset-based methods should be ignored entirely in favor of cash flow approaches.
+
+Mechanically applying P/B across industries is one of the easiest mistakes to make in equity screening. A "low P/B" software company is almost certainly low for a reason — usually because its accounting book value undermeasures its economic substance, not because the stock is cheap. The same metric in a banking screen has very different implications.
+:::
+
+## Sum-of-the-Parts Analysis
+
+A specialized application of asset-based valuation is **sum-of-the-parts (SOTP)** analysis, used for diversified companies whose business segments would be valued differently if separated.
+
+The method: estimate the standalone value of each business segment using the most appropriate valuation method for that segment (DCF, multiples, or assets), then sum across segments. Subtract corporate overhead and net debt to get equity value.
+
+::: {.practitioner-note}
+**SOTP example — a diversified industrial conglomerate**
+
+A diversified industrial company has three business segments:
+
+| Segment | Revenue | EBITDA | Comparable Multiple | Implied Value |
+|:---:|:---:|:---:|:---:|:---:|
+| Aerospace | $5B | $800M | 12x EV/EBITDA | $9.6B |
+| Industrial Automation | $3B | $750M | 18x EV/EBITDA | $13.5B |
+| Specialty Chemicals | $2B | $300M | 8x EV/EBITDA | $2.4B |
+
+Sum of business values: $9.6B + $13.5B + $2.4B = $25.5B
+
+Subtract:
+- Corporate overhead (5x assumed multiple on ~$200M of unallocated costs): $1B
+- Net debt: $3B
+- Pension underfunding: $0.5B
+
+Equity value: $25.5B − $1B − $3B − $0.5B = $21B
+
+If the company has 500M shares outstanding, fair value per share: $42.
+
+Now compare to the market price. If the company trades at $35 per share, market cap is $17.5B — implying a 17% **conglomerate discount** vs. the SOTP estimate.
+
+Conglomerate discounts are common (typical 10-25% for diversified companies). They reflect investors' preference for focused businesses over multi-segment companies, plus skepticism about the SOTP analysis itself. But persistent large discounts can be opportunities — either for the market to re-rate the company, for activist investors to push for a breakup, or for management to spin off divisions.
+:::
+
+## What I Took Away From This Page
+
+Three things stuck with me:
+
+1. **Asset-based valuation is industry-specific.** It's the right tool for financials, real estate, miners, and holding companies. It's the wrong tool for software, services, and brand-driven businesses. Mechanically applying it across industries produces nonsense.
+
+2. **The choice of asset value methodology matters.** Book value, replacement cost, and liquidation value can give very different answers for the same company. The right choice depends on what question is being asked.
+
+3. **SOTP analysis is a powerful tool for diversified companies.** Different segments often deserve different valuation approaches, and the conglomerate discount can be a real opportunity when the underlying segments have value that the consolidated entity doesn't capture.
+
+## My Take
+
+Asset-based valuation is the part of equity analysis I find most situationally useful. For most companies in most industries, I don't use it — cash flow methods and multiples are more relevant. But for the situations where it applies (REITs, banks, holding companies, distressed analysis), it's often the *primary* tool, and getting it right requires real specialization.
+
+The deeper insight from working through asset-based methods, though, is the recognition that *every* valuation method makes assumptions about what's worth measuring. DCF assumes future cash flows can be projected. Multiples assume comparable companies are truly comparable. Asset-based methods assume balance sheet items can be valued accurately. None of these assumptions hold universally; each holds in some specific contexts and fails in others.
+
+The discipline of equity valuation, in this framing, is matching the method to the situation. A young software company should be valued primarily on revenue multiples (since current cash flows are too small to be meaningful) and qualitative factors (since the business model is still evolving). A bank should be valued primarily on book value and earnings multiples. A diversified industrial company should be valued via SOTP. There's no single "right" valuation method for all companies — only methods that fit specific situations well or poorly. The expert analyst recognizes which situation applies and selects the methodology accordingly.

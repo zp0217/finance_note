@@ -1,0 +1,48 @@
+---
+title: "Portfolio Management"
+subtitle: "How individual instruments combine into portfolios — and how to read what the market is doing with them"
+---
+
+::: {.page-meta}
+Section 05 · Complete
+:::
+
+## Why I Worked on This Subject
+
+::: {.section-overview}
+Portfolio management is the part of finance that asks the most practical question of all: given everything else in this curriculum, how do you actually combine instruments into something coherent? Each previous subject — fixed income, equity, derivatives, alternatives, FX — taught me how to think about a single asset class in isolation. Portfolio management is where those threads get pulled together. The bond chapter tells you what a bond is worth. The portfolio chapter tells you whether to hold any.
+
+It is also where the gap between theory and practice is widest. Modern Portfolio Theory gives you efficient frontiers; the trader sitting next to you is reading an RSI chart. Both matter, and a real understanding has to account for both. The textbook framework — mean-variance optimization, the CAPM, the Sharpe ratio — is the mathematical foundation. Real-world portfolio construction adds factor tilts, manager selection, behavioral considerations, and the technical indicators that traders actually watch in practice. I want to cover all of it.
+:::
+
+## The Core Idea
+
+::: {.big-question}
+A portfolio is more than the sum of its parts. Combining assets that move differently from each other produces a whole whose risk profile is not the average of the parts.
+:::
+
+This is the insight that Markowitz formalized in 1952 and that earned him a Nobel Prize. It says, in modern shorthand: diversification works because correlations between assets are usually less than perfect, so combining them reduces volatility without proportionally reducing expected return. Out of this single idea comes the entire apparatus of modern portfolio construction.
+
+The complications are also worth flagging up front. Markowitz assumed that returns and correlations are stable and measurable, that investors care only about mean and variance, and that markets are efficient. None of these are exactly true. Most of practical portfolio management is dealing with the ways in which the textbook framework is incomplete — without abandoning it entirely, because it is still the cleanest starting point.
+
+## How This Section Is Organized
+
+I worked through portfolio management from the theoretical foundation outward — from the mean-variance framework, through the operational questions of portfolio construction, to the empirical patterns of factor investing, to the technical indicators traders actually use day-to-day.
+
+::: {.page-map}
+#### Pages in this section
+
+1. [**Foundations**](./01_foundations/foundations.qmd) — Modern Portfolio Theory, the efficient frontier, and the capital asset pricing model
+2. [**Risk and Return**](./02_risk_and_return/risk_and_return.qmd) — Measuring both at the portfolio level, and why standard deviation is not the same as risk
+3. [**Asset Allocation**](./03_asset_allocation/asset_allocation.qmd) — Strategic vs. tactical allocation, the policy portfolio, and rebalancing
+4. [**Performance Measurement**](./04_performance_measurement/performance_measurement.qmd) — Sharpe, Sortino, Information ratio, and the difference between alpha and luck
+5. [**Factor Investing**](./05_factor_investing/factor_investing.qmd) — Fama-French, smart beta, and the academic case for systematic style premia
+6. [**Technical Analysis**](./06_technical_analysis/index.qmd) — Trend, momentum, volatility, and volume indicators — and what they actually tell you
+7. [**Market View**](./07_market_view/market_view.qmd) — My ongoing analysis of portfolio construction and market regimes
+:::
+
+## Where to Start
+
+Front to back. The foundations chapter sets up the mean-variance framework that every other chapter modifies, extends, or pushes back against. Risk-return measurement is the language of the rest of the section. Asset allocation is where the framework meets the calendar. Performance measurement is how you tell whether anything worked. Factor investing is where the academic literature comes in. Technical analysis is the chapter most disconnected from the rest — included on purpose, because what traders actually watch matters even when the theory says it shouldn't.
+
+If you only have time for one section, [Performance Measurement](./04_performance_measurement/performance_measurement.qmd) is the one I would point to. The single most important question in portfolio management is whether your strategy actually delivered what it claimed, and the answer is much less obvious than the published return numbers suggest.

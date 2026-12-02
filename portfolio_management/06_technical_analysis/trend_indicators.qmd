@@ -1,0 +1,135 @@
+---
+title: "Trend Indicators"
+subtitle: "Moving averages, MACD, and the problem of identifying a trend in real time"
+---
+
+## What a Trend Is
+
+The most basic technical observation is that prices sometimes move directionally for extended periods — what traders call **trends**. Stocks in long uptrends tend to keep going up; stocks in long downtrends tend to keep going down. The challenge is: how do you identify a trend while it's happening, rather than after it's over?
+
+Trend-identification is harder than it sounds because price series are noisy. Daily moves are dominated by short-term volatility, not by underlying direction. A stock that is "really" in an uptrend will still have plenty of red days. A stock that is rolling over will still have plenty of green days. Distinguishing signal from noise — finding the trend underneath the daily noise — is the technical analyst's first job.
+
+This page covers the major tools traders use to do that: moving averages, exponential moving averages, and the MACD indicator that combines them.
+
+## Simple Moving Average (SMA)
+
+The simplest trend indicator is the **simple moving average** — the arithmetic mean of closing prices over the past $N$ periods.
+
+$$
+\text{SMA}_N = \frac{1}{N} \sum_{i=0}^{N-1} P_{t-i}
+$$
+
+A **20-day SMA** is the average of the last 20 closing prices. A **200-day SMA** is the average of the last 200. The longer the window, the smoother the average and the slower it responds to new information.
+
+The two most-watched moving averages in equity markets are the **50-day** and **200-day** SMAs. The interpretation:
+
+- Price above the 200-day SMA → stock is in a long-term uptrend
+- Price below the 200-day SMA → stock is in a long-term downtrend
+- 50-day SMA crossing above 200-day SMA → "**Golden Cross**," often interpreted as bullish
+- 50-day SMA crossing below 200-day SMA → "**Death Cross**," often interpreted as bearish
+
+These crossovers are widely watched and sometimes self-fulfilling. When the SPY ETF's 50-day crosses above its 200-day, financial media reports it, traders react, and the move can perpetuate. Whether the underlying signal has genuine predictive power or only reflexive effect is empirically contested.
+
+::: {.practitioner-note}
+**An SMA calculation**
+
+Closing prices for the last 5 days: 100, 102, 101, 103, 105.
+
+5-day SMA = (100 + 102 + 101 + 103 + 105) / 5 = 102.2
+
+If today's price (the 6th day) is 107, the new SMA drops the oldest value (100) and adds the newest (107):
+
+New SMA = (102 + 101 + 103 + 105 + 107) / 5 = 103.6
+
+The SMA has "moved up" from 102.2 to 103.6 — reflecting the upward drift in recent prices. As long as prices keep rising, the SMA will keep rising too, but more slowly than the underlying price (because it's averaging across the past).
+
+**Why the lag matters**: by the time a 200-day SMA confirms an uptrend, the trend has typically been in place for weeks or months. The SMA is not a leading indicator. It's a descriptive statistic of past behavior, used to confirm what is already happening.
+:::
+
+## Exponential Moving Average (EMA)
+
+The **exponential moving average** addresses one of SMA's weaknesses: it weights all past prices equally. An SMA20 gives the same weight to a price 20 days ago as to a price 1 day ago, even though the more recent price is more relevant to current conditions.
+
+The EMA gives more weight to recent prices through exponential decay:
+
+$$
+\text{EMA}_t = \alpha \cdot P_t + (1 - \alpha) \cdot \text{EMA}_{t-1}
+$$
+
+where $\alpha = 2/(N+1)$ is the smoothing factor, with $N$ the equivalent period length.
+
+For a 20-day EMA, $\alpha = 2/21 \approx 0.095$. The most recent day gets weight 0.095, the previous day gets weight 0.086 (= 0.095 × 0.905), the day before that gets 0.078, and so on. The weights decline geometrically into the past.
+
+The result: EMAs respond faster to recent price changes than SMAs of the same nominal length. A 20-day EMA will turn upward more quickly than a 20-day SMA when prices begin to rise. The trade-off is that the EMA is also more responsive to noise — it will whipsaw more on choppy moves.
+
+## MACD (Moving Average Convergence/Divergence)
+
+The **MACD** combines two EMAs to produce a single indicator that captures both trend direction and trend strength. Developed by Gerald Appel in the late 1970s, it remains one of the most widely-watched technical indicators.
+
+The construction:
+
+**MACD line** = 12-period EMA − 26-period EMA
+
+**Signal line** = 9-period EMA of the MACD line
+
+**Histogram** = MACD line − Signal line
+
+The interpretation has several layers:
+
+- **MACD line crosses above zero** → short-term EMA above long-term EMA → bullish trend
+- **MACD line crosses below zero** → short-term EMA below long-term EMA → bearish trend
+- **MACD crosses above signal line** → bullish momentum building
+- **MACD crosses below signal line** → bearish momentum building
+- **Divergence** → price makes a new high but MACD doesn't → trend may be weakening
+
+::: {.practitioner-note}
+**MACD on a trend reversal**
+
+Imagine a stock that has been trending up steadily. Its MACD line has been positive (12-day EMA above 26-day EMA), and the histogram has been positive but declining over the past few weeks (the MACD line is moving down toward the signal line).
+
+This is the "loss of momentum" signal — the stock is still going up, but each new high is less convincing in EMA terms. The MACD is telling us that the recent rate of advance is slowing.
+
+If the MACD line then crosses below the signal line (negative histogram), some traders interpret this as a sell signal — the trend hasn't reversed yet, but momentum has clearly weakened.
+
+If the MACD then crosses below zero, the short-term EMA has fallen below the long-term EMA — a more confirmatory signal that the trend has indeed reversed.
+
+The cascade of signals — momentum loss → signal-line crossover → zero crossover — gives traders a structured way to identify trend changes as they develop, rather than after they're complete.
+:::
+
+## The Limitations of Trend Indicators
+
+Trend indicators have a fundamental limitation: they work in trending markets and fail in range-bound markets. When prices oscillate in a tight range without sustained direction, moving average signals become whipsaws — generating false signals every few days as the price chops above and below the average.
+
+This is the canonical critique of trend-following: roughly 70% of the time, markets are not trending strongly. They're ranging, mean-reverting, or moving sideways. In those regimes, trend-following indicators produce a stream of small losses (entering trends that don't develop, exiting trends that resume). The strategy only makes money in the 30% of time when there's a sustained directional move.
+
+This is why systematic trend-following strategies (used by CTAs and managed futures funds) typically have positively-skewed return distributions: many small losses, occasional large gains. The strategy works over long periods only if the rare gains are large enough to offset the frequent small losses.
+
+::: {.misconception}
+**Moving averages don't "predict" — they describe**
+
+A common error is treating moving average signals as predictions of future direction. They are not.
+
+A 200-day SMA crossing upward tells you the recent average price has surpassed the longer-term average price. This is a *description* of past behavior, not a prediction of future behavior. The implicit forecast is that trends tend to persist — but this is an empirical claim, not a logical one. If trends were perfectly random, moving average crossovers would have zero predictive power.
+
+The empirical evidence on trend persistence is mixed. Trends do persist somewhat, on average, across markets. But the persistence is weaker than retail trading materials suggest, and the predictive power of any single trend signal is small. The signal-to-noise ratio in moving average crossovers is low enough that they shouldn't be used as standalone trade triggers.
+
+This is why systematic trend-followers diversify across many markets and many time horizons. The edge in any single signal is too small to be reliable; the edge across hundreds of signals, integrated over years, is more durable. Retail traders applying a single SMA crossover rule on a single stock are working with a much weaker statistical foundation than they realize.
+:::
+
+## What I Took Away From This Page
+
+Three things stuck with me:
+
+1. **Moving averages are descriptive statistics, not predictive ones.** They smooth recent price action into a single number, with explicit choices about lookback period and weighting. They tell you what the recent trend has been, not what the future trend will be.
+
+2. **MACD is the most-watched composite indicator.** It captures trend direction and momentum changes simultaneously. The cascading signals (zero crossover, signal line crossover, divergence) give traders structured entry and exit rules. Whether the rules have edge after costs is debated; that they're widely watched is not.
+
+3. **Trend indicators only work in trending regimes.** In range-bound markets, they produce whipsaws and small losses. Systematic trend-following strategies survive long-term only because their rare large gains in trending environments offset the frequent small losses in ranging ones. Retail use of these indicators rarely accounts for this regime dependency.
+
+## My Take
+
+What I find most useful about working through trend indicators is the recognition that they answer one specific question — *has the price been moving directionally?* — and only that question. They don't tell you why prices are moving directionally, whether the trend will continue, or what valuation level the price has reached.
+
+For my own framework, this means trend indicators are useful as *context*, not as triggers. If I'm considering a fundamentally-justified long position in a stock that has been in a sustained downtrend, the trend indicator is telling me that I am betting against current market sentiment. That's not necessarily wrong — value investing essentially requires fighting against trends — but it's information worth knowing. Equally, if I'm fundamentally bearish on a stock that is in a strong uptrend, I should be aware that I am fighting the tape.
+
+This is the modest, supplementary use of technical indicators that I find defensible. They don't replace fundamental analysis, but they help me understand what the rest of the market is currently doing — and that understanding is occasionally useful.

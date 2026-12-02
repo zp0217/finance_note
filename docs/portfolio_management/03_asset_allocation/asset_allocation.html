@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Zoo Un Park">
+
+<title>3. Asset Allocation – Notes on Finance</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Notes on Finance</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fixed_income/index.html"> 
+<span class="menu-text">Fixed Income</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../equity/index.html"> 
+<span class="menu-text">Equity</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../derivatives/index.html"> 
+<span class="menu-text">Derivatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../alternatives/index.html"> 
+<span class="menu-text">Alternatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../portfolio_management/index.html"> 
+<span class="menu-text">Portfolio Management</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fx/index.html"> 
+<span class="menu-text">FX</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#why-asset-allocation-matters-most" id="toc-why-asset-allocation-matters-most" class="nav-link active" data-scroll-target="#why-asset-allocation-matters-most">Why Asset Allocation Matters Most</a></li>
+  <li><a href="#strategic-vs.-tactical-asset-allocation" id="toc-strategic-vs.-tactical-asset-allocation" class="nav-link" data-scroll-target="#strategic-vs.-tactical-asset-allocation">Strategic vs.&nbsp;Tactical Asset Allocation</a></li>
+  <li><a href="#the-6040-framework" id="toc-the-6040-framework" class="nav-link" data-scroll-target="#the-6040-framework">The 60/40 Framework</a></li>
+  <li><a href="#is-6040-dead" id="toc-is-6040-dead" class="nav-link" data-scroll-target="#is-6040-dead">Is 60/40 Dead?</a></li>
+  <li><a href="#the-endowment-model" id="toc-the-endowment-model" class="nav-link" data-scroll-target="#the-endowment-model">The Endowment Model</a></li>
+  <li><a href="#rebalancing" id="toc-rebalancing" class="nav-link" data-scroll-target="#rebalancing">Rebalancing</a></li>
+  <li><a href="#liability-driven-investing" id="toc-liability-driven-investing" class="nav-link" data-scroll-target="#liability-driven-investing">Liability-Driven Investing</a></li>
+  <li><a href="#what-i-took-away-from-this-chapter" id="toc-what-i-took-away-from-this-chapter" class="nav-link" data-scroll-target="#what-i-took-away-from-this-chapter">What I Took Away From This Chapter</a></li>
+  <li><a href="#my-take" id="toc-my-take" class="nav-link" data-scroll-target="#my-take">My Take</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">3. Asset Allocation</h1>
+<p class="subtitle lead">Strategic vs.&nbsp;tactical, the policy portfolio, and rebalancing</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Zoo Un Park </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="why-asset-allocation-matters-most" class="level2">
+<h2 class="anchored" data-anchor-id="why-asset-allocation-matters-most">Why Asset Allocation Matters Most</h2>
+<p>A widely-cited claim in portfolio management is that <em>asset allocation is the most important investment decision</em>. The exact percentage attributed to allocation varies by study — anywhere from 80% to 95% of long-term portfolio variance is said to be explained by the asset class mix rather than security selection within asset classes — but the basic point is consistent across the literature: which asset classes you hold matters more than which specific stocks or bonds you hold within them.</p>
+<p>The intuition is straightforward. Over long periods, the difference between a 60/40 stock/bond portfolio and a 40/60 stock/bond portfolio is roughly several percentage points of annualized return. The difference between two well-diversified equity managers within the same allocation is typically a fraction of a percentage point. Aggregate, asset class returns dominate manager-level differences.</p>
+<p>This chapter covers how investors actually make allocation decisions: the distinction between long-run policy choices and shorter-term tactical adjustments, the rebalancing question, and the increasingly active debate over whether the traditional 60/40 framework still works.</p>
+</section>
+<section id="strategic-vs.-tactical-asset-allocation" class="level2">
+<h2 class="anchored" data-anchor-id="strategic-vs.-tactical-asset-allocation">Strategic vs.&nbsp;Tactical Asset Allocation</h2>
+<p>Two layers of allocation decision exist in most institutional portfolios:</p>
+<p><strong>Strategic Asset Allocation (SAA)</strong>, also called the <em>policy portfolio</em>, is the long-run target allocation that reflects the investor’s objectives, time horizon, and risk tolerance. A pension fund’s SAA might specify 60% equity, 30% fixed income, and 10% alternatives, with target ranges around each. The SAA is reviewed periodically (usually every 3-5 years) but not changed frequently.</p>
+<p><strong>Tactical Asset Allocation (TAA)</strong> is the short-term deviation from SAA based on current market views. If the SAA target is 60% equity and the manager believes equities are likely to underperform over the next 6-12 months, they might tilt to 55% equity and 5% additional fixed income. TAA is meant to capture cyclical opportunities while staying within mandate.</p>
+<p>The relative importance of these two layers is contested. Most empirical evidence suggests that SAA decisions dominate long-run returns and TAA decisions add small (and often negative) value on average. The reason: most investors, including professional ones, are bad at short-term market timing. The famous Brinson, Hood, and Beebower study (1986) found that policy decisions explained 93% of variance in pension portfolio returns, with active timing explaining only 1.7%.</p>
+<p>This is the empirical case for spending most analytical effort on the SAA decision and being modest about TAA. Some sophisticated investors do TAA well, but the average investor (institutional or retail) does not.</p>
+<div class="misconception">
+<p><strong>The Brinson finding is widely misinterpreted</strong></p>
+<p>The Brinson result — “asset allocation explains 93% of variance” — is one of the most-cited statistics in portfolio management. It is also one of the most-misunderstood.</p>
+<p>What Brinson actually showed is that asset allocation explains 93% of <em>variance over time</em> of a portfolio’s returns. In other words, <em>when</em> the portfolio does well or badly is mostly determined by what the asset classes are doing, not by manager skill within those classes.</p>
+<p>What Brinson did NOT show is that 93% of the <em>level</em> of returns is determined by allocation. The allocation explains why your portfolio gained 12% in a good year vs.&nbsp;5% in a bad year — but two managers using the same allocation can still differ by several percentage points based on their security selection. Both effects are real.</p>
+<p>The popular interpretation — “allocation matters, security selection doesn’t” — is too strong. The correct interpretation is “allocation matters most for the time pattern of returns; security selection still matters for the level of returns within any allocation.”</p>
+</div>
+</section>
+<section id="the-6040-framework" class="level2">
+<h2 class="anchored" data-anchor-id="the-6040-framework">The 60/40 Framework</h2>
+<p>The benchmark portfolio against which most others are compared is <strong>60/40</strong> — 60% equities and 40% fixed income. The framework has dominated US institutional and individual portfolios for decades, and there are good reasons for its durability:</p>
+<ul>
+<li><strong>Diversification</strong> between two large, distinct asset classes</li>
+<li><strong>Negative correlation</strong> historically: stocks and bonds have moved opposite each other in most environments, so when one zigs, the other zags</li>
+<li><strong>Liquid markets</strong> for both components, with low transaction costs</li>
+<li><strong>Reasonable expected returns</strong> for moderate risk tolerance — historically around 8-10% nominal returns with 10-12% volatility</li>
+</ul>
+<p>The mechanics in normal regimes are appealing. When equities crash (in a recession, say), bonds typically rally as the central bank cuts rates. The bond gains partially offset the equity losses, smoothing the portfolio’s experience.</p>
+<div class="practitioner-note">
+<p><strong>60/40 historical performance</strong></p>
+<p>A US 60/40 portfolio (60% S&amp;P 500, 40% Bloomberg US Aggregate Bond Index) historical statistics:</p>
+<ul>
+<li><strong>1980-2024 annualized return</strong>: roughly 9.5% nominal, 6% real</li>
+<li><strong>Annualized volatility</strong>: roughly 10%</li>
+<li><strong>Stock-bond correlation</strong>: roughly -0.2 over the full period (negative — they move opposite each other on average)</li>
+<li><strong>Worst year</strong>: 2008, around -22%</li>
+<li><strong>Worst year before 2022</strong>: 1974, around -15%</li>
+</ul>
+<p>The strategy worked beautifully through most of the 1990s, 2000s, and 2010s — earning equity-like returns with materially lower volatility because of the bond component’s offset.</p>
+<p>Then 2022 happened: stocks fell roughly 18%, bonds fell roughly 13%. The 60/40 lost about 17% — its worst year since 2008 (and arguably worse, since 2008 had the worst single year but bonds were strongly positive that year, cushioning the equity hit).</p>
+<p>The reason 2022 was so bad: stocks and bonds moved <em>together</em>, both responding to the same shock (rapid Fed tightening to fight inflation). The diversification benefit that defines 60/40 disappeared. This is the failure mode the strategy is supposedly protected against.</p>
+</div>
+</section>
+<section id="is-6040-dead" class="level2">
+<h2 class="anchored" data-anchor-id="is-6040-dead">Is 60/40 Dead?</h2>
+<p>After 2022, the question “is 60/40 dead?” became a major topic in portfolio management. The strategy’s worst year in decades coming on top of historically low forward-looking yields raised real questions about whether the framework still made sense.</p>
+<p>The case that 60/40 is fine:</p>
+<ul>
+<li>2022 was a regime-specific event — high inflation forcing aggressive rate hikes is rare</li>
+<li>The 60/40 has had bad years before (1974, 2008) and recovered</li>
+<li>2023-2024 produced strong recoveries; the long-run track record remains intact</li>
+</ul>
+<p>The case that 60/40 needs revision:</p>
+<ul>
+<li>Bond-stock correlations have been more variable than the long-run average suggests; in inflationary regimes, they tend to be positive (bonds and stocks both fall when rates rise)</li>
+<li>The very low yields of the 2010s gave bonds little capacity to fall further before rate normalization, leaving them little room to provide downside protection in 2022</li>
+<li>Modern alternatives (private equity, private credit, real assets) may offer better diversification than government bonds in certain regimes</li>
+</ul>
+<p>The honest answer is that 60/40 has a very long historical track record of working well most of the time, with rare but meaningful failures. Whether the post-2020 environment (higher inflation volatility, larger central bank balance sheets, structurally higher rates) changes those base rates is genuinely uncertain. Most institutional investors have responded by moderately reducing 60/40 exposure in favor of more diversified strategies — risk parity, alternatives-heavy allocations — but the 60/40 framework remains the benchmark against which others are measured.</p>
+</section>
+<section id="the-endowment-model" class="level2">
+<h2 class="anchored" data-anchor-id="the-endowment-model">The Endowment Model</h2>
+<p>A radically different approach to asset allocation is the <strong>endowment model</strong>, pioneered by David Swensen at Yale and widely imitated. The model’s key features:</p>
+<ul>
+<li><strong>Heavy alternatives allocation</strong> — often 40-60%, vs.&nbsp;5-15% at typical pension funds</li>
+<li><strong>Long-horizon framing</strong> — capital is treated as effectively perpetual</li>
+<li><strong>Heavy reliance on active management</strong> in alternatives, where Swensen argued there were genuine opportunities for skill-based excess returns</li>
+<li><strong>Acceptance of substantial illiquidity</strong> — Yale at one point had 50%+ of its portfolio in illiquid investments</li>
+</ul>
+<p>The model produced extraordinary returns at Yale during the 1990s and 2000s — annualized returns above 12% for two decades. It was widely adopted by other large endowments and increasingly by other institutional investors.</p>
+<p>The critique of the endowment model is that much of Swensen’s success depended on factors that are hard to replicate at scale:</p>
+<ul>
+<li><strong>Manager access</strong> — Yale could get into top-tier private equity and hedge funds at favorable terms because of its size, reputation, and relationships</li>
+<li><strong>Patient capital</strong> — Yale’s permanent endowment structure allowed it to weather downturns without forced selling</li>
+<li><strong>Specialized expertise</strong> — Yale built one of the strongest investment offices in the world, with deep capabilities in alternative due diligence</li>
+</ul>
+<p>When other institutions copied the asset allocation without these underlying capabilities, results were typically much weaker. The 2008 financial crisis was particularly hard on imitators, who found their illiquid portfolios couldn’t be marked to market or sold without significant losses.</p>
+<p>The takeaway: asset allocation doesn’t exist independent of implementation capability. Yale’s allocation worked for Yale because of the operational and analytical infrastructure underneath it. The same allocation at a less capable institution would have produced different (worse) results.</p>
+</section>
+<section id="rebalancing" class="level2">
+<h2 class="anchored" data-anchor-id="rebalancing">Rebalancing</h2>
+<p>Once an SAA is set, the portfolio drifts away from it as different asset classes have different returns. After a year of strong equity returns, a 60/40 portfolio might find itself at 65/35 — the equity gains have raised that side’s weight. <strong>Rebalancing</strong> is the process of trimming the appreciated assets and adding to the underperformed ones to bring the portfolio back to target.</p>
+<p>Rebalancing has two purposes:</p>
+<ol type="1">
+<li><strong>Maintain the intended risk profile.</strong> A portfolio that has drifted to 65/35 has more equity risk than the policy targets.</li>
+<li><strong>Capture mean reversion.</strong> By definition, rebalancing sells winners and buys losers. To the extent that asset classes mean-revert over time, this can add returns.</li>
+</ol>
+<p>The mean-reversion argument is the more controversial one. Empirically, the rebalancing alpha is small — perhaps 50-100 basis points per year — and only realized over multi-year periods. In a momentum-driven market environment, rebalancing can be a drag on performance because trimming winners means missing further upside.</p>
+<p>Different rebalancing strategies trade off these effects:</p>
+<p><strong>Calendar rebalancing</strong>: Rebalance to target on a fixed schedule (quarterly, annually). Simple but ignores how far the portfolio has drifted.</p>
+<p><strong>Threshold rebalancing</strong>: Rebalance only when asset class weights drift outside specified bands (e.g., ±5% from target). Reduces unnecessary trading in stable markets.</p>
+<p><strong>Combination approaches</strong>: Rebalance whenever drift exceeds a threshold, with an additional review at fixed dates. Most large institutional portfolios use some version of this.</p>
+<div class="practitioner-note">
+<p><strong>A rebalancing example</strong></p>
+<p>A 60/40 portfolio starts the year at $1M ($600K equity, $400K bonds).</p>
+<p>Equities return 25%; bonds return 5%. End-of-year values: - Equity: $750K - Bonds: $420K - Total: $1.17M - New weights: 64.1% equity, 35.9% bonds</p>
+<p>To rebalance back to 60/40, the portfolio sells $48K of equity and buys $48K of bonds (60% of $1.17M is $702K; current equity is $750K; difference is $48K).</p>
+<p>This sale is at the <em>end</em> of a strong equity year — meaning the portfolio is selling at recently-appreciated prices. Whether this is good or bad depends on what equities do next:</p>
+<ul>
+<li>If equities continue rising, the rebalancing was a drag</li>
+<li>If equities mean-revert, the rebalancing captured value</li>
+<li>On long-run averages, the latter slightly dominates, hence the rebalancing alpha</li>
+</ul>
+<p>The practitioner question is usually whether the costs of rebalancing (transaction costs, taxes if in a taxable account) exceed the benefits. For a tax-deferred institutional portfolio, rebalancing is typically clear positive value. For a taxable individual account, the calculus is more complex.</p>
+</div>
+</section>
+<section id="liability-driven-investing" class="level2">
+<h2 class="anchored" data-anchor-id="liability-driven-investing">Liability-Driven Investing</h2>
+<p>For pension funds and insurance companies, asset allocation is shaped not just by risk-return preferences but by <em>specific liabilities</em> that the assets are meant to fund. A pension fund owes specific benefits at specific future dates; an insurance company has expected claims to pay. <strong>Liability-Driven Investing (LDI)</strong> structures the asset portfolio to match those obligations.</p>
+<p>The basic LDI insight: a pension liability is mathematically similar to a bond — a series of fixed payments at specified future dates. Its present value rises and falls with interest rates the same way a bond’s does. To minimize the volatility of the <em>funding ratio</em> (assets/liabilities), the asset portfolio should have similar duration to the liability portfolio.</p>
+<p>This often means holding very long-duration bonds (30+ year), since pension liabilities have long average durations. It also typically means using interest rate derivatives (swaps, swaptions) to extend duration efficiently.</p>
+<p>The 2022 UK gilt crisis I covered in <a href="../../derivatives/06_hedging_applications/hedging_applications.html">the derivatives section</a> was a vivid example of LDI gone wrong — when long-duration hedges produced sudden mark-to-market losses requiring forced selling. The strategy was correct in its goal (reducing funding-ratio volatility) but had inadequate liquidity buffers when interest rates moved violently. The episode prompted renewed attention to the liquidity implications of LDI strategies.</p>
+</section>
+<section id="what-i-took-away-from-this-chapter" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-took-away-from-this-chapter">What I Took Away From This Chapter</h2>
+<p>Three things stuck with me:</p>
+<ol type="1">
+<li><p><strong>Strategic allocation drives long-run outcomes.</strong> The choice of asset class mix matters more than the choice of specific securities within each class. This is the most replicated finding in portfolio management.</p></li>
+<li><p><strong>Tactical allocation is hard.</strong> Most investors who attempt to add value through short-term timing fail to do so on average. The case for TAA is real but narrow — it works for specific managers in specific environments, and it loses on average across the industry.</p></li>
+<li><p><strong>Rebalancing is process, not magic.</strong> It maintains the intended risk profile and captures small amounts of mean-reversion alpha. The right rebalancing strategy depends on the portfolio’s tax treatment and trading costs, not on any universal optimum.</p></li>
+</ol>
+</section>
+<section id="my-take" class="level2">
+<h2 class="anchored" data-anchor-id="my-take">My Take</h2>
+<p>What surprised me most about working through asset allocation is how much of practical portfolio management is <em>not</em> about beating the market — it’s about staying invested in a portfolio you can stick with through bad periods. The 60/40 portfolio’s worst feature isn’t its aggregate return; it’s that investors panic and sell after bad years. The endowment model’s worst feature isn’t its high alternatives allocation; it’s that imitators don’t have the patience or expertise to maintain it through downturns.</p>
+<p>The discipline of allocating well, in this framing, is partly about expectations management. An investor who understands that their 60/40 will lose 15-20% in a bad year (rare but real) is far less likely to abandon it during one. An investor who expects 60/40 to never lose much is far more likely to sell at the bottom of a drawdown.</p>
+<p>This is the part of portfolio management where behavioral finance becomes most important — and where the textbook framework most clearly leaves things out. Mean-variance optimization assumes investors will hold whatever portfolio comes out of the math. Real investors don’t. Building a portfolio someone can actually live with, through both calm and stress, is half the practical job. The next chapter on performance measurement is where the gap between theory and reality becomes most obvious.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/c2db6c1e-8136-40b0-8fe1-da5d16f39c51\.netlify\.app\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Notes on Finance — Zoo Un Park</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

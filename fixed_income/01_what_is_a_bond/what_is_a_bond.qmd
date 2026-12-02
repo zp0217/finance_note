@@ -1,0 +1,145 @@
+---
+title: "1. What a Bond Actually Is"
+subtitle: "The contract underneath the jargon"
+---
+
+## Starting With a Cleaner Definition
+
+The first time I tried to learn about bonds, the language got in the way. *"A bond is a debt instrument issued by a corporation or government, with a face value, coupon rate, and maturity date."* Each of those terms was a separate thing to memorize, and none of them told me what a bond actually *was*. The definition I eventually settled on — and the one I want to keep using — is more concrete:
+
+::: {.big-question}
+A bond is a contract where one party lends money to another in exchange for a specific schedule of future payments.
+:::
+
+That schedule is the entire economic content of the bond. Everything else — the price, the yield, the duration, the convexity, the credit spread — is a way of describing some property of that schedule. Once that frame is in place, the rest of the curriculum is much less mysterious.
+
+## The Three Things That Define a Bond
+
+Three things, taken together, fully specify the cash-flow schedule of a plain bond:
+
+**Par value (face value).** The principal amount the issuer agrees to repay at maturity. For most US corporate bonds, par is $1,000 per bond; for US Treasuries, $1,000 or $10,000; for institutional issues, often higher. The par value is the "loan amount" in the schedule.
+
+**Coupon rate.** The interest rate the issuer agrees to pay on the par value, typically expressed as an annual percentage. A bond with $1,000 par and a 5% coupon pays $50 per year in interest. The coupon is usually paid in two semi-annual installments of $25 each (this is the standard for US bonds; other markets use annual or quarterly conventions).
+
+**Maturity.** The date when the bond's principal is repaid and the contract terminates. A 10-year bond issued today matures in 10 years, with the final coupon and the par payment happening on the same date.
+
+::: {.practitioner-note}
+**The full cash-flow schedule of a 5-year, $1,000 par, 5% coupon bond**
+
+Issued today, semi-annual coupon payments:
+
+| Period (months) | Payment | Type |
+|:---:|:---:|:---|
+| 6 | $25 | Coupon |
+| 12 | $25 | Coupon |
+| 18 | $25 | Coupon |
+| 24 | $25 | Coupon |
+| 30 | $25 | Coupon |
+| 36 | $25 | Coupon |
+| 42 | $25 | Coupon |
+| 48 | $25 | Coupon |
+| 54 | $25 | Coupon |
+| 60 | $25 + $1,000 | Final coupon + principal |
+
+Total payments over the bond's life: 10 coupons of $25 = $250 in interest, plus $1,000 principal at maturity. The investor pays some amount today to receive this schedule. Whether that amount is more than $1,000, exactly $1,000, or less than $1,000 depends on what current discount rates are — which is the topic of the [next chapter](../02_pricing/pricing.qmd).
+:::
+
+This single example contains every essential feature of fixed income. The bond is a series of known nominal cash flows, fixed at issuance, paid by the issuer to whoever owns the bond on each payment date. The investor's only sources of return are: (a) the coupons, (b) the par repayment, and (c) any capital gain or loss if they sell before maturity.
+
+## Why Bonds Are Not Stocks
+
+The single most useful comparison I came across early was between a bond and a stock. They are both ways of giving money to a company, but they are economically very different.
+
+| | Bond | Stock |
+|:---|:---|:---|
+| Legal status | Debt — contractual claim | Equity — residual claim |
+| Cash flows | Fixed schedule | Variable, at company's discretion |
+| Maturity | Yes (defined date) | None (perpetual) |
+| Upside | Capped at the contracted payments | Unlimited |
+| Downside | Bounded by recovery in default | Bounded at zero |
+| Priority in bankruptcy | Senior to equity | Junior to debt |
+| Voting rights | None | Yes |
+
+The key word is *contractual*. A bondholder has a legally enforceable right to receive specific payments on specific dates. If the issuer doesn't pay, the bondholder can sue, force bankruptcy, and take ownership of the issuer's assets. A stockholder has no such right — they can only hope that the company decides to pay dividends, or that the share price rises.
+
+This contractual asymmetry is the single most important fact about fixed income. It is why bond returns have a fundamentally different shape from stock returns — capped upside, bounded downside (above zero in default scenarios), with most of the variability coming from changes in market discount rates rather than from changes in the contractual payments themselves.
+
+::: {.misconception}
+**Bonds are not "safe" — they have a different risk profile**
+
+A common framing of bonds, especially in popular financial media, is that they are "safe" relative to stocks. This is misleading in important ways.
+
+Government bonds from creditworthy issuers (US Treasuries, German Bunds, Japanese JGBs) have minimal *default* risk — the issuer almost certainly will pay. But they have substantial *price* risk, because their market value moves inversely to interest rates. The 30-year US Treasury fell roughly 50% in price from 2020 through late 2023 as rates rose. That's an equity-like drawdown in what was supposed to be a "safe" asset.
+
+Corporate bonds and emerging-market bonds add credit risk to interest rate risk, and high-yield bonds carry default risk that puts them closer to equity than to government bonds in stress scenarios.
+
+The right framing isn't "safe vs. risky" — it's that bonds and stocks have *different* risk profiles. Bonds have lower expected returns and lower long-term volatility, but they also have specific, predictable risks that show up at specific times. Treating them as a uniform "safe" category obscures more than it explains.
+:::
+
+## Issuers and Why It Matters Who Issues
+
+Different issuers have different ability and willingness to pay, which is the source of credit risk. The major categories of bond issuers:
+
+**Sovereign governments.** Issuing in their own currency (US Treasuries, UK gilts, Japanese JGBs), these have minimal default risk because the government can in principle print money to repay. Issuing in a foreign currency (Argentina's dollar bonds, for example), governments have meaningful default risk because they cannot create the currency they owe.
+
+**Supranationals.** Organizations like the World Bank, European Investment Bank, and Asian Development Bank issue bonds backed by their member governments. These typically carry the highest credit ratings.
+
+**Corporations.** Companies issue bonds to finance investments, refinance existing debt, or fund acquisitions. Corporate credit quality varies enormously, from investment-grade companies (Apple, Microsoft, Walmart) at one end to deeply distressed ones at the other.
+
+**Municipalities.** State and local governments issue bonds to fund infrastructure and operations. In the US, municipal bonds carry tax advantages that make their pricing distinctive.
+
+**Securitization vehicles.** Special-purpose entities issue bonds backed by pools of underlying assets — mortgages, auto loans, credit card receivables. These are covered in detail in [chapter 6](../06_beyond_plain_bonds/beyond_plain_bonds.qmd).
+
+The issuer's identity matters because it determines the *probability* that the contractual payments actually arrive. A 10-year US Treasury and a 10-year corporate bond from a high-yield issuer might both have $1,000 par values and 5% coupons, but they are economically very different securities. The Treasury's payment schedule is essentially certain. The corporate bond's schedule is only as reliable as the issuer's continued ability to pay.
+
+## Special Features of Modern Bonds
+
+Most bonds in modern markets are not the simple coupon-and-principal structure I described above. Common variations:
+
+**Zero-coupon bonds**: no periodic coupons, just a single payment of par at maturity. Sold at a deep discount to par. The implicit interest is the difference between purchase price and par.
+
+**Floating-rate notes (FRNs)**: coupons reset periodically to a benchmark rate (like SOFR) plus a fixed spread. The bondholder's interest rate risk is limited to the credit spread; the benchmark resets capture changes in interest rates.
+
+**Callable bonds**: the issuer has the option to redeem the bond before maturity, typically when interest rates have fallen and the issuer can refinance more cheaply. The investor takes on the risk of having their principal returned at the worst possible time.
+
+**Putable bonds**: the investor has the option to require the issuer to redeem the bond before maturity. Useful when interest rates have risen and the bond's market price has fallen.
+
+**Convertible bonds**: can be exchanged for a fixed number of the issuer's shares at the holder's option. Effectively a bond plus an embedded equity call option.
+
+**Inflation-linked bonds**: principal and/or coupons adjust based on a price index (TIPS in the US, linkers in the UK). Provides inflation protection that nominal bonds don't.
+
+Each of these adds complexity to the cash-flow schedule, but the fundamental framework is the same: figure out what the cash flows are (or are expected to be), and price them.
+
+::: {.practitioner-note}
+**A simple zero-coupon example**
+
+A 10-year zero-coupon bond with $1,000 par. The current yield on similar 10-year zeros is 4%.
+
+Price today: 
+
+$$
+P = \frac{1000}{(1.04)^{10}} = \frac{1000}{1.4802} = \$675.56
+$$
+
+The investor pays $675.56 today and receives $1,000 in 10 years. The implicit annual return is exactly 4%, compounded over 10 years. There are no coupons in between — all the return is the price appreciation toward par.
+
+This bond has a useful property: there is no reinvestment risk, because there are no intermediate cash flows to reinvest. The realized return, if held to maturity, is exactly the YTM at purchase. This is one reason zero-coupon bonds (especially long-dated zeros) are widely used by pension funds for liability matching — the cash flow is locked in once and matches a known liability date.
+:::
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **A bond is a cash-flow schedule plus a credit risk.** Everything else in fixed income is a property of these two ingredients. Pricing answers "what is the schedule worth?" Duration answers "how does the value change with rates?" Credit analysis answers "how reliable is the schedule?"
+
+2. **The contractual nature is the entire economic content.** Bonds have legally enforceable claims that stocks don't. This contractual asymmetry is the source of bonds' specific risk profile — bounded upside, default-bounded downside, rate-driven volatility.
+
+3. **The variations are mostly cash-flow modifications.** Callable, putable, convertible, inflation-linked — each modifies the schedule in a specific way. The framework for pricing them is the same as for plain bonds; the cash flows just need adjustment.
+
+## My Take
+
+What I find most useful about starting with bonds, having now worked through them, is the discipline they enforce in thinking about cash flows. An equity DCF involves assumptions about future revenue, margins, capital expenditure, terminal multiples — most of which are uncertain. A bond cash flow, for an investment-grade issuer, is essentially known. The valuation question reduces to a discount rate.
+
+This is not a small simplification. It means that fixed income analysis can be much more rigorous about the *one* thing that is uncertain (the discount rate) precisely because everything else is fixed. The same analytical approach, when extended to bonds with embedded options or credit risk, has to account for the additional uncertainty — but the discipline of starting from a known cash flow remains the foundation.
+
+This is also why fixed income is a useful first subject. The frameworks here — present value, discount rates, duration — show up in every other part of finance, but they are clearest in fixed income because the cash flows that anchor them are most concrete.

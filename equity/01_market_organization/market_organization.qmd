@@ -1,0 +1,158 @@
+---
+title: "1. Market Organization"
+subtitle: "How equity markets are structured: exchanges, indexes, and order types"
+---
+
+## Why Structure Matters Before Analysis
+
+Before getting into how stocks are valued, it's worth being precise about what an equity market actually is and how shares trade in it. The structure of equity markets shapes who participates, what information is available, and how prices form. These structural features are not trivia — they affect how reliable observed prices are as estimates of value, how easy it is to enter or exit positions, and where the systemic risks in equity investing actually live.
+
+This chapter covers the major structural features of equity markets: primary issuance, exchanges and trading venues, indexes, order types, and the participants. The pacing is fast because the goal is to provide enough context for the analytical chapters that follow, not to write a complete market microstructure textbook.
+
+## Primary Markets — How Stocks Get Created
+
+Stocks come into existence through primary market transactions. The major mechanisms:
+
+**Initial Public Offering (IPO)**: a private company sells shares to the public for the first time. The company hires investment banks (underwriters) who manage the offering — pricing the shares, building demand from institutional investors, and selling to the public on listing day. The proceeds typically go to the company, with some shares often sold by existing investors (founders, VCs) cashing out partial stakes.
+
+**Secondary offerings**: a company that's already public issues additional shares. Used to raise capital for acquisitions, debt repayment, or growth investments. Always dilutive to existing shareholders unless the proceeds generate returns above the company's cost of equity.
+
+**Direct listings**: a public listing without underwriters or new shares being sold. Existing shareholders can sell their stakes; the company doesn't raise new capital. Spotify (2018) was the first major direct listing; Coinbase (2021) followed. The mechanism is cheaper than an IPO but doesn't include the price-discovery benefits of an underwritten offering.
+
+**SPACs (Special Purpose Acquisition Companies)**: shell companies that go public with no operations, then merge with a private company to take it public indirectly. SPACs were enormously popular in 2020-2021 and have since collapsed in volume after most produced poor post-merger returns.
+
+Once stock has been issued, the issuer's role is largely passive — secondary trading happens between investors, not with the company. The company's only ongoing involvement is generally periodic issuance of new shares (or buybacks of existing ones).
+
+## Secondary Markets — Where Stocks Actually Trade
+
+The vast majority of equity activity happens in secondary markets. The structure has changed dramatically over the past 25 years.
+
+**Traditional exchanges**: NYSE, Nasdaq, Tokyo, London Stock Exchange, Hong Kong, Shanghai. These remain the listing venues but no longer dominate trading volume. In the US, less than 30% of equity trading happens on the NYSE or Nasdaq directly.
+
+**Electronic Communication Networks (ECNs)**: alternative trading venues that match buyers and sellers electronically. They have grown to handle a large share of total equity volume. BATS, Direct Edge, IEX (made famous by Michael Lewis's *Flash Boys*) are major examples.
+
+**Dark pools**: private trading venues operated by banks or independent firms. Trades happen anonymously without pre-trade transparency. Estimates suggest 10-15% of US equity volume happens in dark pools. The argument for them is that large institutional orders can be executed without moving prices; the argument against is that they reduce market transparency.
+
+**Internalization**: trades that never reach any exchange or ECN — they're matched internally by broker-dealers. Robinhood and other retail brokers route most of their order flow to wholesalers (Citadel Securities, Virtu) who fill the orders against their own inventory.
+
+::: {.misconception}
+**The "stock exchange" is mostly a listing venue, not a trading venue**
+
+A common framing of equity markets centers on the exchange — Apple is "listed on the Nasdaq," and trading "happens" there. This was true 30 years ago. It is much less true today.
+
+In modern US equity markets, the exchange is primarily a *listing* venue. It provides regulatory compliance, governance standards, and a benchmark price feed. But the actual trading of Apple shares is fragmented across:
+
+- The Nasdaq itself (~15% of volume)
+- Other exchanges (NYSE Arca, BATS, IEX, etc.) — 15-20%
+- Dark pools and ATSs — 10-15%
+- Wholesale internalizers (Citadel, Virtu) handling retail flow — 30-40%
+- Other off-exchange venues — remainder
+
+This fragmentation has both benefits and costs. Costs are easier to overpay or underpay relative to "true" market price, since price discovery is distributed. Benefits include narrower spreads at the inside bid/ask and more competition among trading venues. Whether retail investors get better or worse execution than they would have in a centralized market is debated — and depends on factors like time horizon, order size, and broker relationship.
+:::
+
+## Order Types
+
+The basic vocabulary of equity trading:
+
+**Market order**: buy or sell at whatever price is currently available. Guarantees execution but not price.
+
+**Limit order**: buy or sell at a specified price or better. Guarantees price but not execution — the order may never fill if the market doesn't reach the limit price.
+
+**Stop order** (also called stop-loss): becomes a market order if the price reaches a specified trigger level. Used to limit losses or protect profits.
+
+**Stop-limit order**: combines stop and limit — becomes a limit order when triggered. Avoids the "slippage" risk of stop orders during fast-moving markets.
+
+The choice between order types reflects a tradeoff between certainty of execution and certainty of price. For retail investors, limit orders are usually preferable for non-urgent transactions; market orders make sense only when execution speed matters more than price precision. Institutional traders use far more sophisticated order types — including hidden orders, iceberg orders, and algorithmic execution strategies — but the underlying tradeoff is the same.
+
+## Indexes
+
+A **stock index** is a calculated number that summarizes the performance of a group of stocks. Indexes serve multiple roles:
+
+- **Benchmarks**: investors compare their portfolio returns to relevant indexes
+- **Underlying for derivatives**: index futures, options, and ETFs are traded as instruments
+- **Investment vehicles**: ETFs and mutual funds tracking indexes are how most retail investors hold equities
+- **Economic indicators**: aggregate indexes are watched as proxies for broader economic conditions
+
+The major equity indexes use different weighting methodologies, which produces meaningfully different results.
+
+**Market-cap weighted indexes**: stocks are weighted by their market capitalization (share price × shares outstanding). Larger companies have larger weights. The S&P 500, MSCI World, FTSE 100 all use market-cap weighting. This is the dominant methodology globally.
+
+**Price-weighted indexes**: stocks are weighted by their share price (regardless of company size). The Dow Jones Industrial Average and Nikkei 225 use price weighting. This is mostly a historical accident — both indexes were created when price weighting was easier to compute.
+
+**Equal-weighted indexes**: every stock gets the same weight regardless of size. The S&P 500 Equal Weight is the most common example.
+
+**Fundamental-weighted indexes**: stocks are weighted by accounting metrics (book value, earnings, dividends) rather than market cap. RAFI indexes are the major example.
+
+::: {.practitioner-note}
+**A market-cap weighted index calculation**
+
+Three-stock index. Stocks have:
+
+- Stock A: 100M shares × $50 = $5B market cap
+- Stock B: 50M shares × $80 = $4B market cap  
+- Stock C: 200M shares × $5 = $1B market cap
+
+Total index market cap: $10B.
+
+Weights:
+- A: 50%
+- B: 40%
+- C: 10%
+
+If A rises 10%, the index moves up by 10% × 50% = 5%. If C rises 10%, the index moves up by 10% × 10% = 1%. The index is much more sensitive to large-cap moves than small-cap moves.
+
+Now consider what happens if A's market cap doubles (say, A goes from $50 to $100 per share). New market caps:
+
+- A: $10B
+- B: $4B
+- C: $1B
+- Total: $15B
+
+New weights:
+- A: 67% (up from 50%)
+- B: 27% (down from 40%)
+- C: 7% (down from 10%)
+
+A's appreciation has *automatically* increased its weight in the index, while B and C have lost weight even though their underlying value didn't change. This is the structural effect of cap-weighting: it tilts toward winners over time.
+
+This effect explains why the S&P 500 became increasingly concentrated in mega-cap technology stocks during 2010-2024. As Apple, Microsoft, Google, and others appreciated, their index weights grew, and passive investors automatically allocated more to them. The top 10 stocks accounted for ~32% of the S&P 500 by 2024 — historically very high.
+:::
+
+## The Major Participants
+
+Equity market participants have different objectives, time horizons, and strategies:
+
+**Retail investors**: individuals investing their own money. Historically a small share of total volume; increased substantially after the rise of zero-commission brokers in 2019-2020. Estimates suggest retail accounted for 15-25% of US equity volume in 2024.
+
+**Mutual funds**: actively-managed pools that buy diversified portfolios on behalf of retail investors. The largest single category of equity ownership in the US.
+
+**Index funds and ETFs**: passively-managed pools tracking indexes. Have grown dramatically over the past 20 years. Vanguard and BlackRock together hold ~15-20% of US equities.
+
+**Pension funds**: institutional pools managing retirement assets. Long-horizon, often with conservative mandates.
+
+**Sovereign wealth funds**: government-controlled investment pools (Norway's NBIM, GIC Singapore, ADIA, etc.). Some of the largest single equity holders in the world.
+
+**Hedge funds**: actively-managed pools using leverage, short-selling, and derivatives. Smaller in absolute terms but punch above their weight in market activity.
+
+**High-frequency traders / market makers**: firms providing liquidity through algorithmic strategies. Account for a large share of total volume but hold positions for very short periods. Their main economic role is providing tight bid-ask spreads, which benefit other participants.
+
+**Corporate buybacks**: companies repurchasing their own stock. In the post-2010 environment, corporate buybacks have been the largest *net* source of equity demand in the US — providing a structural floor under stock prices that few outside the equity market fully appreciate.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **Equity markets are structurally fragmented in ways that affect everything else.** Modern US equity markets aren't dominated by exchanges — they're dominated by a handful of wholesalers and dark pools. The "exchange" is mostly a listing and price-feed venue. This fragmentation matters for how reliable prices are and how easy it is to execute large orders.
+
+2. **Index weighting methodology matters more than people realize.** Market-cap weighting tilts toward winners over time, producing concentration in the largest stocks. This isn't a bug — it's the mechanic of the methodology — but it has implications for what you actually own when you buy "the market."
+
+3. **Corporate buybacks have been the largest net source of equity demand.** Most of the equity demand in the post-2010 environment came not from individual investors or institutions but from corporations buying their own shares. This is a structural feature few outside the equity market fully appreciate, and it has implications for what would happen to prices if buybacks declined sharply.
+
+## My Take
+
+What I find most useful about working through equity market structure is the discipline of recognizing that the prices I observe are produced by a specific mechanism with specific properties — not by some abstract "market" arriving at fair value. The S&P 500 closing price is the result of millions of trades across dozens of venues, weighted by a particular methodology, after adjustments for fragmented order flow and corporate actions. It's a number, but it's not a "value" in any deep sense.
+
+This recognition helps with the analytical work that follows. When I look at a stock's price and ask whether it's "right," I want to be specific about what could make the price wrong. Is the company's underlying value uncertain? Is there a structural feature of the market causing systematic mispricing (like cap-weighted index funds bidding up the largest stocks)? Is recent volume revealing something the price hasn't yet incorporated? These are different questions, and answering them requires understanding the mechanics that produced the price in the first place.
+
+The chapters that follow are about how to analyze the underlying business — what's actually generating the cash flows that the equity claim is on. But the analysis lands in a market with specific features, and those features shape whether observed prices reflect the analysis or not.

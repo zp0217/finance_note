@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Zoo Un Park">
+
+<title>2. Private Equity – Notes on Finance</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Notes on Finance</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fixed_income/index.html"> 
+<span class="menu-text">Fixed Income</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../equity/index.html"> 
+<span class="menu-text">Equity</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../derivatives/index.html"> 
+<span class="menu-text">Derivatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../alternatives/index.html"> 
+<span class="menu-text">Alternatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../portfolio_management/index.html"> 
+<span class="menu-text">Portfolio Management</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fx/index.html"> 
+<span class="menu-text">FX</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-private-equity-actually-is" id="toc-what-private-equity-actually-is" class="nav-link active" data-scroll-target="#what-private-equity-actually-is">What Private Equity Actually Is</a></li>
+  <li><a href="#the-limited-partnership-structure" id="toc-the-limited-partnership-structure" class="nav-link" data-scroll-target="#the-limited-partnership-structure">The Limited Partnership Structure</a></li>
+  <li><a href="#leveraged-buyouts-lbos" id="toc-leveraged-buyouts-lbos" class="nav-link" data-scroll-target="#leveraged-buyouts-lbos">Leveraged Buyouts (LBOs)</a></li>
+  <li><a href="#venture-capital" id="toc-venture-capital" class="nav-link" data-scroll-target="#venture-capital">Venture Capital</a></li>
+  <li><a href="#growth-equity" id="toc-growth-equity" class="nav-link" data-scroll-target="#growth-equity">Growth Equity</a></li>
+  <li><a href="#fees-and-the-net-of-fees-question" id="toc-fees-and-the-net-of-fees-question" class="nav-link" data-scroll-target="#fees-and-the-net-of-fees-question">Fees and the Net-of-Fees Question</a></li>
+  <li><a href="#what-i-took-away-from-this-chapter" id="toc-what-i-took-away-from-this-chapter" class="nav-link" data-scroll-target="#what-i-took-away-from-this-chapter">What I Took Away From This Chapter</a></li>
+  <li><a href="#my-take" id="toc-my-take" class="nav-link" data-scroll-target="#my-take">My Take</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">2. Private Equity</h1>
+<p class="subtitle lead">Buyouts, venture capital, growth equity, and the LP/GP structure</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Zoo Un Park </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="what-private-equity-actually-is" class="level2">
+<h2 class="anchored" data-anchor-id="what-private-equity-actually-is">What Private Equity Actually Is</h2>
+<p>Private equity is investment in the equity of companies that are not traded on public markets. The category is large and heterogeneous — it covers everything from a $10 million seed-stage venture investment in a two-person startup to a $20 billion leveraged buyout of a Fortune 500 company. The unifying feature is that the equity is privately held, illiquid, and accessed through specialized investment funds with multi-year lock-ups.</p>
+<p>I’ll cover the three major sub-strategies — leveraged buyouts, venture capital, and growth equity — but I want to start with the structure that all of them share, because that structure is what makes private equity a coherent category in the first place.</p>
+</section>
+<section id="the-limited-partnership-structure" class="level2">
+<h2 class="anchored" data-anchor-id="the-limited-partnership-structure">The Limited Partnership Structure</h2>
+<p>Almost all private equity is invested through <strong>limited partnerships</strong> with a specific legal and economic structure that has barely changed since the industry’s modern form took shape in the 1980s.</p>
+<p><strong>The General Partner (GP)</strong> is the private equity firm itself — Blackstone, KKR, Carlyle, the smaller specialists. The GP raises a fund, sources deals, manages the investments, and eventually returns capital to investors. The GP commits its own capital to the fund (usually 1-5%) but its main economic interest comes from fees and carry on the larger fund.</p>
+<p><strong>The Limited Partners (LPs)</strong> are the investors — pension funds, endowments, sovereign wealth funds, family offices, fund-of-funds. They commit capital to the fund but have limited involvement in investment decisions. Their liability is capped at their committed capital, which is the legal protection that makes the structure attractive to institutional investors.</p>
+<p><strong>The Fund</strong> itself is a 10-12 year vehicle. The first 4-5 years (the “investment period”) is when the GP calls capital and makes investments. The remainder (the “harvest period”) is when those investments are exited and capital is returned to LPs. There is no daily NAV, no redemption rights, and no liquid market for LP interests (though a secondary market does exist, at substantial discounts during stress).</p>
+<div class="practitioner-note">
+<p><strong>The J-curve</strong></p>
+<p>A characteristic feature of private equity returns is the <strong>J-curve</strong>: in the early years of a fund, returns are negative because management fees are being charged against capital that hasn’t yet been deployed productively. Returns turn positive as investments are made and start to mature, then accelerate as exits begin in years 5-8.</p>
+<p>For an investor evaluating a 3-year-old fund’s reported return of -5%, this is not necessarily a bad outcome — it may be the J-curve playing out exactly as expected. The metric to watch is the comparison of the fund’s J-curve to similar-vintage peers, not the absolute return number alone.</p>
+<p>This is also why measuring private equity performance is harder than measuring public-market performance: the appropriate benchmark is <em>vintage-year cohort</em>, not a calendar-year return comparison.</p>
+</div>
+</section>
+<section id="leveraged-buyouts-lbos" class="level2">
+<h2 class="anchored" data-anchor-id="leveraged-buyouts-lbos">Leveraged Buyouts (LBOs)</h2>
+<p>A leveraged buyout is the acquisition of a company using a combination of equity and a substantial amount of debt, where the debt is secured against the assets and cash flows of the acquired company itself. The LBO is the largest sub-category of private equity by capital invested.</p>
+<p>The mechanics. A PE fund identifies a target company with stable cash flows. It acquires the company at a negotiated price, financing the purchase with perhaps 50-70% debt and 30-50% equity from the fund. The target company then uses its operating cash flows to service the debt over a holding period of typically 4-7 years. At the end, the company is sold — to a strategic buyer, to another PE fund (a “secondary buyout”), or via IPO — and the equity proceeds are distributed back to LPs.</p>
+<div class="practitioner-note">
+<p><strong>A simplified LBO numerical example</strong></p>
+<p>A PE fund acquires a company with $100M in EBITDA at 8x EBITDA = $800M enterprise value.</p>
+<p><strong>Initial structure:</strong> - Total purchase price: $800M - Debt financed: $480M (60% of EV, 4.8x EBITDA) - Equity invested: $320M (40% of EV, from the PE fund)</p>
+<p><strong>Over 5 years</strong>, the company: - Grows EBITDA from $100M to $130M (3% annual growth, modestly above industry) - Pays down $200M of debt using free cash flow - New debt level: $280M</p>
+<p><strong>Exit at year 5</strong>, sold at the same 8x EBITDA multiple: - Enterprise value: $130M × 8 = $1,040M - Less remaining debt: $280M - Equity proceeds: $760M</p>
+<p><strong>Return on equity</strong>: $760M / $320M = 2.4x in 5 years, or roughly 19% IRR.</p>
+<p>The key drivers of this return: 1. <strong>EBITDA growth</strong> (operations): contributed about $30M × 8 = $240M of the $440M equity gain 2. <strong>Debt paydown</strong> (financial engineering): contributed $200M 3. <strong>Multiple expansion</strong>: zero in this example (multiple held constant)</p>
+<p>If the multiple had expanded from 8x to 9x (“multiple arbitrage”), the equity return would jump to roughly $890M, or 2.8x — and that gain came purely from the entry/exit pricing, not from operational improvement.</p>
+</div>
+<p>The decomposition above is the source of one of the most common critiques of buyout returns: how much of the return is <strong>operational improvement</strong> versus how much is <strong>leverage</strong> and <strong>multiple expansion</strong>?</p>
+<p>Empirical work on LBO returns suggests the breakdown is roughly: - 40-50% from operational improvement (margin expansion, growth) - 30-40% from financial engineering (leverage, debt paydown) - 10-20% from multiple expansion or contraction</p>
+<p>This is more flattering to the operational case than critics suggest, but also less flattering than GPs’ marketing materials. The “value creation” is real but is mixed with substantial leverage exposure that retail investors can replicate themselves with margin loans on small-cap value indexes.</p>
+</section>
+<section id="venture-capital" class="level2">
+<h2 class="anchored" data-anchor-id="venture-capital">Venture Capital</h2>
+<p>Venture capital is investment in early-stage and growth-stage private companies, generally without the use of leverage. The economic structure is the same LP/GP form, but the investment philosophy is fundamentally different.</p>
+<p>VC investments are made in small amounts (often $1-50M) across many companies, expecting that most will fail outright, some will return their cost, and a small number will produce outsized returns that drive the entire fund. This is the famous <strong>power-law distribution</strong> of VC returns: in a typical fund of 30-50 investments, perhaps 1-3 deals will generate 80%+ of all returns.</p>
+<div class="misconception">
+<p><strong>VC returns are not normal — they’re extreme</strong></p>
+<p>The instinct to think about VC the way one thinks about public equity — average return, volatility, diversification — fails badly because the return distribution is not even approximately normal.</p>
+<p>Empirical data on venture capital fund returns shows enormous dispersion: - Top quartile VC funds have historically returned 25%+ IRR - Bottom quartile VC funds have returned negative IRR - The median is around 8-10% IRR — comparable to, or slightly below, public equity</p>
+<p>Almost all of the value in venture capital is concentrated in top-quartile managers. Picking the wrong manager doesn’t get you a slightly worse outcome — it gets you a substantially worse outcome. This is why “access to top-tier funds” is the single most important factor in venture capital investing, and why retail-accessible VC products struggle to deliver the headline returns of the asset class.</p>
+</div>
+<p>The strategy bet underneath venture capital is that very few innovations create most of the economic value, and the funds that can identify and back those innovations early can capture extraordinary returns. This bet has worked over multi-decade horizons — venture capital has historically produced strong returns for top-tier funds — but the distribution of those returns across funds is so wide that aggregate performance numbers are misleading.</p>
+</section>
+<section id="growth-equity" class="level2">
+<h2 class="anchored" data-anchor-id="growth-equity">Growth Equity</h2>
+<p>Growth equity sits between buyouts and venture capital. The investments are typically minority stakes in established, profitable, growing companies — usually expanding into new markets or making strategic acquisitions. Growth equity uses less leverage than buyouts and takes less existential risk than venture capital.</p>
+<p>The economics are intermediate: lower target returns than VC (typically 20-25% gross IRR vs.&nbsp;30%+), lower risk, more predictable outcomes. Growth equity has been the fastest-growing segment of private equity over the past decade, partly because the supply of mature companies willing to take on debt-heavy LBO structures has tightened, and partly because LPs have demanded strategies with more consistent return profiles.</p>
+</section>
+<section id="fees-and-the-net-of-fees-question" class="level2">
+<h2 class="anchored" data-anchor-id="fees-and-the-net-of-fees-question">Fees and the Net-of-Fees Question</h2>
+<p>The standard private equity fee structure is <strong>2-and-20</strong>: a 2% annual management fee on committed capital, plus a 20% share of profits above a “hurdle rate” (typically 8%). This is, in absolute terms, an enormous fee load.</p>
+<div class="practitioner-note">
+<p><strong>The real cost of 2-and-20</strong></p>
+<p>Consider a 10-year fund that grosses 15% IRR before fees:</p>
+<ul>
+<li>Annual management fee: 2% per year on committed capital, accumulating over the fund’s life. This costs roughly 2 percentage points off the gross return.</li>
+<li>Carry: 20% of profits above an 8% hurdle. On a 15% gross return, that’s 20% of 7 percentage points = 1.4 percentage points.</li>
+<li>Net IRR: roughly 15% - 2% - 1.4% = 11.6%</li>
+</ul>
+<p>The fund’s GP captured roughly 23% of the gross return (3.4 percentage points out of 15). The LP earned 11.6% on their capital — still attractive, but a far cry from the 15% gross.</p>
+<p>The fee structure is what gives PE its reputation as expensive. The implicit argument for it is that top-tier GPs can deliver gross returns high enough that even after this fee load, net returns beat the public-equity alternative. Empirically, this has been true for top-quartile managers and false for bottom-quartile managers — which is why manager selection is so consequential.</p>
+</div>
+<p>The criticism of 2-and-20 has intensified in recent years. Several forces are pushing fees lower at the margins: large institutional LPs negotiating fee discounts in exchange for larger commitments, growing competition from passive private equity products (replication strategies, listed PE), and increasing transparency requirements that force fee disclosure.</p>
+<p>The structure has been remarkably durable nonetheless, partly because the GPs who can charge it are the ones with strong track records — and LPs are willing to pay premium fees for premium access. The fee structure is, in some ways, a <em>signal</em> of quality: GPs who can fill funds at full fees are by definition in higher demand.</p>
+</section>
+<section id="what-i-took-away-from-this-chapter" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-took-away-from-this-chapter">What I Took Away From This Chapter</h2>
+<p>Three things stuck with me:</p>
+<ol type="1">
+<li><p><strong>PE returns are a stack of three things: operations, leverage, and multiple expansion.</strong> Decomposing reported returns into these three components is the most useful analytical frame. It tells you what the GP is actually being paid for.</p></li>
+<li><p><strong>The dispersion in PE manager performance is enormous.</strong> Top-quartile and bottom-quartile funds within the same vintage and strategy can have 15+ percentage point differences in net IRR. Manager selection matters more than asset class selection.</p></li>
+<li><p><strong>2-and-20 is a real cost.</strong> Even successful PE funds give up roughly 25-30% of their gross returns to fees. The case for PE is not “higher returns” — it is “higher returns <em>net of fees</em> via the illiquidity premium and access to top-tier managers.” Both qualifications matter.</p></li>
+</ol>
+</section>
+<section id="my-take" class="level2">
+<h2 class="anchored" data-anchor-id="my-take">My Take</h2>
+<p>What I find most striking about private equity, having worked through it carefully, is how much of the analytical work depends on data that LPs don’t have access to in real time. Reported returns lag by 6-12 months. Manager track records are heavily curated by selection bias (failed funds are quietly closed; successful ones are heavily marketed). True economic exposures are obscured by the illiquidity of the underlying assets.</p>
+<p>This is the part of finance where institutional knowledge matters most. A sophisticated LP at a large endowment, with relationships across the GP universe, has access to information about manager quality, deal flow, and emerging strategies that no public-markets investor has. They can also negotiate access to funds that are not open to other investors. Their advantage is partly informational, partly relational, and largely durable.</p>
+<p>For everyone else — and especially for retail investors looking at “democratized” PE products — the relevant question is whether the available products provide access to <em>that same information advantage</em>, and the honest answer is usually no. The case for retail PE access is much weaker than the marketing suggests. The case for institutional PE allocations, executed well, is much stronger than skeptics claim. Both can be true at the same time, and reconciling them is most of what understanding the asset class consists of.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/c2db6c1e-8136-40b0-8fe1-da5d16f39c51\.netlify\.app\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Notes on Finance — Zoo Un Park</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

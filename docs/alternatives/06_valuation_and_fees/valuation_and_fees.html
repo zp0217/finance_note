@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Zoo Un Park">
+
+<title>6. Valuation and Fees – Notes on Finance</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Notes on Finance</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fixed_income/index.html"> 
+<span class="menu-text">Fixed Income</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../equity/index.html"> 
+<span class="menu-text">Equity</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../derivatives/index.html"> 
+<span class="menu-text">Derivatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../alternatives/index.html"> 
+<span class="menu-text">Alternatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../portfolio_management/index.html"> 
+<span class="menu-text">Portfolio Management</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fx/index.html"> 
+<span class="menu-text">FX</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#why-this-chapter-matters-most" id="toc-why-this-chapter-matters-most" class="nav-link active" data-scroll-target="#why-this-chapter-matters-most">Why This Chapter Matters Most</a></li>
+  <li><a href="#how-alternatives-are-valued" id="toc-how-alternatives-are-valued" class="nav-link" data-scroll-target="#how-alternatives-are-valued">How Alternatives Are Valued</a></li>
+  <li><a href="#smoothing-and-stale-pricing" id="toc-smoothing-and-stale-pricing" class="nav-link" data-scroll-target="#smoothing-and-stale-pricing">Smoothing and Stale Pricing</a></li>
+  <li><a href="#the-2-and-20-fee-structure" id="toc-the-2-and-20-fee-structure" class="nav-link" data-scroll-target="#the-2-and-20-fee-structure">The 2-and-20 Fee Structure</a></li>
+  <li><a href="#what-fees-actually-buy" id="toc-what-fees-actually-buy" class="nav-link" data-scroll-target="#what-fees-actually-buy">What Fees Actually Buy</a></li>
+  <li><a href="#fee-innovation-and-pressure" id="toc-fee-innovation-and-pressure" class="nav-link" data-scroll-target="#fee-innovation-and-pressure">Fee Innovation and Pressure</a></li>
+  <li><a href="#what-i-took-away-from-this-chapter" id="toc-what-i-took-away-from-this-chapter" class="nav-link" data-scroll-target="#what-i-took-away-from-this-chapter">What I Took Away From This Chapter</a></li>
+  <li><a href="#my-take" id="toc-my-take" class="nav-link" data-scroll-target="#my-take">My Take</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">6. Valuation and Fees</h1>
+<p class="subtitle lead">How alternatives are marked, the 2-and-20 model, and what fees actually buy</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Zoo Un Park </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="why-this-chapter-matters-most" class="level2">
+<h2 class="anchored" data-anchor-id="why-this-chapter-matters-most">Why This Chapter Matters Most</h2>
+<p>Of all the chapters in this section, this is the one I think changes how I read the alternatives universe most. The strategy chapters cover <em>what</em> alternatives are. This chapter covers what they <em>cost</em> — and that is where most of the gap between reported and realized returns to investors actually lives.</p>
+<p>The two themes — valuation and fees — are connected because both determine how much of the underlying economic return ends up in investors’ hands versus elsewhere. Valuation determines what the <em>gross</em> return looks like in any given period. Fees determine how much of that gross return is captured by the fund manager versus the investor. Both are areas where the alternatives industry has structural incentives that work against the investor’s interest, and where careful analysis can change the case for the asset class substantially.</p>
+</section>
+<section id="how-alternatives-are-valued" class="level2">
+<h2 class="anchored" data-anchor-id="how-alternatives-are-valued">How Alternatives Are Valued</h2>
+<p>Public market assets are valued by transactions: a stock is worth what it last traded for, a bond is worth its quoted bid-ask midpoint, a future is worth its settlement price. These are noisy in the short term, but they are real prices set by actual buyers and sellers in continuous auction.</p>
+<p>Private alternative assets are not valued this way. They cannot be — by construction, they don’t trade continuously. Instead, they are valued by some combination of:</p>
+<ul>
+<li><strong>Manager estimates</strong>: the GP determines the value of each portfolio holding using whatever methodology the fund’s offering documents specify</li>
+<li><strong>Comparable transactions</strong>: looking at recent sales of similar assets to infer value</li>
+<li><strong>Discounted cash flow models</strong>: projecting expected cash flows and discounting them at an assumed rate</li>
+<li><strong>Independent appraisals</strong>: hiring third-party valuation firms to provide opinions</li>
+</ul>
+<p>Each of these has limitations. Comparable transactions in private markets are infrequent and often non-public. DCF models are sensitive to assumptions about discount rates and growth rates. Independent appraisals are paid for by the fund and have implicit incentives to please the client. Manager estimates have obvious conflicts of interest.</p>
+<p>The result: reported NAVs of private alternative funds are <em>opinions about value</em>, not <em>measurements of price</em>. They smooth out the volatility of underlying economic conditions, lag market movements, and can deviate from realizable value by substantial amounts.</p>
+<div class="misconception">
+<p><strong>Reported alternatives volatility is a measurement artifact</strong></p>
+<p>A common claim about alternatives is that they have “lower volatility than public markets.” This is technically true of <em>reported</em> returns but largely false of <em>underlying economic</em> returns.</p>
+<p>Consider private real estate. The S&amp;P 500 has a long-run volatility of roughly 16%. Public REITs (which own real estate but trade in public markets) have similar volatility — roughly 18%. Private real estate funds (which own similar properties but report quarterly appraisal-based NAVs) report volatility of perhaps 8%.</p>
+<p>The economic exposure is essentially the same. The difference is that the public REIT is marked to whatever the market says every minute, while the private fund’s mark moves slowly through quarterly appraisals. The “lower volatility” of the private fund is a measurement convention, not a true risk reduction.</p>
+<p>This matters because asset allocation models that take reported volatility at face value will overweight private alternatives — they look like they reduce portfolio risk when they really don’t. This is sometimes called “volatility laundering,” and it is one of the most consequential measurement issues in modern asset allocation.</p>
+</div>
+</section>
+<section id="smoothing-and-stale-pricing" class="level2">
+<h2 class="anchored" data-anchor-id="smoothing-and-stale-pricing">Smoothing and Stale Pricing</h2>
+<p>The smoothing problem extends beyond just volatility. Because private alternatives are marked infrequently, their reported returns <em>lag</em> market reality. When public markets crash in Q1, private fund NAVs typically don’t fully reflect the change until Q3 or Q4. When public markets rebound, private fund NAVs lag the recovery similarly.</p>
+<p>This creates several specific issues for investors:</p>
+<p><strong>Optical diversification.</strong> During a public market crash, an institutional portfolio appears to be holding up because the private alternatives haven’t been remarked yet. The investor feels reassured. By the time the private remarks come through (3-6 months later), the public markets have already recovered, and the optical diversification disappears.</p>
+<p><strong>Procyclical capital calls.</strong> When public markets crash, institutional investors need liquidity. Their public stocks and bonds have fallen, but their private fund commitments still need to be funded. They are forced to sell other assets at depressed prices to meet capital calls. The illiquid alternatives, far from cushioning the portfolio, <em>amplify</em> the stress on the liquid portion.</p>
+<p><strong>Mispriced rebalancing.</strong> Asset allocation rebalancing rules that depend on reported NAVs can lead to perverse decisions. A portfolio that “should” be 60% public equity and 40% alternatives, when alternatives are reported at stale values, will actually be allocating in ways that are nothing like the policy target.</p>
+<p>These issues don’t make alternatives bad investments. They do mean that asset allocation frameworks need to account for the measurement structure, not take reported numbers at face value. Sophisticated institutional investors increasingly use <em>unsmoothed</em> return series (statistically adjusted to remove the lagging effect) for asset allocation purposes, even though they report on a smoothed basis to stakeholders.</p>
+</section>
+<section id="the-2-and-20-fee-structure" class="level2">
+<h2 class="anchored" data-anchor-id="the-2-and-20-fee-structure">The 2-and-20 Fee Structure</h2>
+<p>The standard alternative-fund fee structure has two components:</p>
+<p><strong>Management fee</strong>: typically 2% per year on either committed capital (PE funds) or net asset value (hedge funds).</p>
+<p><strong>Performance fee</strong> (carry): typically 20% of profits above a hurdle rate (often 8% for PE) or above a high-water mark (for hedge funds).</p>
+<p>The structure was designed for an environment with much smaller funds and much smaller industry assets. In its current form — applied across the trillions of dollars now invested in alternatives — it generates economics that have made the GPs of major firms among the wealthiest individuals in finance.</p>
+<div class="practitioner-note">
+<p><strong>The economics of a $10B PE fund</strong></p>
+<p>A $10B private equity fund collecting 2% management fees: - Annual management fees: $200M - Over a 10-year fund life: $2B in management fees alone, <em>before</em> any investment performance</p>
+<p>If the fund delivers a 15% gross IRR, generating $5B of profit above the 8% hurdle: - Carried interest (20% of $5B): $1B - Total fees over fund life: ~$3B on $10B of committed capital</p>
+<p>The GP captures roughly 30% of the gross profit before LPs see anything. For top-tier funds — where supply is constrained and demand exceeds available commitments — this is the price LPs are willing to pay for access. For mid-tier funds, the same fee structure applied to lower gross returns leaves much less for LPs after fees, and the case for the asset class becomes much harder to defend.</p>
+</div>
+</section>
+<section id="what-fees-actually-buy" class="level2">
+<h2 class="anchored" data-anchor-id="what-fees-actually-buy">What Fees Actually Buy</h2>
+<p>The question that determines whether 2-and-20 is reasonable is: what does the fee actually buy investors? The honest answer differs across categories:</p>
+<p><strong>For top-tier private equity</strong> — access to the deal flow and operational expertise of GPs that have demonstrated ability to identify and improve portfolio companies. Top-quartile PE funds have historically generated returns that, even after fees, exceed public-equity benchmarks by meaningful margins. The fees, though high, are paying for genuine alpha.</p>
+<p><strong>For median private equity</strong> — much weaker case. Median PE funds have historically delivered net returns roughly in line with or slightly below public equity, with much less liquidity and worse transparency. The fees are paying for access to private markets without the manager skill that justifies the cost.</p>
+<p><strong>For top-tier hedge funds</strong> — payment for genuine specialized strategies (statistical arbitrage, distressed credit, certain macro funds) that retail investors cannot replicate. Top-tier hedge funds have generated alpha consistently over time.</p>
+<p><strong>For median hedge funds</strong> — the case is weak. Aggregate hedge fund returns net of fees have been mediocre for the past 15+ years. The category in aggregate has not justified its fee load.</p>
+<p><strong>For real estate funds, infrastructure funds, private credit funds</strong> — varies widely. The case strongest where managers have specialized origination capabilities or operational expertise; weakest where they are essentially levered passive vehicles charging active fees.</p>
+<p>The pattern is consistent across categories: top-quartile managers usually justify their fees; median managers often don’t; bottom-quartile managers definitely don’t. <em>Fee structures designed to compensate true skill end up overpaying for skill that often doesn’t exist.</em> This is the central tension in alternatives.</p>
+</section>
+<section id="fee-innovation-and-pressure" class="level2">
+<h2 class="anchored" data-anchor-id="fee-innovation-and-pressure">Fee Innovation and Pressure</h2>
+<p>Several pressures are pushing fee structures, slowly, toward investor-friendly forms:</p>
+<p><strong>LP-friendly terms</strong>: Large institutional LPs negotiate fee discounts in exchange for size, early commitments, or concessions on terms. A typical $100M commitment to a $5B PE fund might pay 1.5% management + 15% carry rather than 2-and-20. Very large LPs can negotiate further.</p>
+<p><strong>Co-investment structures</strong>: LPs invest alongside the GP in specific deals, paying lower or zero fees on the co-invested portion. This allows large LPs to effectively reduce their blended fee rate.</p>
+<p><strong>Specialized lower-fee structures</strong>: Some PE managers have launched lower-fee structures targeting more passive strategies. These typically deliver lower expected returns but at much lower fee loads.</p>
+<p><strong>Listed alternatives</strong>: Public BDCs (private credit), listed PE firms, and infrastructure REITs offer some access to alternatives exposure without the traditional fund fee load. These are imperfect substitutes — they trade with their own market frictions — but they have grown substantially.</p>
+<p>The pressure has been real but slow. The 2-and-20 structure has remained durable for 30+ years because the GPs who can charge it have alternative LPs eager to pay it. Until that demand weakens, fee structures will only erode at the margins.</p>
+</section>
+<section id="what-i-took-away-from-this-chapter" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-took-away-from-this-chapter">What I Took Away From This Chapter</h2>
+<p>Three things stuck with me:</p>
+<ol type="1">
+<li><p><strong>Reported alternatives volatility is misleading.</strong> Private fund NAVs are smoothed, lagged, and based on appraisal rather than market prices. Asset allocation that takes reported volatility at face value will systematically overweight private alternatives. The right adjustment is non-trivial but matters enormously.</p></li>
+<li><p><strong>The 2-and-20 fee structure is durable but expensive.</strong> Top-tier managers generate enough gross alpha to justify the fees. Median managers don’t. The asset class case stands or falls on whether the LP can access top-tier managers — which most retail and many institutional investors cannot.</p></li>
+<li><p><strong>Alternatives valuations are opinions, not prices.</strong> Investors who understand this can interpret reported numbers correctly. Those who don’t will be regularly surprised by the gap between reported NAVs and realizable values, especially during stress.</p></li>
+</ol>
+</section>
+<section id="my-take" class="level2">
+<h2 class="anchored" data-anchor-id="my-take">My Take</h2>
+<p>The valuation-and-fees chapter is where my overall view of alternatives crystallized. The category is genuinely useful for the investors who can use it well — long-horizon institutions with the resources to access top-tier managers, manage illiquidity, and look through smoothed reporting to economic reality. For these investors, the asset class delivers real benefits.</p>
+<p>For everyone else, the case is much weaker. Retail-accessible alternatives products typically capture the worst of both worlds: high fees, structural illiquidity, smoothed reporting that obscures real exposure, without the manager quality that justifies the costs. The “democratization of alternatives” is, more often than not, a way for the alternatives industry to expand its fee base without expanding the underlying value proposition.</p>
+<p>The framework I’ve developed for evaluating any alternatives investment, at this point, is simple:</p>
+<ul>
+<li>What is the <em>underlying economic exposure</em>? (i.e., strip away the wrapper)</li>
+<li>What is the <em>available substitute</em> in public markets? (i.e., a leveraged equity index, a public REIT, a high-yield bond fund)</li>
+<li>What does the <em>fee load and illiquidity premium</em> add or subtract from that substitute? (i.e., the math of fee drag and illiquidity premium)</li>
+<li>Is the <em>manager truly top-quartile</em>, or is this median manager exposure with top-quartile fees? (i.e., the harshest test)</li>
+</ul>
+<p>When I run this framework honestly, the case for alternatives narrows considerably. Not to zero — there are still situations where alternatives are clearly the right tool — but to a much smaller subset of investors and situations than the category’s marketing suggests. That’s a more conservative conclusion than I expected when I started this chapter, and it’s the one I want to keep in mind as I read alternatives marketing in the future.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/c2db6c1e-8136-40b0-8fe1-da5d16f39c51\.netlify\.app\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Notes on Finance — Zoo Un Park</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

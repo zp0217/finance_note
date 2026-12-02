@@ -1,0 +1,124 @@
+---
+title: "3. Exchange Rate Determination"
+subtitle: "What actually moves currencies in the short, medium, and long run"
+---
+
+## Why This Is the Hardest Chapter
+
+After working through the parity conditions, the obvious question is: if UIP and PPP fail in the short run, what *does* drive currencies day-to-day, month-to-month? This chapter is the textbook's attempt to answer, and it is the one where I had to be most careful about distinguishing what is well-supported from what is just plausible.
+
+The honest summary is that economists and FX practitioners have several competing models of what drives exchange rates, none of them work consistently across all environments, and the *time horizon* turns out to matter more than almost anything else. Different forces dominate at different horizons. Trying to use the wrong-horizon framework for a particular trade is one of the most common mistakes in FX.
+
+I'll work through the three horizon frameworks in order: short run (flow-driven), medium run (cyclical and policy-driven), long run (PPP and structural).
+
+## Short Run: Flows and Positioning
+
+Over hours to weeks, exchange rates are driven primarily by **order flow** and **positioning**. This is the horizon where the parity conditions are most useless and the institutional knowledge of who is buying what most useful.
+
+The major short-run drivers:
+
+**Trade flows.** Exporters need to sell their foreign-currency revenues for their domestic currency. Importers need to buy foreign currency to pay suppliers. These flows are large but generally predictable — they rarely cause sudden moves on their own.
+
+**Capital flows.** Cross-border investment, M&A activity, and portfolio rebalancing create currency demand. A large foreign acquisition of a US company creates dollar demand. A pension fund rebalancing from US equities to European equities sells dollars, buys euros. These flows are lumpy and can move rates sharply when concentrated.
+
+**Speculative positioning.** Hedge funds, CTAs, macro traders, and bank prop desks take directional bets. Their positions accumulate, and when sentiment shifts, they unwind in the same direction at the same time, which is what produces the largest short-run moves.
+
+**Central bank flows.** Reserve management by central banks — buying US Treasuries with FX reserves, or selling reserves to defend their currency — can be large enough to move major pairs.
+
+::: {.misconception}
+**What "flow-driven" actually means in practice**
+
+A flow-driven view of FX says: the price is whatever clears the day's supply and demand. If $50 billion of euros need to be bought today (because of an M&A deal, end-of-month rebalancing, and short-covering), and only $30 billion is for sale at current prices, the price has to rise until enough sellers come in to clear the imbalance.
+
+This is structurally different from how equity markets are sometimes described, where "fundamentals" pull prices around. In FX over short horizons, fundamentals are essentially absent. The "fundamentals" are the flows themselves.
+:::
+
+## Medium Run: Monetary Policy and the Cycle
+
+Over months to years, the largest driver of FX is **monetary policy divergence** between economies. When two central banks are moving rates in opposite directions, or at different speeds, the currency of the country with relatively tighter policy tends to strengthen.
+
+The mechanism. Tighter monetary policy raises domestic interest rates. Higher rates attract capital flows from abroad, raising demand for the currency. The currency strengthens. The strengthening also helps lower imported inflation, which is part of what tighter policy is trying to achieve in the first place. The whole cycle is self-reinforcing.
+
+::: {.practitioner-note}
+**Numerical example: monetary policy divergence**
+
+In 2022-2023, the Federal Reserve raised the US policy rate from 0.25% to 5.5%. The Bank of Japan kept its policy rate at -0.1%, then raised only modestly. The interest rate differential between the dollar and the yen grew from ~1% to ~5.5%.
+
+Over the same period, USD/JPY rose from about 115 to over 160 — a yen depreciation of nearly 40%. The move was the largest sustained yen weakening since the early 1990s.
+
+Several forces contributed: actual interest carry on yen-funded dollar deposits, expected continued divergence, and speculative positioning. But the basic story was monetary policy divergence playing out over a multi-year cycle, with the currency adjusting in the textbook direction.
+:::
+
+The complication is that monetary policy divergence is itself a function of the underlying economic cycles. So the medium-run framework reduces to: which economy is running hotter, which central bank is responding more aggressively, and how quickly can the market price in the implications. This is what most macro hedge funds spend their time analyzing.
+
+The **Mundell-Fleming model**, taught in most international economics courses, formalizes this. In simplified form, with floating exchange rates and free capital flows: tighter monetary policy strengthens the currency, looser fiscal policy strengthens the currency (through higher rates needed to fund the deficit), and the relative speeds of these adjustments across countries determine the FX path. The model is stylized but has been a useful organizing framework for medium-run FX analysis for decades.
+
+## Long Run: PPP and Productivity
+
+Over horizons of 5+ years, exchange rates do tend to revert toward purchasing power parity, as I covered in the [previous chapter](../02_parity_conditions/parity_conditions.qmd). Currencies that have become structurally overvalued tend to weaken; structurally undervalued ones tend to strengthen. This is the horizon where the textbook fundamentals start to dominate again.
+
+Underneath PPP, the deeper driver is **productivity growth**. Countries whose tradable-goods sectors become more productive faster than their trading partners' tend to see their currencies appreciate in real terms. The mechanism — sometimes called the **Balassa-Samuelson effect** — is that productivity gains in tradables raise wages in the broader economy, including in non-tradable services, which raises the domestic price level relative to abroad. The currency adjusts to keep PPP roughly in line.
+
+This is why fast-growing developing economies have historically tended to see real currency appreciation as they industrialized. Japan in the 1960s-80s, the Asian Tigers in the 1980s-90s, China in the 2000s-2010s — all saw substantial real currency appreciation as their productivity caught up to developed-world levels. The pattern is not deterministic, but it is consistent enough to be a useful long-run framework.
+
+## Capital Flows and the Modern Asset-Market View
+
+A more modern view of exchange-rate determination, especially for major currencies, treats them as **asset prices** — driven by the same kinds of forces that drive equity and bond markets. Under this view, currencies are not primarily determined by trade flows but by *desired portfolio allocations* across countries.
+
+If global investors want a higher allocation to US assets, they bid up the dollar. If they want lower exposure, the dollar weakens. The "fundamental" inputs are the relative attractiveness of investing in different countries, which depends on:
+
+- Relative growth prospects
+- Relative interest rates
+- Relative risk premia
+- Relative geopolitical stability
+
+This is the framework that explains "**dollar exceptionalism**" — the tendency of the dollar to strengthen during periods of global financial stress, even when those crises originate in the US itself. The dollar is the world's reserve currency, the deepest financial market, and the safest sovereign credit. When stress rises globally, capital flows toward dollar assets regardless of what's happening in the US economy. This is hard to explain through trade flows or monetary policy divergence; it makes sense through asset-allocation framework.
+
+::: {.misconception}
+**The "dollar smile"**
+
+A useful framework I've come across is the so-called dollar smile: the dollar tends to strengthen in two scenarios — (1) when the US economy is booming and rates are high (textbook monetary divergence) and (2) when the global economy is in crisis and investors flee to safety. The dollar tends to weaken in the middle scenario — when the global economy is doing well but the US is no longer leading.
+
+This explains the dollar's strong rallies in 1995-2000 (US tech boom), 2008-2009 (global financial crisis), and 2014-2016 (US rate hike cycle while EM stagnated), as well as its weakness in the mid-2000s (global growth, US relatively unremarkable).
+
+The dollar smile is a stylized observation rather than a formal model, but it captures something real about how the dollar trades that pure interest-rate or growth differentials don't.
+:::
+
+## What Actually Moves Currencies on a Given Day
+
+A useful exercise is to look at what kinds of news actually produce large daily FX moves. Watching this for a while gives a feel for what the market is currently most sensitive to:
+
+- **Central bank decisions** — rate decisions, statements, press conferences. The largest single source of intraday FX volatility.
+- **Inflation data** — CPI, PCE, wage data. Markets read these as inputs to central bank reaction functions.
+- **Employment data** — non-farm payrolls in the US, employment changes in the EU/UK. Same logic.
+- **Trade data and capital flow data** — less impactful than they once were, but still drivers.
+- **Political events** — elections, policy shifts, crises. Particularly important for emerging-market currencies.
+- **Geopolitical events** — wars, sanctions, oil supply disruptions. Affect both safe-haven currencies (dollar, yen, Swiss franc) and commodity currencies (CAD, AUD, NOK).
+
+The pattern that emerges is that markets are mostly trading the *path of monetary policy*. Almost every major data release matters because of what it implies about what central banks will do next. The interest rate channel is the dominant transmission mechanism for FX in the modern era.
+
+## Why FX Forecasting Is Hard
+
+Putting this all together: FX is hard to forecast because at any given moment, multiple drivers are pulling in different directions, the relative weights of those drivers shift over time, and the time horizon you care about determines which framework even applies.
+
+A short-term FX trader is reading flow data, central bank speeches, and positioning indicators. A medium-term macro fund is modeling monetary policy paths and growth differentials. A long-term real-money investor (sovereign wealth fund, pension fund) is thinking about PPP and productivity differentials and barely cares about the day-to-day moves.
+
+These are *different markets*, in a meaningful sense, even though they all show up in the same EUR/USD chart. Many failed FX trades are failures of horizon selection — using a monthly framework on a daily trade, or a daily framework on a multi-year position.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **The horizon is the framework.** Short-run FX is flow-driven, medium-run is monetary-policy-driven, long-run is PPP-driven. Trying to use one framework on the wrong horizon is the most common analytical mistake.
+
+2. **In modern markets, FX is mostly about monetary policy paths.** Almost every economic indicator the market cares about matters because of what it implies about central bank behavior. This is a less old-fashioned view than the trade-flow framework many textbooks open with.
+
+3. **The dollar is special.** Almost every general statement about currency determination has to be modified when applied to the dollar. The dollar smile, dollar exceptionalism, and the dollar's safe-haven role mean that "global risk-off" is its own driver of dollar strength, separate from US fundamentals. Most other currency analysis benefits from acknowledging this asymmetry.
+
+## My Take
+
+What I find most interesting about exchange rate determination is how much of it remains genuinely unsettled. Equity valuation has well-developed frameworks (DCF, multiples) that practitioners largely agree on. Bond pricing has clean mathematics. FX has competing models, none of which work consistently, and most practitioners use whichever model fits their current trade.
+
+This is humbling but also instructive. It means that what often passes for "FX analysis" is really *narrative selection* — choosing which framework to invoke based on what the trader already believes. The careful version of FX analysis is to be explicit about the horizon, the framework being used, and the conditions under which that framework would fail. The sloppy version is to grab whatever framework supports the desired conclusion.
+
+The discipline I am trying to keep, when I read FX analysis, is to ask: what horizon is this analysis for? What framework is it using? What would falsify it? Most published FX analysis fails one or more of those tests, and recognizing that is most of the work.

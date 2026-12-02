@@ -1,0 +1,151 @@
+---
+title: "6. Equity Portfolio Construction"
+subtitle: "Active vs. passive, concentration, and style"
+---
+
+## Why Construction Is a Separate Question
+
+The previous chapters covered how to analyze individual stocks. This chapter is different — it's about how to combine those individual analyses into a coherent portfolio. The questions are:
+
+- How many stocks should I hold?
+- How concentrated or diversified should the portfolio be?
+- Active management or passive indexing?
+- What style or strategy approach makes sense?
+
+These questions don't have universal answers. They depend on the investor's edge (or lack of it), risk tolerance, time horizon, and circumstances. But there are frameworks for thinking about them rigorously, and there are common errors to avoid. This chapter walks through both.
+
+## Active vs. Passive
+
+The first decision is whether to actively pick stocks or to passively hold an index. The empirical evidence is fairly conclusive on the aggregate question:
+
+**Most active equity managers underperform passive benchmarks after fees.** The SPIVA reports (S&P Indices Versus Active) consistently show that 70-90% of active equity managers fail to beat their benchmarks over 10-year periods. This isn't because most managers have negative skill — it's because their fees often exceed whatever skill they have, and because the dispersion in outcomes makes most managers' nominally positive alpha statistically indistinguishable from luck (covered in the [performance measurement chapter](../../portfolio_management/04_performance_measurement/performance_measurement.qmd)).
+
+**The case for passive is the strongest single argument in equity investing.** For investors without genuine analytical edge, the rational default is to hold a low-cost index fund. This isn't a controversial claim among informed observers — it's the consensus position of academic finance and most thoughtful investment professionals.
+
+::: {.misconception}
+**The case for passive doesn't mean active is impossible**
+
+A common misreading of the passive case: "since most active managers fail, active management is hopeless and shouldn't be attempted."
+
+This is too strong. Several things are true simultaneously:
+
+- Most active managers underperform passive benchmarks after fees (true)
+- A minority of active managers consistently outperform (also true)
+- Identifying which managers will outperform in advance is difficult (also true)
+- Some forms of active management have stronger empirical support than others (also true)
+
+The reasonable conclusion is: passive is the right default for most investors, but active can work for investors with genuine analytical edge or who can identify managers with edge. The practical question is whether *you* (or whoever you'd select to manage your money) is in the small minority that has demonstrable edge — and whether you can identify that edge before the fact rather than just observing it after.
+
+For most retail investors, the answer is no, and passive indexing is the correct choice. For professional investors with deep analytical resources, sustained focus, and demonstrated discipline, active management can produce real value. Both can be true; the framework should match the investor.
+:::
+
+## How Many Stocks to Hold
+
+For investors who do choose active management, the next question is portfolio concentration. The trade-off:
+
+**More concentrated portfolios** (10-30 stocks):
+- Larger positions in your highest-conviction ideas
+- Higher dispersion of returns vs. benchmark
+- Less diversification, more idiosyncratic risk
+- Larger potential outperformance and larger potential underperformance
+
+**More diversified portfolios** (50-200 stocks):
+- Smaller positions; lower idiosyncratic risk
+- More benchmark-like behavior (lower tracking error)
+- Less reliance on any single stock decision
+- Lower potential outperformance but also lower potential underperformance
+
+Academic research suggests that diversification benefits decline rapidly after about 20-30 holdings. A portfolio of 30 well-chosen stocks captures most of the diversification benefit available from US equities. Going from 30 to 100 holdings adds little additional diversification but substantially dilutes positions in the highest-conviction ideas.
+
+The implication: investors with genuine analytical edge benefit from concentrated portfolios. Their best ideas should drive returns. Investors without edge should diversify more — concentration without analytical conviction is just risk-taking, not informed investing.
+
+::: {.practitioner-note}
+**Position sizing in a concentrated portfolio**
+
+A 25-stock portfolio. Equal-weighted positions would be 4% each.
+
+In practice, position sizing reflects conviction:
+
+- Highest conviction (5-7 ideas): 6-8% positions
+- Medium conviction (10-15 ideas): 3-5% positions  
+- Smaller positions (3-5 ideas): 2-3% positions
+
+This kind of asymmetric weighting concentrates risk in the highest-conviction ideas while still maintaining diversification. The risk is calibrated to the analyst's confidence, not just to the number of holdings.
+
+Common errors in position sizing:
+
+- **Anchoring on round numbers** (5%, 10%) without thinking about underlying conviction
+- **Letting winners drift to oversized positions** without rebalancing — a 4% position that becomes 12% may need trimming
+- **Loss-averse trimming** — selling winners while holding losers, which is the opposite of what good investors do
+- **"Conviction" not really meaning conviction** — taking large positions without doing the work to justify them
+
+The disciplined approach: explicit position-sizing rules tied to conviction, regular rebalancing to maintain target sizes, and willingness to trim winners (and add to losers if the thesis still holds) to maintain the intended portfolio shape.
+:::
+
+## Style vs. Style — Growth, Value, and Quality
+
+Within active equity investing, several major style approaches exist:
+
+**Value investing**: buying stocks that trade at low multiples relative to earnings, book value, or cash flow. The premise: these stocks have been overlooked or underestimated by the market and will revert toward fair value.
+
+**Growth investing**: buying stocks of companies with above-average revenue or earnings growth, often at higher multiples. The premise: superior growth justifies premium prices, and the long-term compounding of growth produces strong returns.
+
+**Quality investing**: focusing on companies with high returns on capital, strong balance sheets, and durable competitive advantages, regardless of valuation level. The premise: business quality dominates over long horizons.
+
+**GARP (Growth At a Reasonable Price)**: combining elements of growth and value. Looking for growing companies that aren't priced as if their growth is permanent.
+
+Each style has had periods of strong performance and periods of weakness. Value substantially underperformed growth from 2009-2020 — the longest sustained value drawdown in modern history. Growth then underperformed value briefly in 2022 before resuming leadership in 2023-2024. Style returns are heavily regime-dependent.
+
+The honest reading: no single style consistently dominates. Different styles work in different environments. Successful investors typically have a coherent style preference but recognize when conditions are unfavorable for their style and adjust expectations accordingly.
+
+## Sector and Geographic Allocation
+
+Beyond stock picking, portfolio construction involves decisions about sector and geographic exposure.
+
+**Sector allocation**: should the portfolio be balanced across sectors or concentrated in particular ones? A sector-balanced portfolio reduces sector-specific risk but may dilute exposure to the sectors where the analyst has the most insight. A concentrated portfolio leverages analytical edge but takes more sector risk.
+
+**Geographic allocation**: should the portfolio be home-biased or globally diversified? US investors typically over-weight US equities in their portfolios — the so-called "home bias." Whether this is rational or behavioral is debated. The case for home bias: lower information asymmetry about domestic companies, currency risk avoidance, tax considerations. The case against: foreign markets provide diversification and access to opportunities domestic markets don't have.
+
+In practice, most US institutional portfolios hold 60-70% in US equities — heavily home-biased relative to the US share of global market cap (about 60% in 2024). For non-US investors, home bias is typically even more pronounced.
+
+::: {.misconception}
+**Geographic diversification provides less benefit than it used to**
+
+A common framing of geographic allocation: international equities provide meaningful diversification benefit. The empirical evidence is mixed.
+
+Cross-country equity correlations have risen substantially since the 1990s. Globalization, common monetary policy responses, and the dominance of multinational companies have produced equity markets that move together more than they used to. Major equity drawdowns (2008, 2020, 2022) hit US, European, and most Asian equity markets simultaneously.
+
+The correlation of US and developed-market equities is now roughly 0.85 over rolling 5-year periods — meaningful diversification, but much less than the 0.5-0.6 correlations of the 1990s. Emerging markets provide somewhat more diversification but also expose investors to currency and political risk that often dominates.
+
+The honest reading: international equity diversification still provides some benefit, but it's smaller than textbook claims suggest. The bigger argument for international exposure is access to specific opportunities (Asian tech innovators, European luxury brands) that aren't available domestically — not pure diversification benefit.
+:::
+
+## The Role of Cash
+
+A often-overlooked dimension of portfolio construction is cash. Most discussions of equity portfolios assume fully invested positions. In practice, holding cash has several legitimate purposes:
+
+**Optionality**: cash provides the ability to take advantage of future opportunities. During market downturns, cash is the only asset that can be deployed at attractive prices. Investors who maintain cash reserves have purchased optionality on future market declines.
+
+**Risk management**: holding 5-10% in cash reduces portfolio volatility without dramatically reducing expected returns. For investors approaching retirement or with shorter time horizons, this can be a sensible trade-off.
+
+**Behavioral discipline**: cash on the sidelines makes it easier to stick with the strategy through drawdowns. Investors who are fully invested often panic-sell at market lows; investors with cash reserves are less prone to this.
+
+The textbook framework discourages cash holdings (they earn less than equities long-term). The behavioral and optional-value perspective is more friendly to cash. The right answer for any specific investor depends on their psychology, time horizon, and need for opportunity capital.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **Passive is the right default.** Most investors don't have analytical edge over the market, and most active managers don't deliver alpha after fees. For the majority of retail investors, low-cost index funds are the rational choice. Active management is for investors with genuine edge, and identifying those investors in advance is hard.
+
+2. **Concentration should match conviction.** Investors with edge benefit from concentrated portfolios; investors without edge should diversify. Position sizing should reflect actual conviction, not arbitrary equal weights or round numbers.
+
+3. **Style works regime-dependently.** Value, growth, and quality each have favorable and unfavorable environments. Successful investors typically have a coherent style preference but recognize when conditions favor or disadvantage their approach.
+
+## My Take
+
+What I find most useful about working through equity portfolio construction is the recognition that the *meta-decisions* (active vs. passive, concentrated vs. diversified, what style to pursue) often matter more than the individual stock decisions. An investor who chooses passive over active gets 90% of the right outcome with much less effort than an active investor who picks great stocks but pays excessive fees.
+
+For my own framework, I try to be honest about which kinds of edge I might or might not have. I don't have analytical infrastructure comparable to large institutional shops; I can't track quarterly developments across hundreds of companies; I don't have access to management teams or industry experts. These are real disadvantages compared to professional investors. They argue for either passive indexing or for active investing in narrow areas where my circumstances actually provide advantages (long time horizon, willingness to be contrarian, ability to ignore short-term volatility).
+
+The deeper takeaway is that portfolio construction is itself a form of analytical work that requires the same rigor as individual stock analysis. The questions of how many stocks to hold, what styles to pursue, how to size positions — these are not just preferences. They have right answers for any specific investor, and the right answers depend on facts about that investor's situation that should be specified explicitly. The discipline of equity investing, in this sense, isn't just about picking the right stocks. It's about constructing the portfolio that matches the investor's actual edge, time horizon, and circumstances — and being honest when that means passive indexing rather than active stock-picking.

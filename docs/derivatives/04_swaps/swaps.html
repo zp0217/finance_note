@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Zoo Un Park">
+
+<title>4. Swaps – Notes on Finance</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Notes on Finance</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fixed_income/index.html"> 
+<span class="menu-text">Fixed Income</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../equity/index.html"> 
+<span class="menu-text">Equity</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../derivatives/index.html"> 
+<span class="menu-text">Derivatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../alternatives/index.html"> 
+<span class="menu-text">Alternatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../portfolio_management/index.html"> 
+<span class="menu-text">Portfolio Management</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fx/index.html"> 
+<span class="menu-text">FX</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#why-swaps-are-worth-a-whole-chapter" id="toc-why-swaps-are-worth-a-whole-chapter" class="nav-link active" data-scroll-target="#why-swaps-are-worth-a-whole-chapter">Why Swaps Are Worth a Whole Chapter</a></li>
+  <li><a href="#interest-rate-swaps" id="toc-interest-rate-swaps" class="nav-link" data-scroll-target="#interest-rate-swaps">Interest Rate Swaps</a></li>
+  <li><a href="#pricing-a-swap-at-inception" id="toc-pricing-a-swap-at-inception" class="nav-link" data-scroll-target="#pricing-a-swap-at-inception">Pricing a Swap at Inception</a></li>
+  <li><a href="#valuing-an-existing-swap" id="toc-valuing-an-existing-swap" class="nav-link" data-scroll-target="#valuing-an-existing-swap">Valuing an Existing Swap</a></li>
+  <li><a href="#currency-swaps" id="toc-currency-swaps" class="nav-link" data-scroll-target="#currency-swaps">Currency Swaps</a></li>
+  <li><a href="#credit-default-swaps" id="toc-credit-default-swaps" class="nav-link" data-scroll-target="#credit-default-swaps">Credit Default Swaps</a></li>
+  <li><a href="#why-swaps-get-cleared-now" id="toc-why-swaps-get-cleared-now" class="nav-link" data-scroll-target="#why-swaps-get-cleared-now">Why Swaps Get Cleared Now</a></li>
+  <li><a href="#what-i-took-away-from-this-chapter" id="toc-what-i-took-away-from-this-chapter" class="nav-link" data-scroll-target="#what-i-took-away-from-this-chapter">What I Took Away From This Chapter</a></li>
+  <li><a href="#my-take" id="toc-my-take" class="nav-link" data-scroll-target="#my-take">My Take</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">4. Swaps</h1>
+<p class="subtitle lead">Interest rate swaps, currency swaps, and credit default swaps</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Zoo Un Park </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="why-swaps-are-worth-a-whole-chapter" class="level2">
+<h2 class="anchored" data-anchor-id="why-swaps-are-worth-a-whole-chapter">Why Swaps Are Worth a Whole Chapter</h2>
+<p>Of all the derivatives in this section, swaps are the ones the public knows the least about and the ones that move the most money. Global interest rate swap notional outstanding is in the hundreds of trillions of dollars — far larger than the global stock market. Most of that volume is invisible to retail. Swaps are the plumbing that lets banks, corporations, pension funds, and governments manage their interest rate, currency, and credit exposures, and most of it happens in OTC markets that don’t show up in headlines.</p>
+<p>A swap is an agreement to exchange one stream of cash flows for another over a specified period of time. That definition sounds bland, but the implications are large: by exchanging cash flows, two parties can effectively transform one type of exposure into another without selling or buying the underlying assets.</p>
+<p>I think of a swap as a <em>strip of forwards</em>. An interest rate swap is a series of forward agreements on interest rates, all priced together. A currency swap is a series of forward FX exchanges. Once that frame is in place, the no-arbitrage logic from the <a href="../../derivatives/01_foundations/foundations.html">foundations chapter</a> extends naturally.</p>
+</section>
+<section id="interest-rate-swaps" class="level2">
+<h2 class="anchored" data-anchor-id="interest-rate-swaps">Interest Rate Swaps</h2>
+<p>The most common swap is the <strong>plain vanilla interest rate swap</strong>: one party pays a fixed rate, the other pays a floating rate (typically a benchmark like SOFR), both calculated on the same notional principal. The notional itself is never exchanged — it is just a reference amount used to compute the cash flows.</p>
+<div class="practitioner-note">
+<p><strong>Numerical example</strong></p>
+<p>Two parties agree to a 5-year swap on a <span class="math inline">\(\$100\)</span> million notional. The fixed leg pays 4% annually. The floating leg pays SOFR (whatever it resets to each period). Payments are exchanged annually.</p>
+<ul>
+<li><strong>Year 1</strong>: SOFR resets to 5%. Floating leg owes <span class="math inline">\(\$5\)</span>M, fixed leg owes <span class="math inline">\(\$4\)</span>M. Net: floating-payer pays <span class="math inline">\(\$1\)</span>M to fixed-payer.</li>
+<li><strong>Year 2</strong>: SOFR resets to 3%. Floating leg owes <span class="math inline">\(\$3\)</span>M, fixed leg owes <span class="math inline">\(\$4\)</span>M. Net: fixed-payer pays <span class="math inline">\(\$1\)</span>M to floating-payer.</li>
+<li><strong>Year 3</strong>: SOFR resets to 4%. Both legs owe <span class="math inline">\(\$4\)</span>M. Net: <span class="math inline">\(\$0\)</span>.</li>
+</ul>
+<p>And so on. The notional principal of <span class="math inline">\(\$100\)</span>M never changes hands. Only the net difference of the interest legs is exchanged each period.</p>
+</div>
+<p><strong>Why anyone uses these.</strong> Suppose I am a corporate borrower with <span class="math inline">\(\$100\)</span>M of floating-rate debt at SOFR + 1%, and I want certainty about my future interest expense. I can enter into the swap above as the fixed-rate payer. My total payment becomes:</p>
+<ul>
+<li>I pay SOFR + 1% to my lenders</li>
+<li>I pay 4% fixed to the swap counterparty</li>
+<li>I receive SOFR from the swap counterparty</li>
+</ul>
+<p>Net: I pay 4% + 1% = 5% fixed, regardless of what SOFR does. The swap has <em>converted</em> my floating-rate debt into fixed-rate debt without me having to refinance the underlying loan.</p>
+<p>Banks do the opposite all the time. A bank that has issued fixed-rate certificates of deposit but lends at floating rates uses swaps to align the two — paying fixed via the swap, receiving floating, neutralizing the rate mismatch.</p>
+</section>
+<section id="pricing-a-swap-at-inception" class="level2">
+<h2 class="anchored" data-anchor-id="pricing-a-swap-at-inception">Pricing a Swap at Inception</h2>
+<p>The fixed rate on a vanilla swap is set so that the swap has zero value at inception. The argument is the same no-arbitrage logic that has appeared throughout this section.</p>
+<p>The fixed leg is equivalent to a stream of fixed coupon payments. The floating leg is equivalent to a stream of floating coupon payments. By setting the fixed rate equal to the <strong>par swap rate</strong> — the rate at which the present values of the two streams are equal — neither party has to pay the other anything to enter the trade.</p>
+<p>Mathematically:</p>
+<p><span class="math display">\[
+PV(\text{fixed leg}) = PV(\text{floating leg})
+\]</span></p>
+<p>For a swap with annual payments and the same payment dates on both legs:</p>
+<p><span class="math display">\[
+\sum_{t=1}^{N} \frac{C_{\text{fixed}}}{(1+r_t)^t} = \sum_{t=1}^{N} \frac{F_t}{(1+r_t)^t}
+\]</span></p>
+<p>where <span class="math inline">\(C_{\text{fixed}}\)</span> is the fixed payment, <span class="math inline">\(F_t\)</span> is the expected floating payment at time <span class="math inline">\(t\)</span> (which can be derived from the forward curve), and <span class="math inline">\(r_t\)</span> is the discount rate to time <span class="math inline">\(t\)</span>.</p>
+<p>The fixed rate that makes this equation hold is the swap rate, and it tracks closely with government bond yields of equivalent maturity (with a spread reflecting credit and liquidity differences).</p>
+</section>
+<section id="valuing-an-existing-swap" class="level2">
+<h2 class="anchored" data-anchor-id="valuing-an-existing-swap">Valuing an Existing Swap</h2>
+<p>After a swap is entered, market rates move, and the swap takes on positive or negative value to one side.</p>
+<p>The value of a swap at any point in time is just the difference between the present value of the leg you receive and the present value of the leg you pay. If rates have risen since I entered as the fixed-rate payer, my fixed payments are below current market rates, the floating payments I am receiving have risen — the swap has positive value to me. If rates have fallen, the swap has negative value.</p>
+<p>This is the same mark-to-market logic as for a forward. Swaps are essentially a strip of forwards, and they revalue the same way.</p>
+</section>
+<section id="currency-swaps" class="level2">
+<h2 class="anchored" data-anchor-id="currency-swaps">Currency Swaps</h2>
+<p>A <strong>currency swap</strong> exchanges interest payments and (usually) principal in two different currencies. Unlike interest rate swaps, the principal <em>is</em> exchanged — at the start, at the end, or both.</p>
+<p>A common setup: a US company that wants to issue debt in Europe, or a European company that wants to fund a US subsidiary, can each issue debt in their home currency (where they have better credit recognition) and then swap into the other currency.</p>
+<div class="practitioner-note">
+<p><strong>Numerical example</strong></p>
+<p>A US company wants <span class="math inline">\(\$100\)</span>M in EUR funding. A French company wants <span class="math inline">\(\$100\)</span>M-equivalent in USD funding. Each issues bonds in their home currency at favorable local rates. They then enter a currency swap:</p>
+<ul>
+<li>Initial exchange (at spot rate of <span class="math inline">\(1 \text{EUR} = \$1.10\)</span>): US company gives <span class="math inline">\(\$100\)</span>M to French company, receives <span class="math inline">\(\$\$90.91\)</span>M in EUR (= 100/1.10).</li>
+<li>Periodic interest payments: each pays the other the local-currency interest on the principal received.</li>
+<li>Final exchange: principals are returned at the original exchange rate.</li>
+</ul>
+<p>Each company ends up with funding in the currency it actually wanted, at rates close to what the <em>other</em> company would have paid in that currency directly. Both parties save on financing costs by exploiting their relative-credit advantages in their home markets.</p>
+</div>
+<p>Currency swaps are the workhorse of cross-border corporate finance. They are also a major tool for central banks managing FX reserves and for financial institutions hedging foreign-currency assets and liabilities.</p>
+</section>
+<section id="credit-default-swaps" class="level2">
+<h2 class="anchored" data-anchor-id="credit-default-swaps">Credit Default Swaps</h2>
+<p>A <strong>credit default swap (CDS)</strong> is a contract where one party (the protection buyer) pays a regular premium to the other (the protection seller) in exchange for a payoff if a specified reference entity has a “credit event” — typically a bond default or restructuring.</p>
+<p>CDS look like insurance, and the analogy is largely correct, with one important twist: you do not need to own the underlying bond to buy CDS protection on it. This means CDS can be used to take pure speculative views on credit, not just to hedge.</p>
+<div class="practitioner-note">
+<p><strong>Numerical example</strong></p>
+<p>I buy 5-year CDS protection on <span class="math inline">\(\$10\)</span>M notional of a corporation’s debt. The CDS spread is 200 basis points (2%). I pay <span class="math inline">\(\$200{,}000\)</span> per year (typically quarterly) to the protection seller.</p>
+<ul>
+<li>If the company doesn’t default: I pay <span class="math inline">\(\$200{,}000 \times 5 = \$1\)</span>M total, get nothing back. The CDS expires.</li>
+<li>If the company defaults in year 3: the protection seller pays me <span class="math inline">\(\$10\)</span>M minus the recovery rate on the defaulted bonds (typically 30-40%). If recovery is 40%, I receive <span class="math inline">\(\$10\text{M} \times (1 - 0.40) = \$6\)</span>M. I have paid 3 years of premium = <span class="math inline">\(\$600{,}000\)</span>. Net: I gain <span class="math inline">\(\$5.4\)</span>M.</li>
+</ul>
+</div>
+<p>CDS spreads are watched closely as a market-implied measure of credit risk. A widening CDS spread on a country or corporation signals that the market is pricing in higher default risk. When sovereign CDS spreads on Greek debt blew out in 2010, that was the market saying default was becoming a real possibility — and it was a leading indicator that headline news caught up to weeks later.</p>
+<p>CDS were also at the center of the 2008 financial crisis. AIG had sold massive amounts of CDS protection on mortgage-backed securities, without holding adequate capital against the possibility of widespread defaults. When defaults arrived, AIG faced collateral calls it couldn’t meet, and required a federal bailout to avoid bringing down the entire CDS market with it. The lesson is not that CDS are bad — they are useful instruments — but that selling protection without capitalization is the same as selling insurance without reserves, and the consequences are similar.</p>
+</section>
+<section id="why-swaps-get-cleared-now" class="level2">
+<h2 class="anchored" data-anchor-id="why-swaps-get-cleared-now">Why Swaps Get Cleared Now</h2>
+<p>Before 2008, almost all swaps were bilateral OTC contracts. A bank and a corporation would enter a swap and remain counterparties to each other for the life of the contract — meaning each party had counterparty exposure to the other for potentially decades.</p>
+<p>After 2008, most standardized swaps (especially interest rate swaps) are required to be <strong>centrally cleared</strong>: both parties face a central counterparty (CCP) instead of each other. The CCP collects margin from both sides and stands as the buyer to every seller and the seller to every buyer. If one side defaults, the CCP makes the other side whole, drawing on margin and a default fund.</p>
+<p>This is why interest rate swap markets are not the systemic-risk story they once were. The instruments are still OTC in the sense that they are negotiated bilaterally, but the counterparty structure has been industrialized along the lines of futures markets. CDS clearing has lagged behind, partly because of the more complex risk profile, but the direction of regulatory pressure is the same.</p>
+</section>
+<section id="what-i-took-away-from-this-chapter" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-took-away-from-this-chapter">What I Took Away From This Chapter</h2>
+<p>Three things stuck with me:</p>
+<ol type="1">
+<li><p><strong>Swaps are strips of forwards.</strong> Once that frame is in place, the pricing logic, the mark-to-market behavior, and the risk profile all follow naturally from the forward chapter.</p></li>
+<li><p><strong>Swaps are infrastructure, not speculation.</strong> Most swap notional outstanding is being used to align cash flows — converting fixed to floating or vice versa, swapping currencies, hedging credit exposures. The speculative use cases exist but are a small share of total volume.</p></li>
+<li><p><strong>Counterparty risk is the real risk in swaps.</strong> The market risk of a swap can be measured and hedged. The risk that the counterparty defaults — especially over a 30-year swap — is harder to hedge and is what almost brought the system down in 2008. Central clearing exists precisely to socialize that risk.</p></li>
+</ol>
+</section>
+<section id="my-take" class="level2">
+<h2 class="anchored" data-anchor-id="my-take">My Take</h2>
+<p>Swaps are the part of derivatives where the contrast between the textbook treatment and the real world is largest. The textbook treats a swap as a clean exchange of cash flows, priced cleanly off discount curves. The real-world swap involves credit valuation adjustments, funding valuation adjustments, collateral agreements, optional break clauses, and a stack of legal documentation that runs to hundreds of pages. None of that complexity changes the basic economics, but it does change who can do what kinds of trades and at what cost.</p>
+<p>The thing I find most interesting about swaps, though, is how they reveal the <em>integrated</em> nature of modern finance. A US pension fund’s choice of bond duration depends on swap markets. A European bank’s lending decisions depend on cross-currency basis spreads. A corporation’s choice of debt issuance currency depends on the shape of the cross-currency swap curve. Swaps are not a separate market — they are the connective tissue that lets all the other markets talk to each other. Understanding them is what made me realize how much of finance is plumbing rather than investment thesis.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/c2db6c1e-8136-40b0-8fe1-da5d16f39c51\.netlify\.app\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Notes on Finance — Zoo Un Park</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

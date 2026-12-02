@@ -1,0 +1,173 @@
+---
+title: "3. Asset Allocation"
+subtitle: "Strategic vs. tactical, the policy portfolio, and rebalancing"
+---
+
+## Why Asset Allocation Matters Most
+
+A widely-cited claim in portfolio management is that *asset allocation is the most important investment decision*. The exact percentage attributed to allocation varies by study — anywhere from 80% to 95% of long-term portfolio variance is said to be explained by the asset class mix rather than security selection within asset classes — but the basic point is consistent across the literature: which asset classes you hold matters more than which specific stocks or bonds you hold within them.
+
+The intuition is straightforward. Over long periods, the difference between a 60/40 stock/bond portfolio and a 40/60 stock/bond portfolio is roughly several percentage points of annualized return. The difference between two well-diversified equity managers within the same allocation is typically a fraction of a percentage point. Aggregate, asset class returns dominate manager-level differences.
+
+This chapter covers how investors actually make allocation decisions: the distinction between long-run policy choices and shorter-term tactical adjustments, the rebalancing question, and the increasingly active debate over whether the traditional 60/40 framework still works.
+
+## Strategic vs. Tactical Asset Allocation
+
+Two layers of allocation decision exist in most institutional portfolios:
+
+**Strategic Asset Allocation (SAA)**, also called the *policy portfolio*, is the long-run target allocation that reflects the investor's objectives, time horizon, and risk tolerance. A pension fund's SAA might specify 60% equity, 30% fixed income, and 10% alternatives, with target ranges around each. The SAA is reviewed periodically (usually every 3-5 years) but not changed frequently.
+
+**Tactical Asset Allocation (TAA)** is the short-term deviation from SAA based on current market views. If the SAA target is 60% equity and the manager believes equities are likely to underperform over the next 6-12 months, they might tilt to 55% equity and 5% additional fixed income. TAA is meant to capture cyclical opportunities while staying within mandate.
+
+The relative importance of these two layers is contested. Most empirical evidence suggests that SAA decisions dominate long-run returns and TAA decisions add small (and often negative) value on average. The reason: most investors, including professional ones, are bad at short-term market timing. The famous Brinson, Hood, and Beebower study (1986) found that policy decisions explained 93% of variance in pension portfolio returns, with active timing explaining only 1.7%.
+
+This is the empirical case for spending most analytical effort on the SAA decision and being modest about TAA. Some sophisticated investors do TAA well, but the average investor (institutional or retail) does not.
+
+::: {.misconception}
+**The Brinson finding is widely misinterpreted**
+
+The Brinson result — "asset allocation explains 93% of variance" — is one of the most-cited statistics in portfolio management. It is also one of the most-misunderstood.
+
+What Brinson actually showed is that asset allocation explains 93% of *variance over time* of a portfolio's returns. In other words, *when* the portfolio does well or badly is mostly determined by what the asset classes are doing, not by manager skill within those classes.
+
+What Brinson did NOT show is that 93% of the *level* of returns is determined by allocation. The allocation explains why your portfolio gained 12% in a good year vs. 5% in a bad year — but two managers using the same allocation can still differ by several percentage points based on their security selection. Both effects are real.
+
+The popular interpretation — "allocation matters, security selection doesn't" — is too strong. The correct interpretation is "allocation matters most for the time pattern of returns; security selection still matters for the level of returns within any allocation."
+:::
+
+## The 60/40 Framework
+
+The benchmark portfolio against which most others are compared is **60/40** — 60% equities and 40% fixed income. The framework has dominated US institutional and individual portfolios for decades, and there are good reasons for its durability:
+
+- **Diversification** between two large, distinct asset classes
+- **Negative correlation** historically: stocks and bonds have moved opposite each other in most environments, so when one zigs, the other zags
+- **Liquid markets** for both components, with low transaction costs
+- **Reasonable expected returns** for moderate risk tolerance — historically around 8-10% nominal returns with 10-12% volatility
+
+The mechanics in normal regimes are appealing. When equities crash (in a recession, say), bonds typically rally as the central bank cuts rates. The bond gains partially offset the equity losses, smoothing the portfolio's experience.
+
+::: {.practitioner-note}
+**60/40 historical performance**
+
+A US 60/40 portfolio (60% S&P 500, 40% Bloomberg US Aggregate Bond Index) historical statistics:
+
+- **1980-2024 annualized return**: roughly 9.5% nominal, 6% real
+- **Annualized volatility**: roughly 10%
+- **Stock-bond correlation**: roughly -0.2 over the full period (negative — they move opposite each other on average)
+- **Worst year**: 2008, around -22%
+- **Worst year before 2022**: 1974, around -15%
+
+The strategy worked beautifully through most of the 1990s, 2000s, and 2010s — earning equity-like returns with materially lower volatility because of the bond component's offset.
+
+Then 2022 happened: stocks fell roughly 18%, bonds fell roughly 13%. The 60/40 lost about 17% — its worst year since 2008 (and arguably worse, since 2008 had the worst single year but bonds were strongly positive that year, cushioning the equity hit).
+
+The reason 2022 was so bad: stocks and bonds moved *together*, both responding to the same shock (rapid Fed tightening to fight inflation). The diversification benefit that defines 60/40 disappeared. This is the failure mode the strategy is supposedly protected against.
+:::
+
+## Is 60/40 Dead?
+
+After 2022, the question "is 60/40 dead?" became a major topic in portfolio management. The strategy's worst year in decades coming on top of historically low forward-looking yields raised real questions about whether the framework still made sense.
+
+The case that 60/40 is fine:
+
+- 2022 was a regime-specific event — high inflation forcing aggressive rate hikes is rare
+- The 60/40 has had bad years before (1974, 2008) and recovered
+- 2023-2024 produced strong recoveries; the long-run track record remains intact
+
+The case that 60/40 needs revision:
+
+- Bond-stock correlations have been more variable than the long-run average suggests; in inflationary regimes, they tend to be positive (bonds and stocks both fall when rates rise)
+- The very low yields of the 2010s gave bonds little capacity to fall further before rate normalization, leaving them little room to provide downside protection in 2022
+- Modern alternatives (private equity, private credit, real assets) may offer better diversification than government bonds in certain regimes
+
+The honest answer is that 60/40 has a very long historical track record of working well most of the time, with rare but meaningful failures. Whether the post-2020 environment (higher inflation volatility, larger central bank balance sheets, structurally higher rates) changes those base rates is genuinely uncertain. Most institutional investors have responded by moderately reducing 60/40 exposure in favor of more diversified strategies — risk parity, alternatives-heavy allocations — but the 60/40 framework remains the benchmark against which others are measured.
+
+## The Endowment Model
+
+A radically different approach to asset allocation is the **endowment model**, pioneered by David Swensen at Yale and widely imitated. The model's key features:
+
+- **Heavy alternatives allocation** — often 40-60%, vs. 5-15% at typical pension funds
+- **Long-horizon framing** — capital is treated as effectively perpetual
+- **Heavy reliance on active management** in alternatives, where Swensen argued there were genuine opportunities for skill-based excess returns
+- **Acceptance of substantial illiquidity** — Yale at one point had 50%+ of its portfolio in illiquid investments
+
+The model produced extraordinary returns at Yale during the 1990s and 2000s — annualized returns above 12% for two decades. It was widely adopted by other large endowments and increasingly by other institutional investors.
+
+The critique of the endowment model is that much of Swensen's success depended on factors that are hard to replicate at scale:
+
+- **Manager access** — Yale could get into top-tier private equity and hedge funds at favorable terms because of its size, reputation, and relationships
+- **Patient capital** — Yale's permanent endowment structure allowed it to weather downturns without forced selling
+- **Specialized expertise** — Yale built one of the strongest investment offices in the world, with deep capabilities in alternative due diligence
+
+When other institutions copied the asset allocation without these underlying capabilities, results were typically much weaker. The 2008 financial crisis was particularly hard on imitators, who found their illiquid portfolios couldn't be marked to market or sold without significant losses.
+
+The takeaway: asset allocation doesn't exist independent of implementation capability. Yale's allocation worked for Yale because of the operational and analytical infrastructure underneath it. The same allocation at a less capable institution would have produced different (worse) results.
+
+## Rebalancing
+
+Once an SAA is set, the portfolio drifts away from it as different asset classes have different returns. After a year of strong equity returns, a 60/40 portfolio might find itself at 65/35 — the equity gains have raised that side's weight. **Rebalancing** is the process of trimming the appreciated assets and adding to the underperformed ones to bring the portfolio back to target.
+
+Rebalancing has two purposes:
+
+1. **Maintain the intended risk profile.** A portfolio that has drifted to 65/35 has more equity risk than the policy targets.
+2. **Capture mean reversion.** By definition, rebalancing sells winners and buys losers. To the extent that asset classes mean-revert over time, this can add returns.
+
+The mean-reversion argument is the more controversial one. Empirically, the rebalancing alpha is small — perhaps 50-100 basis points per year — and only realized over multi-year periods. In a momentum-driven market environment, rebalancing can be a drag on performance because trimming winners means missing further upside.
+
+Different rebalancing strategies trade off these effects:
+
+**Calendar rebalancing**: Rebalance to target on a fixed schedule (quarterly, annually). Simple but ignores how far the portfolio has drifted.
+
+**Threshold rebalancing**: Rebalance only when asset class weights drift outside specified bands (e.g., ±5% from target). Reduces unnecessary trading in stable markets.
+
+**Combination approaches**: Rebalance whenever drift exceeds a threshold, with an additional review at fixed dates. Most large institutional portfolios use some version of this.
+
+::: {.practitioner-note}
+**A rebalancing example**
+
+A 60/40 portfolio starts the year at $1M ($600K equity, $400K bonds).
+
+Equities return 25%; bonds return 5%. End-of-year values:
+- Equity: $750K
+- Bonds: $420K
+- Total: $1.17M
+- New weights: 64.1% equity, 35.9% bonds
+
+To rebalance back to 60/40, the portfolio sells $48K of equity and buys $48K of bonds (60% of $1.17M is $702K; current equity is $750K; difference is $48K).
+
+This sale is at the *end* of a strong equity year — meaning the portfolio is selling at recently-appreciated prices. Whether this is good or bad depends on what equities do next:
+
+- If equities continue rising, the rebalancing was a drag
+- If equities mean-revert, the rebalancing captured value
+- On long-run averages, the latter slightly dominates, hence the rebalancing alpha
+
+The practitioner question is usually whether the costs of rebalancing (transaction costs, taxes if in a taxable account) exceed the benefits. For a tax-deferred institutional portfolio, rebalancing is typically clear positive value. For a taxable individual account, the calculus is more complex.
+:::
+
+## Liability-Driven Investing
+
+For pension funds and insurance companies, asset allocation is shaped not just by risk-return preferences but by *specific liabilities* that the assets are meant to fund. A pension fund owes specific benefits at specific future dates; an insurance company has expected claims to pay. **Liability-Driven Investing (LDI)** structures the asset portfolio to match those obligations.
+
+The basic LDI insight: a pension liability is mathematically similar to a bond — a series of fixed payments at specified future dates. Its present value rises and falls with interest rates the same way a bond's does. To minimize the volatility of the *funding ratio* (assets/liabilities), the asset portfolio should have similar duration to the liability portfolio.
+
+This often means holding very long-duration bonds (30+ year), since pension liabilities have long average durations. It also typically means using interest rate derivatives (swaps, swaptions) to extend duration efficiently.
+
+The 2022 UK gilt crisis I covered in [the derivatives section](../../derivatives/06_hedging_applications/hedging_applications.qmd) was a vivid example of LDI gone wrong — when long-duration hedges produced sudden mark-to-market losses requiring forced selling. The strategy was correct in its goal (reducing funding-ratio volatility) but had inadequate liquidity buffers when interest rates moved violently. The episode prompted renewed attention to the liquidity implications of LDI strategies.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **Strategic allocation drives long-run outcomes.** The choice of asset class mix matters more than the choice of specific securities within each class. This is the most replicated finding in portfolio management.
+
+2. **Tactical allocation is hard.** Most investors who attempt to add value through short-term timing fail to do so on average. The case for TAA is real but narrow — it works for specific managers in specific environments, and it loses on average across the industry.
+
+3. **Rebalancing is process, not magic.** It maintains the intended risk profile and captures small amounts of mean-reversion alpha. The right rebalancing strategy depends on the portfolio's tax treatment and trading costs, not on any universal optimum.
+
+## My Take
+
+What surprised me most about working through asset allocation is how much of practical portfolio management is *not* about beating the market — it's about staying invested in a portfolio you can stick with through bad periods. The 60/40 portfolio's worst feature isn't its aggregate return; it's that investors panic and sell after bad years. The endowment model's worst feature isn't its high alternatives allocation; it's that imitators don't have the patience or expertise to maintain it through downturns.
+
+The discipline of allocating well, in this framing, is partly about expectations management. An investor who understands that their 60/40 will lose 15-20% in a bad year (rare but real) is far less likely to abandon it during one. An investor who expects 60/40 to never lose much is far more likely to sell at the bottom of a drawdown.
+
+This is the part of portfolio management where behavioral finance becomes most important — and where the textbook framework most clearly leaves things out. Mean-variance optimization assumes investors will hold whatever portfolio comes out of the math. Real investors don't. Building a portfolio someone can actually live with, through both calm and stress, is half the practical job. The next chapter on performance measurement is where the gap between theory and reality becomes most obvious.

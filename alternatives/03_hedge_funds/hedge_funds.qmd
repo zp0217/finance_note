@@ -1,0 +1,134 @@
+---
+title: "3. Hedge Funds"
+subtitle: "Strategy taxonomy: long/short, macro, event-driven, relative value"
+---
+
+## What Hedge Funds Actually Are
+
+Hedge funds are private investment vehicles that pursue active strategies in public markets, typically using leverage, short selling, and derivatives to express views that long-only mutual funds cannot. The category is enormous and heterogeneous — there are hedge funds running every imaginable strategy, from low-volatility statistical arbitrage to high-volatility macro speculation. What unifies them is structural rather than strategic: the LP/GP fund structure, the active management mandate, and the freedom from the leverage and short-selling constraints that bind public mutual funds.
+
+I'll work through the major strategy types after setting up two structural points that make hedge funds make sense as a category: their fee structure and what "hedge" actually means.
+
+## What "Hedge" Was Originally
+
+The term "hedge fund" comes from Alfred Winslow Jones in the late 1940s. His innovation was simple: rather than running a long-only stock portfolio, he held long positions in stocks he liked and short positions in stocks he didn't. The short positions partially "hedged" the long exposure to the broader market — meaning the fund's return depended more on his stock-picking skill (alpha) and less on whether the market went up or down (beta).
+
+This is the original meaning of "hedge fund," and it's worth keeping in mind because most modern hedge funds are no longer hedged in this sense. Many run unhedged long bets. Some run heavily short. Some take macro views with no particular underlying long-short structure. The label persists for historical reasons, but the strategies it covers have grown far beyond Jones's original concept.
+
+::: {.misconception}
+**Hedge funds are not "hedged"**
+
+A common framing of hedge funds is that they reduce risk through hedging. The empirical record does not support this as a generalization.
+
+The average hedge fund has had a market beta of around 0.4-0.5 historically — meaningfully lower than long-only equity (which is by definition 1.0) but far from the zero beta the name might suggest. Many hedge funds in popular categories (long-biased equity, macro, distressed credit) have had betas above 0.5.
+
+The case for hedge funds is not that they are hedged in the literal sense. It is that they have *more flexible* exposure — they can be long, short, or net flat depending on the manager's view, and they can use instruments not available to traditional managers. Whether that flexibility translates into better risk-adjusted returns is the empirical question, and the answer turns out to be heterogeneous across the strategy taxonomy.
+:::
+
+## Long/Short Equity
+
+The descendant of Jones's original strategy. The manager runs a portfolio of long equity positions (stocks they think will go up) and short equity positions (stocks they think will go down), with the net exposure varying by strategy.
+
+**Sub-types:**
+- **Net long bias**: 130/30 or 150/50 — positions that are 130% long and 30% short, leaving net 100% market exposure. The short side is meant to enhance alpha, not reduce beta.
+- **Market neutral**: $1 short for every $1 long, net beta near zero. Returns come almost entirely from stock selection.
+- **Net short bias**: rare; typically opportunistic during bear markets.
+
+::: {.practitioner-note}
+**A market-neutral example**
+
+A long/short manager runs $100M long across 30 stocks and $100M short across 30 stocks. Total gross exposure: $200M. Net exposure: $0. Cash invested: $100M (the rest is supported by margin).
+
+In a year when the broad market falls 10%, the long book might fall 6% (better-than-market longs) and the short book might fall 14% (worse-than-market shorts). Long P&L: -$6M. Short P&L: +$14M. Net: +$8M, or 8% on $100M of invested capital.
+
+The same manager in a year when the market rises 15% might see the long book up 18% (+$18M) and the short book up 10% (-$10M, since they are short). Net: +$8M.
+
+In both cases, the manager generated 8% returns from stock selection alone, regardless of market direction. This is what market-neutral strategies are trying to deliver — and it is much harder than it looks. The dispersion between top-quartile and bottom-quartile market-neutral managers is large, with many funds delivering negative alpha after fees.
+:::
+
+## Macro Strategies
+
+Macro funds make directional bets on global economic variables: interest rates, currencies, commodities, equity indices. The instruments are typically futures, swaps, and options rather than individual securities, allowing the manager to express large, leveraged positions without dedicated capital tied up in cash equities.
+
+**Discretionary macro**: A small number of senior portfolio managers make decisions based on their reading of macroeconomic conditions. The classic exemplars — George Soros's funds, Paul Tudor Jones, Stanley Druckenmiller — are largely discretionary. Position sizing is based on conviction, often with a few large positions dominating P&L.
+
+**Systematic macro / CTA**: Trend-following and other quantitative strategies executed across many futures markets, with positions determined by algorithms rather than discretion. The largest CTAs (commodity trading advisors) — Man AHL, Winton, Aspect — run highly diversified, automated trend-following programs.
+
+The classic macro trade — Soros breaking the pound in 1992 — is still the cleanest illustration of what these funds do. Soros identified that the British government's commitment to maintain the pound's value in the European Exchange Rate Mechanism was unsustainable given the underlying interest rate differentials. He took a massive short position in sterling, profited when the government abandoned the peg, and reportedly made $1 billion in a few days.
+
+That trade is also illustrative of what makes macro hard. The opportunity required identifying a structural macroeconomic problem (UK interest rate misalignment), understanding the policy response (the Bank of England's unwillingness to defend at any cost), and sizing the position large enough to matter. Most aspiring macro traders fail at one of these three steps. Macro trading rewards being right about big things and is unforgiving of being wrong.
+
+## Event-Driven Strategies
+
+Event-driven strategies invest in companies undergoing specific corporate events — mergers, spinoffs, bankruptcies, restructurings, activist campaigns. The thesis depends on the outcome of the specific event rather than on broader market conditions.
+
+**Merger arbitrage** is the canonical sub-strategy. When Company A announces an acquisition of Company B at $50 per share, B's stock typically trades at a small discount to $50 — say, $48 — reflecting the risk that the deal might not close. A merger arbitrageur buys B's stock at $48, expecting to make $2 if the deal closes (and to lose more if it breaks). The "spread" — the gap between the deal price and the market price — is the merger arbitrageur's profit if the deal closes successfully.
+
+::: {.practitioner-note}
+**Merger arbitrage P&L example**
+
+A $50 per-share acquisition is announced. B trades at $48 immediately. Expected closing date: 6 months. The arb manager buys 100,000 shares at $48 = $4.8M.
+
+**Scenario A — deal closes at $50**: Profit = $200K, or about 4.2% over 6 months (8.4% annualized).
+**Scenario B — deal breaks; B falls back to its pre-announcement price of $35**: Loss = $1.3M, or about 27% loss.
+
+The asymmetry is large: small upside if the deal goes through, big downside if it breaks. The strategy works only because the *probability-weighted* outcome is positive — most deals do close — but it is structurally short volatility. A single high-profile broken deal can wipe out a year's worth of accumulated spreads.
+
+This is a recurring pattern in event-driven strategies: positive expected return, asymmetric distribution of outcomes, sensitivity to tail events. They are not "low risk" simply because their daily volatility is low.
+:::
+
+**Distressed and bankruptcy investing** is the other major sub-strategy. The fund buys debt or equity claims on companies in or near bankruptcy at deep discounts and seeks to profit from the restructuring outcome. This is one of the highest-return-but-highest-skill segments of hedge funds — the dispersion in returns between top managers and average ones is enormous.
+
+## Relative Value Strategies
+
+Relative value strategies seek to exploit pricing discrepancies between related securities, typically using leverage to amplify what would otherwise be small returns. The defining characteristic is that the strategy is *spread-based* — the manager is long one thing and short another, betting on the convergence of their relative prices, not on absolute market direction.
+
+**Fixed income arbitrage**: trading mispricings in the bond market — between cash bonds and futures, between similar bonds with different liquidity, across the yield curve. Long-Term Capital Management was the canonical example, until it wasn't.
+
+**Convertible arbitrage**: long a convertible bond, short the underlying equity. The strategy isolates the value of the embedded conversion option, which often trades at a discount to its fair value because most convertible-bond buyers are not sophisticated option traders.
+
+**Statistical arbitrage**: high-frequency, computer-driven trading of large baskets of correlated securities. Renaissance Technologies' Medallion Fund is the most famous (and most successful) implementation. Returns of 30%+ annualized over decades, but the strategy is closed to outside investors.
+
+The cautionary case in relative-value is **Long-Term Capital Management** (LTCM). The fund employed Nobel laureates and used massive leverage (around 25:1 at the peak) to extract small spreads from bond markets. Its strategies worked beautifully for years and then failed catastrophically in 1998 when the Russian default caused a flight from risk that simultaneously moved every spread in the wrong direction. The Federal Reserve had to organize a private-sector bailout to prevent a broader market crisis.
+
+The LTCM lesson is the structural lesson of relative value: the strategies tend to be levered short-volatility positions whose left-tail behavior is much worse than backtests suggest. The failure mode is correlated across strategies and across time, which means relative-value diversification within a single fund offers less protection than it appears.
+
+## Hedge Fund Fees and Net Performance
+
+The standard hedge fund fee structure is **2-and-20** — same as private equity. A 2% annual management fee on assets under management plus a 20% share of profits above a "high water mark" (the highest NAV the fund has previously hit, which prevents the manager from charging performance fees on recovery from prior losses).
+
+Aggregate hedge fund returns net of fees, over the long run, have been disappointing. The HFRI Composite Index — a broad benchmark of hedge fund performance — has roughly matched a 60/40 stock/bond portfolio over the past 25 years, with similar volatility. After accounting for the fees, the average hedge fund has not delivered alpha to its investors.
+
+The dispersion within the category is, however, enormous. Top-quartile hedge funds have substantially outperformed public markets net of fees. Bottom-quartile funds have substantially underperformed. The asset class is much more about manager selection than about asset-class allocation.
+
+::: {.misconception}
+**The "hedge fund index" overstates aggregate returns**
+
+Several biases inflate reported hedge fund index returns:
+
+- **Survivorship bias**: failed funds drop out of indexes; their negative returns disappear from the historical record.
+- **Backfill bias**: when a fund first reports to a database, it usually backfills its prior returns — and funds that had bad early returns rarely choose to report.
+- **Self-selection**: funds with bad performance often stop reporting; funds with good performance keep reporting.
+
+Academic estimates of these biases combined suggest the *true* hedge fund return is 2-4 percentage points lower than reported indexes show. The aggregate case for the asset class becomes even weaker once these adjustments are made.
+
+This is one of the most replicated findings in hedge fund research. It is also one of the most ignored when hedge fund returns are quoted to retail investors.
+:::
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **The strategy taxonomy matters more than the label.** "Hedge fund" tells you almost nothing — the strategies range from market-neutral statistical arbitrage to high-conviction discretionary macro, with vastly different risk and return profiles. Evaluating a hedge fund means evaluating its specific strategy, not the category.
+
+2. **Aggregate hedge fund returns are not impressive net of fees.** The case for the category, in aggregate, is weak. The case for *specific top-quartile managers* is much stronger. Manager selection is the entire game.
+
+3. **Most hedge fund strategies are structurally short volatility.** Merger arb, relative value, distressed debt, even market-neutral equity — they tend to earn small steady returns punctuated by occasional large losses. Understanding this changes how I think about the role hedge funds play in a portfolio: not as diversifiers, but as alternative volatility positions.
+
+## My Take
+
+What surprised me most about hedge funds, working through the curriculum, is how much of what is labeled "hedge fund" is just leveraged active management with a different fee structure. Strip away the name and the lockup, and many strategies look like things public-equity managers could do but choose not to — long-short, factor-based, event-driven. The "hedge fund" wrapper changes the fees, the leverage capacity, and the regulatory environment. It does not, by itself, change the underlying investment thesis.
+
+This makes me skeptical of the case for hedge funds as a *general* asset class allocation in a portfolio. A 10% allocation to "hedge funds" without specifying which strategies and which managers is essentially an allocation to the average hedge fund, which has historically not delivered alpha. The case becomes much stronger when narrowed: a 10% allocation to top-quartile macro managers, or top-quartile event-driven managers, with concentrated bets on specific manager skill, can be defensible.
+
+The honest framing, I think, is that hedge funds are a way of *accessing specific manager skills* — and the asset class quality depends entirely on whether the investor can identify which managers actually have skill. That is a much harder question than "should I allocate to hedge funds?", and most institutional investors who allocate to hedge funds are answering the easier question rather than the harder one.

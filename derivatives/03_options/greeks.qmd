@@ -1,0 +1,163 @@
+---
+title: "The Greeks"
+subtitle: "Delta, Gamma, Vega, Theta, Rho — what each one measures and why it matters"
+---
+
+## Why the Greeks Are What Traders Actually Watch
+
+The pricing model gives me one number — the option's theoretical value — under one set of inputs. But the inputs change all the time. The stock moves. Volatility shifts. Time passes. Rates adjust. What I really want to know, as someone holding the option, is: *if any of these inputs change, how does my position move?*
+
+The Greeks are the answers to those questions. Each Greek is a partial derivative of the option price with respect to one input. Together, they give a complete first-order picture of how an option's value will respond to changes in the world. Most of what professional options traders do, day to day, is manage Greek exposures — not bet on direction.
+
+This is the chapter where options stop feeling like bets and start feeling like risk objects.
+
+## Delta — Sensitivity to the Underlying
+
+**Delta** ($\Delta$) is the change in option price for a small change in the underlying price.
+
+$$
+\Delta = \frac{\partial C}{\partial S}
+$$
+
+For a long call, delta is between 0 and 1. Deep ITM calls have delta near 1 (they move almost dollar-for-dollar with the stock). Deep OTM calls have delta near 0 (they barely move). ATM calls have delta around 0.5.
+
+For a long put, delta is between $-1$ and $0$. Deep ITM puts have delta near $-1$ (they move opposite to the stock, dollar-for-dollar). Deep OTM puts have delta near 0.
+
+::: {.practitioner-note}
+**A numerical example**
+
+A call with delta $0.6$ trades at $\$5$. The stock rises by $\$1$. Approximate new option price:
+
+$$
+C_{\text{new}} \approx 5 + 0.6 \times 1 = \$5.60
+$$
+
+If I owned 100 of these calls (one standard contract = 100 shares), my P&L on a $\$1$ move is roughly $0.6 \times 100 = \$60$.
+:::
+
+Delta has a second interpretation that I find equally important: it is the **hedge ratio**. The replicating portfolio I built in the [pricing models](./pricing_models.qmd) chapter held exactly $\Delta$ shares to hedge each call. That is not coincidence — it is the same number, derived two ways. Owning one call has the same first-order exposure as owning $\Delta$ shares, so to be **delta-neutral** I would short $\Delta$ shares for every long call.
+
+Delta is also approximately the risk-neutral probability of the option finishing in-the-money. A call with delta 0.30 is roughly a 30% chance of expiring ITM. This isn't exact — there's a small adjustment — but it's a useful rule of thumb for thinking about deep OTM options.
+
+## Gamma — Sensitivity of Delta
+
+**Gamma** ($\Gamma$) is the rate at which delta changes when the underlying moves.
+
+$$
+\Gamma = \frac{\partial \Delta}{\partial S} = \frac{\partial^2 C}{\partial S^2}
+$$
+
+Gamma is what convexity *is*. It is the curvature of the option price with respect to the underlying. A delta-neutral position can still make or lose money on a large move because gamma will cause the delta to change as the stock moves — and the position's hedge will be wrong by the time the move is over.
+
+Gamma is largest for ATM options and shrinks for deep ITM or deep OTM. It also grows as expiration approaches (a near-expiry ATM option has very large gamma — small moves in the underlying can flip it from OTM to ITM and back).
+
+::: {.practitioner-note}
+**Why long options is "long gamma"**
+
+Suppose I own a delta-neutral straddle (long call + long put, both at strike $\$100$, with stock at $\$100$). My delta is roughly zero — call delta around $+0.5$, put delta around $-0.5$, net zero.
+
+The stock moves to $\$105$. The call's delta rises to maybe $0.7$; the put's delta to maybe $-0.3$. My net delta is now $+0.4$. I am suddenly long the stock without having bought any.
+
+The stock moves to $\$95$. Now the call's delta is maybe $0.3$, the put's $-0.7$. My net delta is $-0.4$. I am suddenly short.
+
+Either way, I have automatically positioned for the move *after* it happens. That auto-positioning is what gamma buys me — and it is why long-gamma positions profit from realized volatility regardless of direction.
+:::
+
+## Vega — Sensitivity to Volatility
+
+**Vega** ($\nu$) is the change in option price for a 1-percentage-point change in implied volatility.
+
+$$
+\nu = \frac{\partial C}{\partial \sigma}
+$$
+
+Vega is always positive for long options (both calls and puts). Higher volatility means more uncertainty about where the underlying will end up, and more uncertainty is worth more to an option holder, who only participates in favorable moves.
+
+Vega is largest for ATM options and grows with time to expiration. A long-dated ATM option is essentially a pure volatility bet — its value is dominated by vega.
+
+::: {.practitioner-note}
+**A numerical example**
+
+An ATM call has vega = 0.40. Implied volatility rises from 20% to 22% (a 2-point increase). Approximate change in option value:
+
+$$
+\Delta C \approx 0.40 \times 2 = \$0.80
+$$
+
+The option gains $\$0.80$ purely from the volatility input changing — even if the stock did not move at all.
+:::
+
+Vega is the Greek I think changes most peoples' intuition about what options actually do. A trader buying calls "because they think the stock will go up" is also implicitly buying volatility. If the stock rises slowly, the trader can be right on direction and still lose money because vega fell. Distinguishing direction bets from volatility bets is a central skill in options trading.
+
+## Theta — Sensitivity to Time
+
+**Theta** ($\Theta$) is the change in option price as one day passes, holding everything else constant.
+
+$$
+\Theta = \frac{\partial C}{\partial t}
+$$
+
+Theta is almost always negative for long options. The passage of time reduces the time value remaining, so options decay. Theta accelerates as expiration approaches — an ATM option with a week left loses value faster per day than the same option with a year left.
+
+Theta is the cost of holding a long-options position. If I am long an ATM call and the stock doesn't move, I lose money every day. Vega and gamma have to earn enough to overcome theta — that is the basic trade-off in long-option strategies.
+
+::: {.practitioner-note}
+**A numerical example**
+
+A 30-day ATM call worth $\$3$ has theta = $-0.05$. If the stock doesn't move, in one day the option will be worth approximately $\$3 - 0.05 = \$2.95$. In a week, around $\$2.65$.
+:::
+
+For short-options positions, the signs flip. A short call has positive theta — the position gains value as time passes, all else equal. This is why selling options is sometimes called "collecting theta." But the risk is that the underlying moves enough to overwhelm the daily theta gains. Short options carry negative gamma, which is the problem.
+
+## Rho — Sensitivity to Interest Rates
+
+**Rho** ($\rho$) is the change in option price for a 1-percentage-point change in the risk-free rate.
+
+$$
+\rho = \frac{\partial C}{\partial r}
+$$
+
+For calls, rho is positive — higher rates make calls more valuable (because the present value of the strike payment is lower). For puts, rho is negative.
+
+Rho is the smallest of the major Greeks for short-dated options, and traders usually ignore it. For long-dated options (LEAPS, multi-year structured products), rho can matter, especially when central banks are actively moving rates.
+
+## Putting Them Together
+
+A real options position has all five Greeks simultaneously, and managing the position means watching all of them. Here is a stylized table showing the signs for common positions:
+
+| Position | Delta | Gamma | Vega | Theta | Rho |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| Long call | + | + | + | − | + |
+| Short call | − | − | − | + | − |
+| Long put | − | + | + | − | − |
+| Short put | + | − | − | + | + |
+| Long straddle (ATM) | ≈ 0 | + | + | − | ≈ 0 |
+| Short straddle (ATM) | ≈ 0 | − | − | + | ≈ 0 |
+
+The straddles in particular are useful as instances. A long straddle is delta-neutral but long gamma, long vega, short theta. It profits if either (a) the stock moves a lot or (b) implied volatility rises. It loses if the stock sits still and theta bleeds the position.
+
+A short straddle is the mirror image — it profits from the stock sitting still, loses if the stock moves a lot or volatility rises. The risk profile is far more dangerous because gamma and vega can blow up the position much faster than theta can cover it. This is why selling options has a reputation as "picking up nickels in front of a steamroller."
+
+## Greek Hedging in Practice
+
+Professional options books almost always run **delta-neutral** by default. Every change in the underlying triggers a small rebalancing of the share hedge to bring delta back to zero.
+
+What's left over after delta hedging is exposure to gamma, vega, and theta. A long-options book is long gamma and long vega and short theta. The book makes money if realized volatility (gamma's reward) plus implied volatility changes (vega's reward) exceed the daily theta cost. The book loses if the underlying just sits still — gamma earns nothing, vega earns nothing, theta drains.
+
+This is the daily P&L decomposition that options market makers actually live by. It is also why options markets feel so different from stock markets: they are markets in second-derivative quantities, not first-derivative ones.
+
+## What I Took Away From This Chapter
+
+Three things, in order of importance:
+
+1. **The Greeks turn options into manageable risk objects.** Without them, options feel like all-or-nothing bets. With them, they are continuous exposures that can be hedged, scaled, and decomposed.
+
+2. **Long options is long gamma, long vega, short theta.** This decomposition explains almost every long-option strategy's profile. If I am holding a long call and the stock isn't moving, I am paying theta every day in exchange for gamma I am not realizing. Whether that's a good trade depends on the volatility I am buying versus the volatility that actually shows up.
+
+3. **Delta-neutral is the default professional posture.** Most options trading is not betting on direction. It is taking a view on volatility (vega) and on the path the underlying takes (gamma) while staying neutral on level. Understanding this is the difference between thinking like a retail trader and thinking like a market maker.
+
+## My Take
+
+The Greeks were the moment options "clicked" for me. Before this chapter, options felt like a strange asset class with bizarre payoffs. After it, they felt like ordinary financial instruments — just multidimensional ones, where instead of a single price-direction exposure I get five exposures at once. That five-dimensionality is what makes options interesting. It is also what makes them dangerous, because most retail traders look at the price (one dimension) and do not realize they have inadvertently taken on the other four.
+
+If I had to pick one Greek to watch: gamma. Delta is well-known enough that anyone who's read a single options article has heard of it. Theta is easy. Vega gets attention. But gamma — the curvature of the position — is the Greek that distinguishes traders who survive from those who blow up. Negative gamma positions look fine until they don't, and then the loss is sudden and large. Positive gamma is the opposite: small bleeding for a long time, then occasional large gains. The asymmetry runs in opposite directions for the two sides of the same option, and almost all of options risk-management is about staying on the side where the asymmetry helps.

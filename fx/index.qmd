@@ -1,0 +1,47 @@
+---
+title: "FX"
+subtitle: "The currency market — the largest and most liquid market in the world"
+---
+
+::: {.page-meta}
+Section 06 · Complete
+:::
+
+## Why I Worked on This Subject
+
+::: {.section-overview}
+FX was the subject I expected to be the most concrete and turned out to be the most counterintuitive. Currencies are not assets in the way stocks or bonds are — they don't pay coupons, they don't generate cash flows, and the "fundamental value" of a currency is not something that can be calculated from a company's books or a country's balance sheet. And yet exchange rates move every day, traded in volumes that dwarf every other financial market combined: roughly $7.5 trillion in daily turnover, against maybe $300 billion in daily global stock trading.
+
+What I came to understand is that FX is the market that connects every other market. A bond yield in dollars is not comparable to a bond yield in yen without an exchange rate. An equity portfolio of foreign stocks carries currency risk whether the manager hedges it or not. A central bank's monetary policy decisions show up in FX before they show up almost anywhere else. Once I started reading FX as the *meeting point* of the other markets — rather than as a market in its own right — the moves started to make more sense.
+:::
+
+## The Core Idea
+
+::: {.big-question}
+An exchange rate is a relative price. There is no absolute level — only the ratio.
+:::
+
+EUR/USD = 1.10 means it takes 1.10 dollars to buy one euro. This sounds obvious, but it has a consequence I had to spend time with: every FX trade is simultaneously a long position in one currency and a short position in another. There is no such thing as "buying euros" without "selling dollars." The asymmetric way most people talk about it — "the dollar got stronger today" — hides the fact that strength is always against something else.
+
+This relativity is also why FX is harder to forecast than other markets. Equity analysts can ask whether a company is over- or undervalued. Bond analysts can ask whether yields are too high or too low for the credit risk. FX analysts have to ask whether one country's prospects are better than another's, in a particular dimension that affects currency demand, over a particular horizon. The framework is intrinsically comparative.
+
+## How This Section Is Organized
+
+I worked through FX in the order that made the topic build on itself: mechanics first, then theory, then the practical applications.
+
+::: {.page-map}
+#### Pages in this section
+
+1. [**FX Basics**](./01_fx_basics/fx_basics.qmd) — Spot and forward quotes, the conventions, market structure, and the major participants
+2. [**Parity Conditions**](./02_parity_conditions/parity_conditions.qmd) — Interest rate parity, purchasing power parity, the Fisher effect, and what each one is really claiming
+3. [**Exchange Rate Determination**](./03_exchange_rate_determination/exchange_rate_determination.qmd) — What actually moves currencies in the short, medium, and long run
+4. [**Carry and Hedging**](./04_carry_and_hedging/carry_and_hedging.qmd) — The carry trade, FX hedging strategies, and the trade-offs each one makes
+5. [**Central Bank Intervention**](./05_central_bank_intervention/central_bank_intervention.qmd) — How and why central banks intervene, and what the historical record says about whether it works
+6. [**Market View**](./06_market_view/market_view.qmd) — My ongoing analysis of FX markets
+:::
+
+## Where to Start
+
+Front to back. Parity conditions don't make sense without the basic mechanics, exchange-rate determination doesn't make sense without parity, and carry trades don't make sense without exchange-rate determination. Each section builds on the previous one.
+
+If you only have time for one section, [Parity Conditions](./02_parity_conditions/parity_conditions.qmd) is the one I would point to. It is the chapter where the no-arbitrage logic from [derivatives](../derivatives/01_foundations/foundations.qmd) reappears in a different setting, and where the most useful intuitions about why currencies move come from.

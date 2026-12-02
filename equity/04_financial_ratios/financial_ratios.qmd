@@ -1,0 +1,49 @@
+---
+title: "4. Financial Ratios"
+subtitle: "Profitability, valuation multiples, liquidity, solvency, and efficiency"
+---
+
+## Why Ratios
+
+Financial ratios are how analysts compress a financial statement into something comparable. A standalone number — net income, total debt, cash from operations — tells you almost nothing without context. The same number expressed as a ratio (margin, leverage, turnover) tells you how a company stacks up against its own history, its peers, and the market.
+
+But ratios are also where most superficial analysis lives. A P/E of 12 is not "cheap" in isolation, and a current ratio of 2 is not "safe" in isolation. The point of this section is to take each ratio seriously: what it actually measures, why it can move, and where it misleads.
+
+## How I Read Each Ratio
+
+For each ratio in this section, I work through four questions:
+
+1. **What** — the formula
+2. **Why it matters** — what the ratio is actually measuring
+3. **How it moves** — what changes in the underlying business will move it
+4. **Pitfalls** — accounting choices that distort it, industry differences, common misreadings
+
+This structure forces a discipline: rather than just memorizing rules ("a current ratio above 1 is good"), I want to understand what each ratio is computing, what assumption it presupposes, and when that assumption breaks down.
+
+## What This Section Covers
+
+::: {.page-map}
+#### Pages in this section
+
+1. [**Profitability Ratios**](./profitability.qmd) — ROE, ROA, ROIC, and margin analysis
+2. [**Valuation Multiples**](./valuation_multiples.qmd) — P/E, P/B, EV/EBITDA, PEG, and dividend yield
+3. [**Liquidity and Solvency Ratios**](./liquidity_solvency.qmd) — Current ratio, quick ratio, debt/equity, and interest coverage
+4. [**Efficiency Ratios**](./efficiency.qmd) — Asset turnover, inventory days, and the working capital cycle
+:::
+
+## How These Connect
+
+The four categories of ratios — profitability, valuation, liquidity/solvency, and efficiency — answer different questions about the same business:
+
+- **Profitability** asks: how good is the business at generating returns from its operations and capital?
+- **Valuation** asks: is the price the market is charging reasonable given the business's economics?
+- **Liquidity and solvency** ask: can the business meet its obligations and survive stress?
+- **Efficiency** asks: how well does the business deploy its assets to produce sales and profits?
+
+A complete equity analysis touches all four. A profitable company with poor liquidity can fail despite strong earnings. A cheap stock with deteriorating efficiency may be cheap for a reason. A high-growth company with no current profits may still be valuable if the market for its product develops as expected.
+
+## Where to Start
+
+Front to back. Profitability is the most fundamental — it tells you whether the business is creating value. Valuation multiples come second because they connect profitability to price. Liquidity and solvency come third because they answer the survival question. Efficiency comes fourth because it explains *why* profitability is what it is.
+
+If you only have time for one page, [Profitability](./profitability.qmd) is the one I would point to. ROIC and operating margin tell you more about a business's quality than almost any other set of ratios combined.

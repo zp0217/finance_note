@@ -1,0 +1,73 @@
+---
+title: ""
+pagetitle: "Notes on Finance"
+toc: false
+---
+
+::: {.hero}
+
+::: {.tag}
+A self-study journal · 2024–
+:::
+
+# Notes on Finance
+
+::: {.subtitle}
+Reading the markets from the outside, in writing.
+:::
+
+:::
+
+::: {.lede}
+I do not have a finance background. My training is in another field, and most of what I know about markets I learned by reading on my own. At some point, reading became insufficient — I kept finishing articles or chapters and realizing I had not really understood them. So I started writing.
+:::
+
+This site is the result. It is my running synthesis of the subjects I think matter most for understanding how investment markets actually work, written in the first person, as I work through them. Each section is a subject. Some are complete, some are in progress, and some are still planned. I am putting it online publicly because I think the process of self-teaching a technical subject is itself worth showing — and because writing for an actual reader, even an imagined one, forces a degree of clarity that writing for myself does not.
+
+## What I Am Studying
+
+I am working through six subjects — the ones I think are most central to understanding how investment markets actually work. Each subject below has its own section.
+
+::: {.topic-grid}
+
+<a class="topic-card" href="fixed_income/index.qmd">
+<span class="num">01 · COMPLETE</span>
+<h3>Fixed Income</h3>
+<p>Bonds, yields, duration, and the discount rates that anchor every other valuation in finance.</p>
+</a>
+
+<a class="topic-card" href="equity/index.qmd">
+<span class="num">02 · COMPLETE</span>
+<h3>Equity</h3>
+<p>How shares are issued, valued, and analyzed — including the financial ratios that frame the conversation.</p>
+</a>
+
+<a class="topic-card" href="derivatives/index.qmd">
+<span class="num">03 · COMPLETE</span>
+<h3>Derivatives</h3>
+<p>Forwards, futures, swaps, and options. The instruments that let market participants reshape risk.</p>
+</a>
+
+<a class="topic-card" href="alternatives/index.qmd">
+<span class="num">04 · COMPLETE</span>
+<h3>Alternatives</h3>
+<p>Hedge funds, private equity, real assets, and the institutional shift away from public markets.</p>
+</a>
+
+<a class="topic-card" href="portfolio_management/index.qmd">
+<span class="num">05 · COMPLETE</span>
+<h3>Portfolio Management</h3>
+<p>How instruments combine into portfolios — risk, performance, factor investing, and technical analysis.</p>
+</a>
+
+<a class="topic-card" href="fx/index.qmd">
+<span class="num">06 · COMPLETE</span>
+<h3>FX</h3>
+<p>The currency market — the largest and most liquid market in the world, and the connective tissue of the others.</p>
+</a>
+
+:::
+
+## How to Read This Site
+
+Front to back is fine, but each subject is self-contained. If you are visiting because you are evaluating my work for a role, the [About](about.qmd) page is the right next stop.

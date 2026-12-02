@@ -1,0 +1,46 @@
+---
+title: "Fixed Income"
+subtitle: "Bonds, yields, and the structures that make modern credit markets work"
+---
+
+::: {.page-meta}
+Section 01 · Complete
+:::
+
+## Why I Worked on This Subject
+
+::: {.section-overview}
+Of the subjects I am working through, I started with fixed income on purpose. The bond market is the largest asset class in the world — roughly $130 trillion globally, against around $100 trillion in equities — and the prices and yields it produces (interest rates, credit spreads, term premiums) set the discount rates that everything else in finance is valued against. If I want to understand equity valuation, I need to understand discount rates. If I want to understand derivatives, I need to understand the underlying instruments they reference. Fixed income sits underneath both.
+
+The other reason I started here is that fixed income is, in some ways, the most mathematically *complete* part of the curriculum. Bond prices, yields, durations, and convexities all derive from a small number of cash-flow and discount-rate ideas. Once those ideas are in place, the rest of the chapter is variations on the same themes — applied to plain bonds, then to credit-risky bonds, then to bonds with embedded options, then to securitized products built out of bonds. The progression is unusually clean.
+:::
+
+## The Core Idea
+
+::: {.big-question}
+What is this stream of future payments worth, and what could go wrong with it?
+:::
+
+Almost every fixed income question reduces to some version of this. Pricing a bond means answering "what is this stream worth?" given current discount rates. Measuring duration means asking "how does the value change when discount rates move?" Analyzing credit means asking "what could go wrong with the payments themselves?" Studying yield curves means asking "how do discount rates differ across horizons?" The framework is unusually unified once you see it from this angle.
+
+## How This Section Is Organized
+
+I worked through fixed income from the inside out — from the simplest single bond to the most engineered structured products — with each section building on the one before.
+
+::: {.page-map}
+#### Pages in this section
+
+1. [**What a Bond Actually Is**](./01_what_is_a_bond/what_is_a_bond.qmd) — The contract underneath the jargon: par, coupon, maturity, and why bonds are not stocks
+2. [**How Bonds Are Priced**](./02_pricing/pricing.qmd) — Present value, the inverse price-yield relationship, accrued interest, and the price-yield curve
+3. [**Yields and the Curve**](./03_yields_and_curves/yields_and_curves.qmd) — YTM, spreads, the spot/par/forward curves, and curve shapes
+4. [**The Risks I Take**](./04_risk/risk.qmd) — Interest rate risk, duration, convexity, and credit risk
+5. [**How the Market Actually Works**](./05_market_structure/market_structure.qmd) — Issuance, primary vs. secondary markets, repo, and who buys what
+6. [**Beyond the Plain Bond**](./06_beyond_plain_bonds/beyond_plain_bonds.qmd) — Securitization, MBS, ABS, CDOs, and what 2008 was about
+7. [**Market View**](./07_market_view/market_view.qmd) — My ongoing analysis of fixed income markets
+:::
+
+## Where to Start
+
+Front to back. The mathematics in chapters 2-4 builds strictly — pricing is the foundation, yields are pricing seen from a different angle, duration is the first derivative of the pricing function. Trying to understand duration without first understanding pricing makes the whole thing read like memorization.
+
+If you only have time for one section, [Yields and the Curve](./03_yields_and_curves/yields_and_curves.qmd) is the one I would point to. The yield curve is the single most-watched chart in finance, and understanding what it actually represents — and what it doesn't — is the foundation for almost every macro view that gets discussed in markets.

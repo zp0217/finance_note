@@ -1,0 +1,190 @@
+---
+title: "Efficiency Ratios"
+subtitle: "Asset turnover, inventory days, and the working capital cycle"
+---
+
+## What Efficiency Ratios Measure
+
+Efficiency ratios — also called **activity ratios** — measure how well a company uses its assets and operations to generate revenue and profit. Where profitability ratios tell you *whether* the business is profitable and valuation ratios tell you whether the price is reasonable, efficiency ratios tell you *how* the business operates: how quickly it turns over inventory, how fast it collects receivables, how efficiently it deploys assets to produce sales.
+
+Efficiency analysis is particularly useful for two purposes:
+
+1. **Comparing operations within an industry**, where two companies can have similar profit margins but very different capital efficiency
+2. **Identifying deteriorating business conditions early**, often before they show up in margins or earnings
+
+This page walks through the major efficiency ratios and how to interpret changes in them as signals about underlying business conditions.
+
+## Asset Turnover
+
+The broadest efficiency ratio:
+
+$$\text{Asset Turnover} = \frac{\text{Revenue}}{\text{Total Assets}}$$
+
+Measures dollars of revenue generated per dollar of assets. A company with $10B revenue and $5B assets has asset turnover of 2.0 — generating $2 of revenue for every $1 of assets.
+
+The DuPont decomposition (covered in the [profitability page](./profitability.qmd)) showed that ROE = Net Margin × Asset Turnover × Leverage. Different business models achieve ROE through different paths: high-margin/low-turnover businesses (like software) versus low-margin/high-turnover businesses (like grocery retail).
+
+::: {.practitioner-note}
+**Asset turnover comparison**
+
+Three businesses, all with $10B revenue:
+
+| Company | Industry | Revenue | Total Assets | Asset Turnover |
+|:---|:---:|:---:|:---:|:---:|
+| Walmart | Grocery Retail | $10B | $5B | 2.0× |
+| Coca-Cola | Beverage | $10B | $20B | 0.5× |
+| AT&T | Telecom | $10B | $50B | 0.2× |
+
+Walmart turns over its assets twice per year — selling $2 of merchandise for every $1 of assets it operates. Coca-Cola turns over assets every two years (deeply branded, but with substantial bottling and distribution infrastructure). AT&T turns over assets every five years (massive long-lived telecom infrastructure).
+
+Higher asset turnover isn't necessarily better — it depends on industry. Walmart's high turnover reflects an industry where margins are thin and volume matters; AT&T's low turnover reflects an industry where infrastructure investments produce decades of revenue. Both are appropriate for their respective industries.
+
+What matters is *change* in asset turnover. If Walmart's asset turnover declined from 2.0× to 1.5× over several years, that would indicate either rising inventory (unsold goods accumulating) or falling sales relative to existing infrastructure. Either signals a problem.
+:::
+
+## Inventory Turnover
+
+For businesses with significant inventory:
+
+$$\text{Inventory Turnover} = \frac{\text{Cost of Goods Sold}}{\text{Average Inventory}}$$
+
+Or its inverse, **Days Inventory Outstanding (DIO)**:
+
+$$\text{DIO} = \frac{365}{\text{Inventory Turnover}} = \frac{\text{Average Inventory}}{\text{COGS}/365}$$
+
+DIO tells you how many days of inventory the company is holding. A DIO of 60 days means the company holds enough inventory to cover 60 days of sales. Industries vary enormously:
+
+| Industry | Typical DIO |
+|:---|:---:|
+| Grocery | 20-30 days (perishables) |
+| Discount Retail | 30-50 days |
+| Apparel | 60-90 days |
+| Auto Manufacturers | 30-45 days |
+| Heavy Machinery | 90-180 days |
+
+Increases in DIO often signal demand weakness — products are sitting on shelves longer because customers aren't buying as quickly. This is one of the earliest warning signs of business deterioration, often visible 1-2 quarters before margins start to compress.
+
+## Days Sales Outstanding (DSO)
+
+For businesses with significant receivables:
+
+$$\text{DSO} = \frac{\text{Accounts Receivable}}{\text{Revenue}/365}$$
+
+Tells you how many days, on average, it takes the company to collect payment from customers. A DSO of 45 days means the company waits 45 days, on average, between making a sale and collecting cash.
+
+Patterns to watch:
+
+- **Stable DSO**: company is collecting consistently; healthy
+- **Rising DSO**: customers are taking longer to pay (often a recessionary signal) or the company is offering longer payment terms to drive sales (may signal underlying weakness)
+- **Falling DSO**: collection is improving; stronger customer financial health or tighter credit policies
+- **DSO concentrated in specific customers**: if a few customers account for a disproportionate share of receivables, customer-specific risk
+
+DSO trends are often the earliest indication of stress in business markets. When customers start paying more slowly, it usually shows up in receivables days before it shows up in sales declines or earnings warnings.
+
+## Days Payable Outstanding (DPO)
+
+The mirror of DSO, looking at the other side:
+
+$$\text{DPO} = \frac{\text{Accounts Payable}}{\text{COGS}/365}$$
+
+Tells you how long the company takes to pay its suppliers. A DPO of 60 means the company holds onto cash for 60 days after receiving inventory before paying suppliers.
+
+Higher DPO is generally better for the company (free working capital financing from suppliers) but should be balanced against supplier relationships and credit terms. Walmart's massive scale lets it dictate payment terms to suppliers — DPO might be 90+ days. Smaller companies have less negotiating power and shorter DPO.
+
+DPO that is rising sharply can indicate cash flow stress — the company is stretching payments to suppliers as a way to conserve cash. This is often visible before it shows up in liquidity ratios.
+
+## The Cash Conversion Cycle
+
+Combining the three working capital metrics:
+
+$$\text{Cash Conversion Cycle (CCC)} = \text{DIO} + \text{DSO} - \text{DPO}$$
+
+Measures the number of days between paying for inventory and collecting cash from customers. A CCC of 30 days means it takes a month for cash to cycle through inventory, into receivables, and back to the company.
+
+Lower CCC means the business is more capital-efficient — it doesn't need as much working capital to operate. Negative CCC (where DPO exceeds DIO + DSO) means suppliers are effectively financing the business — common for very strong companies with significant scale.
+
+::: {.practitioner-note}
+**Cash conversion cycle in practice — Apple vs. Dell (historical)**
+
+Apple, in its prime years (mid-2010s):
+- DIO: ~5 days (just-in-time manufacturing)
+- DSO: ~35 days (mostly retail and quick-paying enterprise)
+- DPO: ~90 days (massive scale, supplier financing)
+- CCC: 5 + 35 - 90 = **-50 days**
+
+Apple's negative CCC means its suppliers effectively *financed* its operations — providing components 90 days before Apple paid for them, while Apple converted those components to cash from customers in about 40 days. Apple held cash for about 50 days *after* selling products, before having to pay suppliers.
+
+This negative cash conversion cycle was one of Apple's structural advantages. The company could grow without consuming working capital — a huge advantage in capital efficiency.
+
+Dell pioneered this approach earlier, with similarly negative CCC during its build-to-order era. The model became a textbook case of working capital management as a competitive advantage.
+
+Companies with positive CCC need to fund their working capital from somewhere — reinvesting cash from operations, raising debt, or raising equity. Companies with negative CCC are effectively being financed by their suppliers and customers, freeing up capital for other uses.
+:::
+
+## Fixed Asset Turnover
+
+For capital-intensive businesses:
+
+$$\text{Fixed Asset Turnover} = \frac{\text{Revenue}}{\text{Average Net Fixed Assets}}$$
+
+Measures how much revenue is generated per dollar of long-term assets (PP&E). Useful for assessing whether infrastructure investments are generating expected returns.
+
+A trucking company with $1B revenue on $500M of trucks has fixed asset turnover of 2.0×. Compared to peers at 2.5×, the company is using its trucks less efficiently — perhaps lower utilization rates, older fleet, or geographic mismatches.
+
+The metric is most useful for industries with substantial long-term assets: manufacturing, transportation, energy, telecom. For asset-light businesses, fixed asset turnover varies wildly and isn't very informative.
+
+## Receivables Quality
+
+Beyond DSO, the *composition* of receivables matters. Several factors to watch:
+
+**Concentration**: are receivables spread across many customers or concentrated in a few? Concentrated receivables imply concentrated credit risk.
+
+**Aging**: how old are the receivables? Receivables aged 90+ days are much more likely to become bad debt than recent receivables.
+
+**Customer industry**: are customers in stable or stressed industries? Receivables from healthy industries are more likely to be collected.
+
+**Bad debt provisions**: how much is the company reserving against potential losses? Sudden increases in bad debt provisions signal management concerns about collectability.
+
+These factors aren't captured in DSO alone. The full assessment of receivables risk requires reading footnotes and management commentary. For most analysts, the simpler DSO trend is the starting point; deeper investigation is warranted only when DSO is elevated or trending in concerning directions.
+
+::: {.misconception}
+**Channel stuffing and aggressive revenue recognition show up in DSO**
+
+A common pattern in companies under earnings pressure: management ships products aggressively to customers near quarter-end, recognizing revenue before customers actually demand the product. This is sometimes called "channel stuffing" — the channel becomes stuffed with inventory the customer doesn't really need.
+
+The mechanism produces a specific pattern in the financials:
+
+- Revenue rises (the shipments are recognized)
+- Earnings hold up (revenue × margin = positive)
+- DSO rises sharply (customers hold the inventory but haven't paid)
+- DIO at the customer rises (or falls if they've reduced legitimate orders)
+- Eventually, the channel "clears" — but the next quarter's sales are weak because customers are working through inventory
+
+The DSO spike is the earliest visible signal. A retailer or distributor showing 75 DSO when the historical average is 45 is sending a warning. Either underlying customer payment is deteriorating or the company is recognizing revenue more aggressively than customers are actually demanding.
+
+This kind of pattern was visible in many major accounting scandals (Sunbeam, Lucent, several others). The earnings looked fine; the working capital metrics revealed the underlying stress before it became obvious in earnings.
+:::
+
+## What I Took Away From This Page
+
+Three things stuck with me:
+
+1. **Efficiency ratios reveal operational quality.** Asset turnover, inventory turnover, and the cash conversion cycle separate well-run businesses from poorly-run ones. Two companies with similar margins can have very different operational efficiency, and the difference shows up in working capital metrics.
+
+2. **Working capital deterioration shows up before earnings deterioration.** Rising DSO, rising DIO, and falling DPO often signal stress 1-2 quarters before it appears in margins or earnings. This is one of the more useful early-warning systems in financial analysis.
+
+3. **The cash conversion cycle is a powerful comparison tool.** Companies with negative CCC have structural advantages; companies with high CCC have working capital constraints. Comparing CCC across companies in the same industry reveals operational excellence in ways that profitability metrics alone don't.
+
+## My Take
+
+Efficiency ratios are the most underappreciated category of financial ratios in retail equity analysis. Margins and multiples get most of the attention; working capital metrics rarely make headlines. But for understanding *how* a business actually operates and *whether* it's well-managed, efficiency ratios are often more informative.
+
+For my own framework, I look at efficiency ratios to answer specific questions:
+
+- Is this business operationally well-run? (DuPont decomposition; comparison to industry peers)
+- Is there early evidence of stress in the business? (DSO and DIO trends)
+- Does this business have working capital advantages? (Cash conversion cycle vs. peers)
+
+These questions don't have clean answers from headline financials alone. Working through the efficiency ratios — comparing to peers, looking at trends over multiple quarters — adds genuine analytical value beyond just looking at margins or growth rates.
+
+The deeper insight from working through these ratios is that financial analysis at its best is *integrated* — looking across profitability, valuation, liquidity/solvency, and efficiency simultaneously rather than in isolation. A great business has strong profitability *and* attractive valuation *and* solid balance sheet *and* efficient operations. A weak business often shows weakness in just one of these dimensions before others. Catching the early signal in efficiency ratios — before it shows up in profitability — is the kind of disciplined analysis that separates better investors from average ones.

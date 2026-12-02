@@ -1,0 +1,98 @@
+---
+title: "6. Hedging Applications"
+subtitle: "How real institutions actually use derivatives"
+---
+
+## Why This Chapter Exists
+
+Everything in the previous chapters has been about *what* derivatives are and *how* they price. This chapter is about *who uses them, and why*. The pricing arguments are clean, but the institutional motivations are messier and arguably more important — they are what determines which markets exist, which contracts are liquid, and where the systemic risks accumulate.
+
+I worked through this chapter last because I needed the previous five to make sense of it. A wheat farmer hedging a harvest with futures, a corporate treasurer locking in foreign-currency revenues with forwards, a pension fund hedging interest rate risk with swaps, an asset manager buying tail-risk protection with options — each is using one of the instruments I've covered, but the *reason* they're using it is what tells you why the instrument matters.
+
+## Corporate Hedging
+
+**The setup.** Most large corporations have natural exposures to commodity prices, interest rates, and exchange rates that aren't part of their core business. An airline owns planes and sells tickets — its core business has nothing to do with oil prices, but its largest variable cost is jet fuel. A US technology company that sells globally earns revenue in dozens of currencies but reports in dollars. A real estate developer pays construction crews now and earns rents over decades, with cash flows sensitive to interest rates.
+
+These exposures are *byproducts* of doing business in a particular industry. They show up on the income statement and balance sheet whether the company wants them or not. Hedging is the choice to neutralize them so that the financial results reflect the operating business and not the commodity, currency, or rate environment.
+
+**The instruments.** Corporates use the full derivatives toolkit:
+
+- **FX forwards** to lock in the exchange rate at which future foreign-currency revenues will be repatriated.
+- **Commodity futures or swaps** to fix the price of inputs (jet fuel, copper, wheat).
+- **Interest rate swaps** to convert floating-rate debt to fixed, or vice versa, depending on whether the company wants payment certainty or rate flexibility.
+- **Options** for asymmetric hedges — caps, floors, collars — when the company wants protection but doesn't want to give up favorable moves.
+
+::: {.practitioner-note}
+**Numerical example: an airline hedges fuel**
+
+Southwest Airlines famously hedged a large portion of its fuel costs in the 2000s, locking in lower jet fuel prices via forward contracts before the spike. In 2007-2008, when oil ran from $\$60$ to $\$140$, Southwest was paying close to $\$60$ on a meaningful share of its fuel because it had already locked in.
+
+The mechanics: Southwest enters into forward contracts to buy jet fuel (or a closely-correlated proxy like crude oil futures) at a fixed price for delivery 1-2 years out. Each forward locks in some portion of the airline's expected fuel needs at a known price. If spot fuel rises, the forwards are profitable (and the company has effectively pre-bought fuel cheap). If spot falls, the forwards are unprofitable (and the company is paying above-market for fuel it could now buy cheaper).
+
+What Southwest gave up by hedging was the upside if fuel fell. What it bought was the certainty that if fuel rose, the cost was already locked in. For most of the late 2000s, that bet paid off enormously.
+:::
+
+**What hedging is not.** It is worth being precise about something the textbook is sometimes vague on: hedging is *not* a way to make money. It is a way to *remove* a particular source of variance from the income statement. A perfectly hedged airline will have the same fuel cost regardless of where oil prices go — which means it will look like a genius if fuel rises and a fool if fuel falls. Both reactions are wrong. The point of the hedge was to make the company's earnings reflect its operating performance rather than its exposure to fuel.
+
+This distinction is the source of a lot of misunderstanding. Hedging programs are often criticized in retrospect when prices move favorably and the hedge "lost money" — but the hedge did exactly what it was supposed to do, which was eliminate price uncertainty. The value of a hedge is judged ex ante, not ex post.
+
+## Asset Manager Hedging
+
+**The setup.** Asset managers — pension funds, mutual funds, endowments, sovereign wealth funds — use derivatives to adjust portfolio exposures without trading the underlying securities. The advantages are usually around speed, cost, and tax treatment.
+
+A pension fund that wants to reduce equity exposure can either sell stocks (which incurs trading costs and potentially realizes capital gains) or short index futures (which is fast, cheap, and doesn't disturb the underlying portfolio). The economic effect is similar; the operational efficiency is much greater for the futures route.
+
+**Common applications:**
+
+- **Tactical asset allocation.** A fund's strategic allocation is 60% equities, 40% bonds. The portfolio manager wants to be 50% equities, 50% bonds tactically. Rather than sell stocks and buy bonds, they sell equity futures and buy bond futures, leaving the underlying portfolio intact.
+- **Currency overlay.** A US-based fund holds international equities. The dollar value of those holdings depends on FX as well as on the equity returns. By selling FX forwards on the foreign currencies, the fund can hedge out the FX exposure and isolate the local-currency equity returns.
+- **Liability-driven investing (LDI).** Pension funds have long-dated liabilities that are sensitive to interest rates. By using interest rate swaps and long-duration bond futures, they can match the duration of their assets to their liabilities, reducing the funding-ratio volatility that matters most to them.
+
+**The 2022 LDI crisis.** A vivid example of what can go wrong with derivatives-based hedging. UK pension funds had used swaps and gilt futures heavily to hedge interest rate exposure on their liabilities. When gilt yields spiked sharply after the September 2022 mini-budget, the hedges produced large mark-to-market losses, triggering margin calls. Funds had to sell gilts to meet the calls, which pushed yields even higher, triggering more margin calls. The Bank of England intervened to break the spiral.
+
+The lesson isn't that hedging was wrong. The hedges were doing what they were designed to do — they were reducing the funds' interest rate risk on their liability side. The problem was that the *liquidity* required to maintain those hedges hadn't been adequately stress-tested. A position that is the right size for normal market conditions can become impossible to maintain in a tail event, and the liquidation of the hedge can itself become the tail event.
+
+## Dealer Books
+
+**The setup.** A bank's derivatives dealer makes markets in derivatives — quoting bids and offers, taking the other side of customer trades, and managing the resulting risk. The dealer's business is not to take directional positions but to capture bid-ask spreads while staying as close to flat as possible on the residual risk.
+
+This is where most of what I covered in the [Greeks](../03_options/greeks.qmd) chapter actually gets used in practice. A dealer that has just sold an option to a customer is now short the option — short delta, gamma, vega, theta, etc. To reduce the directional risk, the dealer immediately delta-hedges by buying or selling the underlying. What's left after delta-hedging is a portfolio of higher-order Greek exposures across thousands of trades, which the dealer manages collectively rather than trade-by-trade.
+
+The dealer's P&L decomposes roughly into:
+
+- **Bid-ask income.** Customers pay the offer; dealers buy at the bid. The spread, accumulated across many trades, is the gross revenue.
+- **Hedging costs.** Hedges have to be rebalanced as the market moves, and rebalancing isn't free — it costs the bid-ask spread on each adjustment. Volatile markets are more expensive to hedge in.
+- **Vega P&L.** A dealer with a net long-vega book (because customers were net sellers of volatility, say) makes money if implied vol rises and loses if it falls. The opposite for a net short-vega book.
+- **Gamma P&L.** A dealer with a net long-gamma book makes money if realized vol exceeds the implied vol they sold the options at; loses if not.
+
+This is the daily P&L decomposition that options market makers actually live by, and it is the reason understanding the Greeks matters for understanding how derivatives markets actually function.
+
+## Speculation
+
+A note on speculation, because it always comes up. Speculation in derivatives gets a lot of press attention, but in terms of total notional outstanding, it is a relatively small share of derivatives volume. Most volume is hedging, infrastructure, or market-making.
+
+That said, derivatives are an unusually efficient way to express speculative views, for several reasons:
+
+- **Leverage.** A futures contract requires only a small fraction of notional in margin. Options require only the premium.
+- **Specificity.** A trader with a view on, say, the relative volatility of the German vs. Italian bond markets can express that view with a single trade in volatility derivatives. Doing it with cash bonds would require many more trades and much more capital.
+- **Asymmetry.** Options let speculators take directional positions with capped downside. The premium is the maximum loss; the upside is open.
+
+The fact that derivatives are useful for speculators is not, by itself, a problem. Speculators provide liquidity to hedgers — every farmer who hedges a crop with futures is selling to someone, and that someone is often a speculator taking the price-direction risk. The criticism that derivatives "enable speculation" is mostly correct as a statement of fact and mostly incorrect as a statement of policy. The system needs both hedgers and speculators to function.
+
+## What I Took Away From This Chapter
+
+Three things, in order of importance:
+
+1. **Derivatives are mostly used to manage risk, not take it.** The popular framing of derivatives as instruments of speculation is misleading. The vast majority of derivatives volume is hedging — corporate, asset-management, and market-making. Speculation is real but is not the main use case.
+
+2. **The math is the easy part.** Pricing a swap, valuing an option, computing a Greek — these are mechanical given the inputs. The hard part is operational: managing collateral, modeling counterparty risk, stress-testing liquidity, structuring contracts that survive legally in stress events. This is where most of the actual labor in derivatives happens.
+
+3. **Hedging is judged ex ante, not ex post.** A hedge that "loses money" because the underlying moved favorably did exactly what it was designed to do. Misunderstanding this leads to bad decision-making — companies abandoning hedging programs after a few unfavorable quarters, or doubling down on hedges after a few good ones. The discipline is to evaluate hedges by the variance they remove, not the P&L they produce.
+
+## My Take
+
+The thing I find most useful, having worked through the whole derivatives section, is that it gave me a different way of reading financial news. When I read about a bank with a "$500$ billion derivatives book," I now understand that almost all of that is offsetting positions with customers and other dealers, and the *net* exposure is a much smaller number. When I read about a pension fund being "hit by interest rate moves," I now think first about whether they are hedged, and how, and whether their hedge is adequately liquid. When I read about a corporate "earnings hit from FX," I now read it as a hedging policy choice as much as an exchange rate event.
+
+This is what I think the section is *really* trying to teach. The pricing models are the surface layer. The deeper layer is the framework for thinking about who carries which risks in the financial system, and what the instruments are that they use to move those risks around. Once that framework is in place, almost all of finance starts to read differently.
+
+This is also where I now want to spend more time — moving from the curriculum to actual case studies. The 2008 CDS crisis, the 2022 UK gilt crisis, the various corporate hedging successes and failures, the question of why some hedging programs survive crises and others amplify them. That is the work I want to do in the [Market View](../07_market_view/market_view.qmd) section as it gets built out over time.

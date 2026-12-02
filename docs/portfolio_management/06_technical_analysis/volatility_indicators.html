@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Zoo Un Park">
+
+<title>Volatility Indicators – Notes on Finance</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Notes on Finance</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fixed_income/index.html"> 
+<span class="menu-text">Fixed Income</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../equity/index.html"> 
+<span class="menu-text">Equity</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../derivatives/index.html"> 
+<span class="menu-text">Derivatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../alternatives/index.html"> 
+<span class="menu-text">Alternatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../portfolio_management/index.html"> 
+<span class="menu-text">Portfolio Management</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fx/index.html"> 
+<span class="menu-text">FX</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-volatility-indicators-are-for" id="toc-what-volatility-indicators-are-for" class="nav-link active" data-scroll-target="#what-volatility-indicators-are-for">What Volatility Indicators Are For</a></li>
+  <li><a href="#bollinger-bands" id="toc-bollinger-bands" class="nav-link" data-scroll-target="#bollinger-bands">Bollinger Bands</a></li>
+  <li><a href="#what-2-standard-deviations-actually-means" id="toc-what-2-standard-deviations-actually-means" class="nav-link" data-scroll-target="#what-2-standard-deviations-actually-means">What 2 Standard Deviations Actually Means</a></li>
+  <li><a href="#bollinger-squeeze" id="toc-bollinger-squeeze" class="nav-link" data-scroll-target="#bollinger-squeeze">Bollinger Squeeze</a></li>
+  <li><a href="#average-true-range-atr" id="toc-average-true-range-atr" class="nav-link" data-scroll-target="#average-true-range-atr">Average True Range (ATR)</a></li>
+  <li><a href="#why-volatility-indicators-are-different-from-direction-indicators" id="toc-why-volatility-indicators-are-different-from-direction-indicators" class="nav-link" data-scroll-target="#why-volatility-indicators-are-different-from-direction-indicators">Why Volatility Indicators Are Different from Direction Indicators</a></li>
+  <li><a href="#what-i-took-away-from-this-page" id="toc-what-i-took-away-from-this-page" class="nav-link" data-scroll-target="#what-i-took-away-from-this-page">What I Took Away From This Page</a></li>
+  <li><a href="#my-take" id="toc-my-take" class="nav-link" data-scroll-target="#my-take">My Take</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Volatility Indicators</h1>
+<p class="subtitle lead">Bollinger Bands, ATR, and the statistics underneath</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Zoo Un Park </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="what-volatility-indicators-are-for" class="level2">
+<h2 class="anchored" data-anchor-id="what-volatility-indicators-are-for">What Volatility Indicators Are For</h2>
+<p>Volatility indicators don’t try to predict price direction. They measure <em>how much</em> prices have been moving — the dispersion of recent returns around the trend. This information has several uses:</p>
+<ul>
+<li><strong>Position sizing</strong>: traders size positions partly based on volatility, taking smaller positions in volatile names and larger ones in stable names</li>
+<li><strong>Stop placement</strong>: stop-loss levels are often set as a multiple of recent volatility, so the stop is wide enough to avoid noise but tight enough to limit losses</li>
+<li><strong>Mean-reversion signals</strong>: prices that move many standard deviations away from their average tend to revert (when not in a trend)</li>
+<li><strong>Regime identification</strong>: rising volatility often signals a regime change in markets</li>
+</ul>
+<p>The two most-watched volatility indicators are Bollinger Bands and ATR.</p>
+</section>
+<section id="bollinger-bands" class="level2">
+<h2 class="anchored" data-anchor-id="bollinger-bands">Bollinger Bands</h2>
+<p><strong>Bollinger Bands</strong>, developed by John Bollinger in the 1980s, are the most widely-watched volatility indicator in equity markets. The construction is simple:</p>
+<ul>
+<li><strong>Middle band</strong>: 20-period simple moving average of closing prices</li>
+<li><strong>Upper band</strong>: middle band + (2 × standard deviation of last 20 closes)</li>
+<li><strong>Lower band</strong>: middle band − (2 × standard deviation of last 20 closes)</li>
+</ul>
+<p>The bands form a corridor around the price. The width of the corridor expands when volatility rises (the standard deviation of recent returns is large) and contracts when volatility falls.</p>
+<p>The standard interpretations:</p>
+<ul>
+<li><strong>Price touches upper band</strong> → moved 2 standard deviations above 20-day average → “overbought” candidate</li>
+<li><strong>Price touches lower band</strong> → moved 2 standard deviations below 20-day average → “oversold” candidate</li>
+<li><strong>Bands narrow</strong> (“squeeze”) → volatility has been compressed → often precedes a large move (direction unspecified)</li>
+<li><strong>Bands widen</strong> (“expansion”) → volatility regime has shifted higher → trend may be developing</li>
+</ul>
+<div class="practitioner-note">
+<p><strong>A Bollinger Band calculation</strong></p>
+<p>Last 20 daily closing prices for a stock: 98, 99, 100, 101, 102, 100, 98, 100, 102, 104, 103, 105, 104, 106, 105, 107, 108, 109, 110, 112</p>
+<p>Mean: (98 + 99 + … + 112) / 20 = 103.65 (the middle band)</p>
+<p>Standard deviation: <span class="math inline">\(\sqrt{\frac{1}{20}\sum(p_i - 103.65)^2}\)</span></p>
+<p>Computing the deviations: variance = roughly 18.3, so standard deviation ≈ 4.28</p>
+<p>Upper band = 103.65 + 2 × 4.28 = 112.21 Lower band = 103.65 − 2 × 4.28 = 95.09</p>
+<p>If today’s price is 113, it has just exceeded the upper band — meaning today’s price is more than 2 standard deviations above the recent 20-day average. In a normal distribution, this would happen only ~2.5% of the time, suggesting the move is statistically extreme.</p>
+<p>The Bollinger interpretation: this is “overbought” relative to recent dispersion. Mean reversion is more likely than continued upward acceleration — <em>if</em> the market is in a non-trending regime. In a strong uptrend, the price can ride the upper band for many sessions; the indicator’s signal is regime-dependent.</p>
+</div>
+</section>
+<section id="what-2-standard-deviations-actually-means" class="level2">
+<h2 class="anchored" data-anchor-id="what-2-standard-deviations-actually-means">What 2 Standard Deviations Actually Means</h2>
+<p>Bollinger’s choice of 2 standard deviations as the band width comes from a statistical property of normal distributions: roughly 95% of observations fall within 2 standard deviations of the mean. When the band width is set at 2 standard deviations, the price should fall outside the bands only about 5% of the time, by random chance.</p>
+<p>The empirical reality is somewhat different. Stock returns are not exactly normal — they’re typically fat-tailed (excess kurtosis). The price falls outside the 2-σ Bollinger Bands more often than 5% of the time in practice — often closer to 7-10% of observations.</p>
+<p>This is consistent with what we know about return distributions in general: large moves happen more often than normal-distribution math would suggest. Bollinger Bands assume normality but operate in a non-normal world. The signal value of “outside the bands” is real but smaller than the textbook 5% would imply.</p>
+<div class="misconception">
+<p><strong>Bollinger Bands aren’t really 95% confidence intervals</strong></p>
+<p>A common framing of Bollinger Bands is that they represent a 95% confidence interval — prices “should” stay inside 95% of the time. This is half-true.</p>
+<p>The math behind 2 standard deviations does correspond to 95% probability <em>under the assumption of normal distribution</em>. But returns aren’t normal — they have fat tails. So actual prices fall outside the bands more often than 5%.</p>
+<p>More importantly, the standard deviation in Bollinger Bands is computed from recent data. If the recent data was unusually quiet, the bands will be too tight to capture realistic moves. If the recent data was unusually volatile, the bands will be too wide. The bands always lag the actual volatility regime, and they update as conditions change.</p>
+<p>The honest framing is: Bollinger Bands are a <em>relative</em> measure of price extension, not an absolute statistical confidence interval. They tell you whether the current price is high or low compared to recent volatility-adjusted norms. Treating them as fixed statistical thresholds overstates their precision.</p>
+</div>
+</section>
+<section id="bollinger-squeeze" class="level2">
+<h2 class="anchored" data-anchor-id="bollinger-squeeze">Bollinger Squeeze</h2>
+<p>Beyond the absolute price/band relationship, traders watch the <em>width</em> of Bollinger Bands as an indicator of volatility regime. When the bands narrow significantly (a “squeeze”), it indicates compressed recent volatility — the stock has been moving in a tight range.</p>
+<p>Compressed volatility tends to be temporary. After extended periods of low volatility, eventual breakouts are often large. The trader’s interpretation: a Bollinger squeeze indicates that <em>something</em> is about to happen. The squeeze itself doesn’t reveal direction, only that a move is becoming more likely.</p>
+<p>This is one of the more empirically-supported aspects of Bollinger Bands. The clustering of volatility — periods of low volatility tending to precede high-volatility breakouts — is a well-documented statistical property of equity returns. The Bollinger squeeze captures this pattern.</p>
+<p>The trade implementation: traders watch for a squeeze, then position to profit from a breakout in either direction (using straddles, or directional positions confirmed by other signals). The strategy is structurally long volatility — it benefits from large moves in either direction and loses if the squeeze persists.</p>
+</section>
+<section id="average-true-range-atr" class="level2">
+<h2 class="anchored" data-anchor-id="average-true-range-atr">Average True Range (ATR)</h2>
+<p>The other major volatility indicator is <strong>Average True Range</strong> (ATR), developed by Welles Wilder (the same person who developed RSI). ATR measures the average price range over a recent period, including gaps between trading sessions.</p>
+<p>The “true range” for a single period is the largest of:</p>
+<ul>
+<li>The current period’s high minus low</li>
+<li>The absolute value of the current high minus the previous close</li>
+<li>The absolute value of the current low minus the previous close</li>
+</ul>
+<p>The second and third items capture overnight gaps that the simple high-low range would miss. The ATR is then the moving average (typically 14-period) of these true ranges.</p>
+<p>Unlike Bollinger Bands, ATR doesn’t attempt to identify trading signals directly. Its primary use is in <em>position sizing</em> and <em>stop placement</em>.</p>
+<div class="practitioner-note">
+<p><strong>Using ATR for stop placement</strong></p>
+<p>A stock has a 14-day ATR of $2.50. This means the stock typically moves about $2.50 from low to high each day, including overnight gaps.</p>
+<p>A trader buys the stock at $100 and wants to set a stop-loss at a level that won’t be triggered by ordinary daily noise but will limit losses if the stock truly falls.</p>
+<p>A common rule: set the stop at 2-3 ATRs below the entry. Using 2 ATRs:</p>
+<p>Stop = $100 − 2 × $2.50 = $95</p>
+<p>The trader’s maximum loss is now defined: $5 per share, or 5% of the entry price.</p>
+<p>Now consider position sizing. If the trader is willing to risk 1% of their account on this trade ($1,000 on a $100,000 account), the position size should be:</p>
+<p>Shares = Risk dollars / Per-share risk = $1,000 / $5 = 200 shares</p>
+<p>The trader buys 200 shares. If stopped out, they lose $1,000 (1% of account). If the stock runs to $120, they make 20 × 200 = $4,000.</p>
+<p>ATR-based position sizing is the foundation of disciplined risk management for systematic traders. It scales position size inversely with volatility — taking smaller positions in volatile names and larger ones in stable names — so that the dollar risk per trade is constant regardless of which security is being traded.</p>
+</div>
+</section>
+<section id="why-volatility-indicators-are-different-from-direction-indicators" class="level2">
+<h2 class="anchored" data-anchor-id="why-volatility-indicators-are-different-from-direction-indicators">Why Volatility Indicators Are Different from Direction Indicators</h2>
+<p>The most important conceptual point: volatility indicators don’t pretend to predict direction. RSI tells you whether moves have been up or down recently. Bollinger Bands and ATR tell you only how <em>large</em> the moves have been, regardless of direction.</p>
+<p>This makes volatility indicators uniquely useful for <em>risk management</em> applications. Whether you’re long or short the stock, the size of recent moves tells you something about the appropriate position size and stop levels. Direction-agnostic information is what you need for position sizing, even when your direction is determined by other (fundamental or technical) analysis.</p>
+<p>Volatility indicators also help identify <em>regime changes</em>. A stock whose ATR has been rising for several weeks is in a different volatility regime than one whose ATR has been declining — and the appropriate position size, stop level, and even strategy may need to differ accordingly. Recognizing volatility regime changes is one of the more useful applications of these indicators.</p>
+</section>
+<section id="what-i-took-away-from-this-page" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-took-away-from-this-page">What I Took Away From This Page</h2>
+<p>Three things stuck with me:</p>
+<ol type="1">
+<li><p><strong>Bollinger Bands are relative dispersion measures, not absolute statistical thresholds.</strong> The bands update with recent volatility, so they always reflect a relative measure of how stretched the current price is compared to recent norms. The “95% confidence interval” interpretation is misleading.</p></li>
+<li><p><strong>Bollinger squeezes capture a real statistical pattern.</strong> Extended low-volatility periods tend to be followed by high-volatility breakouts. This is the volatility-clustering phenomenon, and Bollinger squeezes are one way to observe it. The squeeze signals that a move is becoming more likely, not which direction.</p></li>
+<li><p><strong>ATR is for risk management, not market timing.</strong> It tells you the typical size of recent moves and is most useful for position sizing and stop placement. It doesn’t generate trading signals on its own.</p></li>
+</ol>
+</section>
+<section id="my-take" class="level2">
+<h2 class="anchored" data-anchor-id="my-take">My Take</h2>
+<p>Volatility indicators are the technical tools I find most defensible. Unlike trend or momentum indicators, they don’t claim to predict direction — they only describe the <em>scale</em> of recent moves. That description is genuinely useful information for risk management, even for an analyst who is fundamentally-driven and skeptical of pattern-based trading.</p>
+<p>The Bollinger Band framework, in particular, is statistically grounded in a way that most technical indicators aren’t. The math is straightforward (mean and standard deviation of recent prices), the interpretation is direct (current price vs.&nbsp;recent dispersion), and the limitations are clear (assumes normality, which doesn’t quite hold). This kind of transparency makes the indicator easier to use intelligently — you can correct for its known biases rather than treating it as a black box.</p>
+<p>The discipline I’m trying to keep with these indicators is to use them as <em>risk inputs</em> rather than <em>trade triggers</em>. When considering a position, I want to know how volatile the stock has been recently (ATR), where the price sits in the recent dispersion (Bollinger), and what that implies for sizing and stops. The directional decision comes from elsewhere. Used this way, volatility indicators add real value to a risk-management process. Used as standalone trading signals, they’re as unreliable as any other technical indicator.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/c2db6c1e-8136-40b0-8fe1-da5d16f39c51\.netlify\.app\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Notes on Finance — Zoo Un Park</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

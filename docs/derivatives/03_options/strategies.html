@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Zoo Un Park">
+
+<title>Option Strategies – Notes on Finance</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Notes on Finance</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fixed_income/index.html"> 
+<span class="menu-text">Fixed Income</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../equity/index.html"> 
+<span class="menu-text">Equity</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../derivatives/index.html"> 
+<span class="menu-text">Derivatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../alternatives/index.html"> 
+<span class="menu-text">Alternatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../portfolio_management/index.html"> 
+<span class="menu-text">Portfolio Management</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fx/index.html"> 
+<span class="menu-text">FX</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-a-strategy-actually-is" id="toc-what-a-strategy-actually-is" class="nav-link active" data-scroll-target="#what-a-strategy-actually-is">What a Strategy Actually Is</a></li>
+  <li><a href="#the-building-block-diagrams" id="toc-the-building-block-diagrams" class="nav-link" data-scroll-target="#the-building-block-diagrams">The Building-Block Diagrams</a></li>
+  <li><a href="#covered-call" id="toc-covered-call" class="nav-link" data-scroll-target="#covered-call">Covered Call</a></li>
+  <li><a href="#protective-put" id="toc-protective-put" class="nav-link" data-scroll-target="#protective-put">Protective Put</a></li>
+  <li><a href="#bull-call-spread" id="toc-bull-call-spread" class="nav-link" data-scroll-target="#bull-call-spread">Bull Call Spread</a></li>
+  <li><a href="#long-straddle" id="toc-long-straddle" class="nav-link" data-scroll-target="#long-straddle">Long Straddle</a></li>
+  <li><a href="#long-strangle" id="toc-long-strangle" class="nav-link" data-scroll-target="#long-strangle">Long Strangle</a></li>
+  <li><a href="#collar" id="toc-collar" class="nav-link" data-scroll-target="#collar">Collar</a></li>
+  <li><a href="#iron-condor" id="toc-iron-condor" class="nav-link" data-scroll-target="#iron-condor">Iron Condor</a></li>
+  <li><a href="#reading-a-pl-diagram" id="toc-reading-a-pl-diagram" class="nav-link" data-scroll-target="#reading-a-pl-diagram">Reading a P&amp;L Diagram</a></li>
+  <li><a href="#what-i-took-away-from-this-chapter" id="toc-what-i-took-away-from-this-chapter" class="nav-link" data-scroll-target="#what-i-took-away-from-this-chapter">What I Took Away From This Chapter</a></li>
+  <li><a href="#my-take" id="toc-my-take" class="nav-link" data-scroll-target="#my-take">My Take</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Option Strategies</h1>
+<p class="subtitle lead">Spreads, straddles, collars, and reading P&amp;L diagrams</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Zoo Un Park </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="what-a-strategy-actually-is" class="level2">
+<h2 class="anchored" data-anchor-id="what-a-strategy-actually-is">What a Strategy Actually Is</h2>
+<p>An options strategy is just a portfolio of two or more options (sometimes combined with the underlying). What gets called a “strategy” is rarely anything mysterious — it is a particular combination of long and short positions designed to produce a specific payoff shape at expiration.</p>
+<p>The reason strategies matter is that the basic single-option positions (long call, long put, short call, short put) only give four payoff shapes, and most market views don’t fit cleanly into any of them. By combining options, I can construct payoffs that match more nuanced views: “I think the stock will go up, but only modestly,” or “I think volatility is too low,” or “I want to hedge my long stock position cheaply.”</p>
+<p>This page works through the strategies I think matter most, with the P&amp;L diagrams, the trade construction, and the Greek profile for each. The diagrams are at expiration — they assume all options settle on the same date.</p>
+</section>
+<section id="the-building-block-diagrams" class="level2">
+<h2 class="anchored" data-anchor-id="the-building-block-diagrams">The Building-Block Diagrams</h2>
+<p>Before I get to combinations, here are the four primitive payoffs at expiration, drawn schematically:</p>
+<ul>
+<li><strong>Long call</strong>: flat below strike, slopes up at 45° above strike. Net of premium, breakeven is at <span class="math inline">\(K + \text{premium}\)</span>.</li>
+<li><strong>Long put</strong>: slopes down at 45° below strike, flat above strike. Breakeven is <span class="math inline">\(K - \text{premium}\)</span>.</li>
+<li><strong>Short call</strong>: mirror of long call. Profit capped at premium received; loss potentially unbounded above.</li>
+<li><strong>Short put</strong>: mirror of long put. Profit capped at premium; loss bounded below (because stocks can’t go below zero), but can be very large.</li>
+</ul>
+<p>Every strategy below is some combination of these four shapes plus, sometimes, the underlying itself.</p>
+</section>
+<section id="covered-call" class="level2">
+<h2 class="anchored" data-anchor-id="covered-call">Covered Call</h2>
+<p><strong>Construction</strong>: long stock + short call (usually OTM).</p>
+<p>The covered call is one of the most common option strategies among retail and institutional investors who hold stock. By selling a call against the stock, the investor collects premium upfront in exchange for capping the upside at the strike.</p>
+<div class="practitioner-note">
+<p><strong>Numerical example</strong></p>
+<p>I own 100 shares of a stock at <span class="math inline">\(\$100\)</span>. I sell one 1-month call at strike <span class="math inline">\(\$105\)</span> for a premium of <span class="math inline">\(\$2\)</span>.</p>
+<ul>
+<li>If <span class="math inline">\(S_T \leq \$105\)</span>: call expires worthless. I keep the stock and the <span class="math inline">\(\$2\)</span> premium. P&amp;L on the option leg: <span class="math inline">\(+\$200\)</span> (per contract). Total P&amp;L vs.&nbsp;just owning stock: better by <span class="math inline">\(\$200\)</span>.</li>
+<li>If <span class="math inline">\(S_T = \$110\)</span>: call exercised. I deliver the stock at <span class="math inline">\(\$105\)</span>, missing the <span class="math inline">\(\$5\)</span> above strike. I keep the <span class="math inline">\(\$2\)</span> premium. Net cap: <span class="math inline">\(\$5 + \$2 = \$7\)</span> per share above the entry price.</li>
+</ul>
+<p>Maximum gain: <span class="math inline">\(K - S_0 + \text{premium} = 105 - 100 + 2 = \$7\)</span>. Maximum loss: <span class="math inline">\(S_0 - 0 - \text{premium}\)</span>, the same downside as owning the stock outright minus the premium received.</p>
+</div>
+<p><strong>Greek profile</strong>: long stock has delta <span class="math inline">\(+1\)</span>, short call has delta around <span class="math inline">\(-0.3\)</span> to <span class="math inline">\(-0.5\)</span> depending on moneyness. Net delta is positive but reduced. Negative gamma (from the short call). Negative vega. Positive theta — the position collects premium daily.</p>
+<p>The covered call is a <em>yield enhancement</em> strategy on a stock holding. It outperforms long stock when the stock drifts sideways or rises modestly. It underperforms when the stock rallies hard or falls sharply.</p>
+</section>
+<section id="protective-put" class="level2">
+<h2 class="anchored" data-anchor-id="protective-put">Protective Put</h2>
+<p><strong>Construction</strong>: long stock + long put.</p>
+<p>The protective put is the simplest hedge. It puts a floor under the stock position by buying the right to sell at a fixed price.</p>
+<div class="practitioner-note">
+<p><strong>Numerical example</strong></p>
+<p>I own 100 shares at <span class="math inline">\(\$100\)</span>. I buy a 1-month put at strike <span class="math inline">\(\$95\)</span> for <span class="math inline">\(\$1\)</span>.</p>
+<ul>
+<li>If <span class="math inline">\(S_T = \$120\)</span>: put expires worthless. P&amp;L = <span class="math inline">\(\$120 - 100 - 1 = +\$19\)</span> per share.</li>
+<li>If <span class="math inline">\(S_T = \$80\)</span>: put has payoff <span class="math inline">\(\$95 - 80 = \$15\)</span>. P&amp;L = <span class="math inline">\((80 - 100) + 15 - 1 = -\$6\)</span> per share.</li>
+</ul>
+<p>The put caps my downside at <span class="math inline">\(\$5\)</span> + premium = <span class="math inline">\(\$6\)</span> per share, no matter how far the stock falls.</p>
+</div>
+<p>The protective put is essentially insurance. The premium is the cost of the policy; the strike is the deductible. Like all insurance, it is expensive in calm markets (low realized volatility means most “policies” pay nothing) and cheap relative to its protection in volatile ones.</p>
+<p><strong>Greek profile</strong>: net delta around <span class="math inline">\(+0.6\)</span> to <span class="math inline">\(+0.8\)</span> (long stock plus negative-delta put). Positive gamma. Positive vega. Negative theta.</p>
+</section>
+<section id="bull-call-spread" class="level2">
+<h2 class="anchored" data-anchor-id="bull-call-spread">Bull Call Spread</h2>
+<p><strong>Construction</strong>: long lower-strike call + short higher-strike call (same expiration).</p>
+<p>A bull call spread is a directional bet with capped upside. The trader expects the stock to rise but not above the higher strike, and uses the short call to subsidize the long call’s premium.</p>
+<div class="practitioner-note">
+<p><strong>Numerical example</strong></p>
+<p>Stock at <span class="math inline">\(\$100\)</span>. Buy 1-month <span class="math inline">\(\$100\)</span> call for <span class="math inline">\(\$3\)</span>. Sell 1-month <span class="math inline">\(\$110\)</span> call for <span class="math inline">\(\$1\)</span>. Net cost: <span class="math inline">\(\$2\)</span>.</p>
+<ul>
+<li>If <span class="math inline">\(S_T \leq \$100\)</span>: both calls worthless. Loss = <span class="math inline">\(\$2\)</span> (the net premium paid).</li>
+<li>If <span class="math inline">\(S_T = \$105\)</span>: long call payoff <span class="math inline">\(\$5\)</span>, short call worthless. Net P&amp;L = <span class="math inline">\(5 - 2 = +\$3\)</span>.</li>
+<li>If <span class="math inline">\(S_T \geq \$110\)</span>: long call payoff is <span class="math inline">\(S_T - 100\)</span>, short call payoff is <span class="math inline">\(-(S_T - 110)\)</span>. Net = <span class="math inline">\(\$10\)</span>. P&amp;L = <span class="math inline">\(10 - 2 = +\$8\)</span>.</li>
+</ul>
+<p>Max profit: <span class="math inline">\(\$8\)</span>. Max loss: <span class="math inline">\(\$2\)</span>. Breakeven: <span class="math inline">\(\$102\)</span>. Risk-reward: 4-to-1.</p>
+</div>
+<p><strong>Greek profile</strong>: positive delta but smaller than a naked long call. Lower vega and theta exposure than a naked call because the short option offsets some of each.</p>
+<p>The bull call spread is the canonical “I have a directional view but want defined risk and lower cost” strategy. It is also a way of explicitly betting on a specific <em>range</em> — the trader wants the stock between the two strikes.</p>
+<p>The mirror image — a bear put spread — works analogously for a bearish view.</p>
+</section>
+<section id="long-straddle" class="level2">
+<h2 class="anchored" data-anchor-id="long-straddle">Long Straddle</h2>
+<p><strong>Construction</strong>: long call + long put, both at the same strike (usually ATM), same expiration.</p>
+<p>The straddle is the canonical volatility bet. It profits if the stock moves substantially in <em>either</em> direction. It loses if the stock sits still.</p>
+<div class="practitioner-note">
+<p><strong>Numerical example</strong></p>
+<p>Stock at <span class="math inline">\(\$100\)</span>. Buy 1-month <span class="math inline">\(\$100\)</span> call for <span class="math inline">\(\$3\)</span>. Buy 1-month <span class="math inline">\(\$100\)</span> put for <span class="math inline">\(\$3\)</span>. Total cost: <span class="math inline">\(\$6\)</span>.</p>
+<ul>
+<li>If <span class="math inline">\(S_T = \$100\)</span>: both options expire worthless. Loss = <span class="math inline">\(\$6\)</span>.</li>
+<li>If <span class="math inline">\(S_T = \$110\)</span>: call worth <span class="math inline">\(\$10\)</span>, put worthless. P&amp;L = <span class="math inline">\(10 - 6 = +\$4\)</span>.</li>
+<li>If <span class="math inline">\(S_T = \$90\)</span>: put worth <span class="math inline">\(\$10\)</span>, call worthless. P&amp;L = <span class="math inline">\(10 - 6 = +\$4\)</span>.</li>
+</ul>
+<p>Breakevens: <span class="math inline">\(\$100 \pm \$6 = \$94\)</span> and <span class="math inline">\(\$106\)</span>. The stock has to move more than <span class="math inline">\(\$6\)</span> in either direction to profit.</p>
+</div>
+<p><strong>Greek profile</strong>: delta near zero (the call’s positive delta offsets the put’s negative delta when both are ATM). Strongly positive gamma and vega. Strongly negative theta.</p>
+<p>The straddle is the cleanest expression of a long-volatility view. The trader is saying: “I don’t know which way the stock will move, but I think it will move more than the market is currently pricing.” If implied volatility is too low, the straddle is a good buy. If implied vol is too high, the straddle is overpriced — and a short straddle would be the trade (with all the dangers that come with negative gamma).</p>
+</section>
+<section id="long-strangle" class="level2">
+<h2 class="anchored" data-anchor-id="long-strangle">Long Strangle</h2>
+<p><strong>Construction</strong>: long OTM call + long OTM put.</p>
+<p>A strangle is like a straddle, but with strikes set further apart (call above the current stock price, put below). The strangle is cheaper than the straddle because both options are OTM, but it requires a larger move to break even.</p>
+<p>A 1-month <span class="math inline">\(\$110\)</span> call and <span class="math inline">\(\$90\)</span> put on a stock at <span class="math inline">\(\$100\)</span> might cost <span class="math inline">\(\$1\)</span> each. Total cost <span class="math inline">\(\$2\)</span>. Breakevens: <span class="math inline">\(\$108\)</span> and <span class="math inline">\(\$92\)</span>. Compared to a straddle costing <span class="math inline">\(\$6\)</span> with breakevens <span class="math inline">\(\$94\)</span> and <span class="math inline">\(\$106\)</span>, the strangle is cheaper but needs more movement.</p>
+<p>The trade-off is the basic question of straddle vs.&nbsp;strangle: how much movement am I betting on, and how willing am I to pay for the larger breakeven cushion?</p>
+</section>
+<section id="collar" class="level2">
+<h2 class="anchored" data-anchor-id="collar">Collar</h2>
+<p><strong>Construction</strong>: long stock + short OTM call + long OTM put.</p>
+<p>A collar combines a covered call with a protective put. It caps both the upside and the downside of the stock position. Often, the call premium received roughly offsets the put premium paid, making the collar nearly costless.</p>
+<div class="practitioner-note">
+<p><strong>Numerical example</strong></p>
+<p>Long 100 shares at <span class="math inline">\(\$100\)</span>. Sell 1-month <span class="math inline">\(\$110\)</span> call for <span class="math inline">\(\$1.50\)</span>. Buy 1-month <span class="math inline">\(\$90\)</span> put for <span class="math inline">\(\$1.20\)</span>. Net premium: <span class="math inline">\(+\$0.30\)</span>.</p>
+<ul>
+<li>Below <span class="math inline">\(\$90\)</span>: put exercised. Effective sale at <span class="math inline">\(\$90\)</span>. Loss capped at <span class="math inline">\(\$10 - 0.30 = \$9.70\)</span> per share.</li>
+<li>Between <span class="math inline">\(\$90\)</span> and <span class="math inline">\(\$110\)</span>: both options expire. P&amp;L = <span class="math inline">\(S_T - 100 + 0.30\)</span>.</li>
+<li>Above <span class="math inline">\(\$110\)</span>: call exercised. Effective sale at <span class="math inline">\(\$110\)</span>. Gain capped at <span class="math inline">\(\$10 + 0.30 = \$10.30\)</span> per share.</li>
+</ul>
+</div>
+<p>The collar is what corporate executives use when they want to lock in gains on stock holdings without selling (which would have tax consequences and signal pessimism). It is also widely used in pension funds and insurance portfolios that have to keep equity exposure but cannot tolerate large drawdowns.</p>
+<p><strong>Greek profile</strong>: delta reduced from full long-stock exposure. Gamma and vega close to neutral if the strikes are equidistant. Theta close to neutral.</p>
+</section>
+<section id="iron-condor" class="level2">
+<h2 class="anchored" data-anchor-id="iron-condor">Iron Condor</h2>
+<p><strong>Construction</strong>: short OTM call + long further-OTM call + short OTM put + long further-OTM put.</p>
+<p>The iron condor is a four-legged strategy that profits if the underlying stays within a defined range. It collects premium upfront and pays off only if both the short options expire worthless. The long options on either side cap the maximum loss.</p>
+<p>It is the textbook trade for a <em>range-bound</em> view: “I think the stock will trade between <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> for the next month.” The risk-reward is typically poor on a per-trade basis (often 1-to-3 or worse), but the probability of profit is high. The trade is monetizing the time decay (theta) on the short options at the cost of taking some volatility risk (negative gamma and vega) on the position as a whole.</p>
+<p>This is the strategy I see most commonly recommended to retail traders, and the one I am most skeptical of. It looks attractive because of the high win rate, but the losses on the rare bad trades are larger than the small gains on the frequent good ones, so the long-run P&amp;L is sensitive to whether the implied volatility you’re collecting actually exceeds realized. Most retail iron-condor sellers are systematically short volatility without realizing it.</p>
+</section>
+<section id="reading-a-pl-diagram" class="level2">
+<h2 class="anchored" data-anchor-id="reading-a-pl-diagram">Reading a P&amp;L Diagram</h2>
+<p>The single most useful skill in option strategies is reading a payoff diagram fast. The conventions:</p>
+<ul>
+<li>The <strong>x-axis</strong> is the underlying price at expiration.</li>
+<li>The <strong>y-axis</strong> is the strategy’s profit or loss (net of premium).</li>
+<li>Each <strong>kink</strong> in the diagram is a strike price.</li>
+<li>The <strong>slope</strong> between kinks is the position’s delta in that range. Flat slope = zero net delta. 45° upward = +1 delta (long stock). 45° downward = <span class="math inline">\(-1\)</span> delta (short stock).</li>
+</ul>
+<p>Once I started reading diagrams this way — slope by slope, kink by kink — every strategy could be reconstructed from its diagram alone. This is a more reliable mental tool than memorizing names.</p>
+</section>
+<section id="what-i-took-away-from-this-chapter" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-took-away-from-this-chapter">What I Took Away From This Chapter</h2>
+<p>Three things stuck with me:</p>
+<ol type="1">
+<li><p><strong>Strategies are payoff shapes, not magic.</strong> Each name (covered call, straddle, iron condor) is just a particular combination of long and short positions chosen to produce a specific shape. The shape is what matters.</p></li>
+<li><p><strong>Every strategy has a clean Greek profile.</strong> Long-vol strategies (straddles, strangles) are long gamma and long vega and short theta. Short-vol strategies (iron condors, short straddles, covered calls in some sense) are the opposite. Once I see a strategy as its Greek decomposition, the trade is much easier to evaluate.</p></li>
+<li><p><strong>Defined-risk strategies are not free risk reduction.</strong> Bull call spreads, iron condors, collars — they all reduce one risk by accepting another. The reduction is real, but so is the trade-off.</p></li>
+</ol>
+</section>
+<section id="my-take" class="level2">
+<h2 class="anchored" data-anchor-id="my-take">My Take</h2>
+<p>What strikes me most about studying option strategies is how often the marketing of the strategy diverges from the math. Covered calls are sold as “yield enhancement” but are actually a structurally short-volatility position. Iron condors are sold as “high-probability income” but are picking up small premiums in exchange for occasional large losses. Protective puts are sold as “insurance” but are also a long-volatility position whose value declines if implied vol falls.</p>
+<p>The math always wins. A strategy’s P&amp;L over the long run depends on its Greek decomposition and the volatility environment, not on the name it goes by. The strategies that make money long-term are the ones whose Greek profile is consistent with what the volatility market is mispricing — and that requires having a view on volatility, not just on direction. Most retail option strategies fail because the trader has a directional view but is implicitly making a volatility bet, and isn’t tracking which side of the volatility trade they ended up on.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/c2db6c1e-8136-40b0-8fe1-da5d16f39c51\.netlify\.app\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Notes on Finance — Zoo Un Park</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

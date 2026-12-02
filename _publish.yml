@@ -1,0 +1,4 @@
+- source: project
+  quarto-pub:
+    - id: c2db6c1e-8136-40b0-8fe1-da5d16f39c51
+      url: 'https://zp0217.quarto.pub/finance_note'

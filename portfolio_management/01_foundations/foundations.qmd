@@ -1,0 +1,183 @@
+---
+title: "1. Foundations"
+subtitle: "Modern Portfolio Theory, the efficient frontier, and the capital asset pricing model"
+---
+
+## The Insight That Started Everything
+
+In 1952, Harry Markowitz published a 14-page paper that changed how people thought about investing. The paper's argument was deceptively simple: an investor should not pick stocks one by one based on their individual merits. They should pick a *portfolio* — a combination of stocks — and the right portfolio depends on how the stocks move *together*, not just on their individual properties.
+
+This sounds obvious now, but it was not obvious in 1952. Before Markowitz, the standard approach to investing was to identify stocks that looked underpriced, buy them, and hope. The idea that combining a "good" stock with another "good" stock might produce a portfolio worse than either alone — or that combining a "mediocre" stock with a "good" one might produce a portfolio better than the "good" one by itself — was genuinely new.
+
+The mathematical formalism that Markowitz developed to support this insight — **mean-variance optimization** — is the foundation of all subsequent portfolio theory. It is also where I want to start, because every other concept in this chapter builds on it.
+
+## Mean and Variance as the Two Inputs
+
+Markowitz reduced the investment problem to two numbers per asset:
+
+**Expected return** ($\mu$): the mean of the asset's possible future returns, often estimated from historical averages.
+
+**Standard deviation** ($\sigma$): the volatility of those returns, also typically estimated from historical data. Standard deviation is the square root of variance.
+
+The framework treats *higher expected return* as good and *higher standard deviation* as bad. An investor wants to maximize the first and minimize the second, subject to whatever trade-off they're willing to make.
+
+For a portfolio of assets, the expected return is just the weighted average:
+
+$$
+\mu_P = \sum_{i=1}^N w_i \mu_i
+$$
+
+where $w_i$ is the portfolio weight in asset $i$ and $\mu_i$ is the expected return on asset $i$.
+
+But the *variance* of the portfolio is not the weighted average of the individual variances. It depends on how the assets covary with each other:
+
+$$
+\sigma_P^2 = \sum_{i=1}^N \sum_{j=1}^N w_i w_j \sigma_i \sigma_j \rho_{ij}
+$$
+
+where $\rho_{ij}$ is the correlation between asset $i$ and asset $j$. When $i = j$, $\rho_{ii} = 1$ and the term reduces to $w_i^2 \sigma_i^2$. The cross-terms are where the magic happens — the lower the correlation between $i$ and $j$, the more the cross-terms reduce total portfolio variance.
+
+::: {.practitioner-note}
+**Two-asset portfolio variance, numerically**
+
+Asset A: expected return 10%, volatility 20%.
+Asset B: expected return 6%, volatility 12%.
+Correlation between A and B: 0.3.
+
+Consider a portfolio with 60% A and 40% B.
+
+Expected return:
+$$\mu_P = 0.6 \times 10\% + 0.4 \times 6\% = 8.4\%$$
+
+Portfolio variance:
+$$\sigma_P^2 = (0.6)^2(0.20)^2 + (0.4)^2(0.12)^2 + 2(0.6)(0.4)(0.20)(0.12)(0.3)$$
+$$= 0.0144 + 0.002304 + 0.003456 = 0.02016$$
+
+Portfolio standard deviation:
+$$\sigma_P = \sqrt{0.02016} = 14.2\%$$
+
+Compare this to the *weighted average* of the individual volatilities:
+$$0.6 \times 20\% + 0.4 \times 12\% = 16.8\%$$
+
+The portfolio's actual volatility (14.2%) is meaningfully *lower* than the weighted average (16.8%). The 2.6 percentage points of "missing" volatility is the diversification benefit — it comes entirely from the fact that A and B are not perfectly correlated.
+
+If the correlation had been 1.0 (perfect correlation), the portfolio volatility would be exactly 16.8% — no diversification benefit. If the correlation had been -1.0 (perfectly negative), the portfolio volatility could in principle be reduced to zero with appropriate weights. Real-world correlations are typically between 0 and 0.7 for similar asset classes, which is why diversification provides meaningful but not infinite risk reduction.
+:::
+
+## The Efficient Frontier
+
+For any set of assets, the **efficient frontier** is the curve of portfolios that achieve the highest possible expected return for each level of risk (standard deviation). Or equivalently, the lowest possible risk for each level of expected return.
+
+Mathematically, finding the efficient frontier is a quadratic optimization problem. For each target return $\mu^*$, find the weights that minimize $\sigma_P^2$ subject to $\sum w_i \mu_i = \mu^*$ and $\sum w_i = 1$. Repeat for many values of $\mu^*$, and you trace out the frontier.
+
+The frontier has several intuitive properties:
+
+- It is concave (curves upward and to the right) — meaning the risk required to gain an additional unit of return *increases* as you move toward higher returns.
+- The "minimum variance portfolio" — the leftmost point on the frontier — is the lowest-volatility combination of the available assets.
+- Above the minimum variance point, every higher-return portfolio is "efficient" in the sense that it dominates portfolios at the same risk level offering lower returns.
+- Below the minimum variance point are portfolios with both lower return AND higher risk than the minimum variance portfolio — these are dominated and rational investors should never hold them.
+
+The efficient frontier framework gives you a clean answer to *which* portfolios are sensible. It does not, by itself, tell you which efficient portfolio to choose — that depends on the investor's risk tolerance.
+
+## The Capital Asset Pricing Model (CAPM)
+
+In the 1960s, William Sharpe extended Markowitz's framework to derive an equilibrium relationship between an asset's expected return and its risk. The result was the **Capital Asset Pricing Model**:
+
+$$
+E(R_i) = R_f + \beta_i [E(R_m) - R_f]
+$$
+
+where:
+- $E(R_i)$ is the expected return on asset $i$
+- $R_f$ is the risk-free rate
+- $E(R_m)$ is the expected return on the market portfolio
+- $\beta_i$ is the asset's sensitivity to the market
+
+Beta measures how much an asset moves when the broad market moves. A stock with $\beta = 1$ moves one-for-one with the market. A stock with $\beta = 1.5$ moves 1.5% for every 1% market move. A stock with $\beta = 0.5$ moves 0.5%.
+
+The CAPM's central claim is that an asset's expected return depends only on its beta — its exposure to the broad market. Other sources of risk (a stock's industry, its size, its idiosyncratic features) should not be priced because they can be diversified away. Only the *non-diversifiable* market risk gets compensated.
+
+::: {.practitioner-note}
+**CAPM in numbers**
+
+Risk-free rate: 4%. Expected market return: 9% (so the equity risk premium is 5%).
+
+A stock with beta = 1.2:
+$$E(R) = 4\% + 1.2 \times 5\% = 10\%$$
+
+A stock with beta = 0.8:
+$$E(R) = 4\% + 0.8 \times 5\% = 8\%$$
+
+A stock with beta = 0:
+$$E(R) = 4\% + 0 \times 5\% = 4\% = R_f$$
+
+A zero-beta stock should earn the risk-free rate, by CAPM. Its volatility may be high in absolute terms, but if all of that volatility is uncorrelated with the market, an investor can eliminate it by combining the stock with other zero-beta stocks. The market doesn't pay a risk premium for risks investors can diversify away.
+:::
+
+## Why CAPM Doesn't Quite Work
+
+The CAPM is a beautifully clean theory. It is also empirically wrong in important ways. The empirical literature, going back to Fama and French (1992) and earlier, has documented that beta alone does not explain expected returns — and in fact other factors explain them better.
+
+The most-replicated findings:
+
+**The size effect.** Small-cap stocks have historically outperformed large-cap stocks by more than CAPM predicts, even after adjusting for their higher betas. The size premium is real, though it has been smaller and less reliable in recent decades than in early studies.
+
+**The value effect.** Stocks with low price-to-book ratios (and low price-to-earnings ratios) have historically outperformed high-multiple stocks by more than CAPM predicts. Value investing has a long academic literature behind it, though the value premium has been very weak from roughly 2007-2020.
+
+**The momentum effect.** Stocks that have outperformed over the past 6-12 months tend to continue outperforming over the next 6-12 months, on average. This is a return pattern CAPM cannot explain at all — under CAPM, expected returns should depend only on beta, not on past returns.
+
+**Low volatility.** Low-volatility stocks have outperformed high-volatility stocks on a risk-adjusted basis. This is the opposite of what CAPM predicts (higher beta should produce higher returns).
+
+These findings, taken together, suggest that the CAPM's single-factor framework is too simple. The market factor matters, but it is not the only thing that matters. The response in academic finance — formalized in the Fama-French three-factor model and its successors — is to add additional factors. I cover this in detail in the [factor investing chapter](../05_factor_investing/factor_investing.qmd).
+
+::: {.misconception}
+**CAPM's empirical failures don't mean the framework is useless**
+
+A common reaction to the empirical evidence against CAPM is to dismiss the model entirely. This goes too far.
+
+CAPM remains useful as a *baseline* — a benchmark for what risk-adjusted returns *should* look like in the simplest possible world. When practitioners say a stock has "alpha," they usually mean it has earned returns above what its beta exposure would predict. That comparison is implicitly using CAPM as the benchmark.
+
+CAPM also remains useful as an *organizing framework*. The decomposition of return into "risk-free rate" + "compensation for systematic risk" is conceptually clean, even if the single-factor specification of systematic risk is incomplete. Multi-factor models like Fama-French are direct extensions of the same logic.
+
+The honest framing is: CAPM is a starting point, not a destination. The empirical evidence shows that the world is more complicated than the model. But the basic intuitions — that risk should be compensated, that only non-diversifiable risk should be priced, that systematic exposure matters more than idiosyncratic features — are still the foundation on which more sophisticated frameworks are built.
+:::
+
+## The Capital Market Line
+
+A useful extension of the CAPM framework is the **Capital Market Line (CML)**. The CML is the line that connects the risk-free asset (zero risk, $R_f$ return) with the market portfolio (the highest-Sharpe-ratio risky portfolio on the efficient frontier).
+
+The CML's slope is the **market Sharpe ratio**:
+
+$$
+\text{Slope} = \frac{E(R_m) - R_f}{\sigma_m}
+$$
+
+The CML represents the universe of portfolios available to an investor who can hold any combination of the risk-free asset and the market portfolio. The investor can leverage up (borrow at the risk-free rate to invest more in the market) to achieve higher expected returns, or de-lever (hold cash) to reduce risk.
+
+The implication: under CAPM assumptions, every investor should hold the same risky portfolio (the market portfolio) and adjust their risk exposure by the proportion of cash vs. market they hold. This is called the **two-fund separation theorem** — every investor's optimal allocation is some combination of just two funds: the risk-free asset and the market portfolio.
+
+Real investors don't behave this way, of course. They concentrate in particular stocks, hold home-country biases, and chase recent performance. But the theoretical framework is useful as a benchmark — it tells you what an investor *would* do if they followed pure mean-variance logic with CAPM-consistent expectations.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **The diversification insight is the foundation.** Combining assets that don't move in lockstep produces a whole with lower risk than the average of the parts. This is the single most important idea in portfolio theory, and it is what makes "portfolio thinking" different from "stock picking."
+
+2. **Mean-variance optimization is incomplete but useful.** The framework assumes returns and correlations are stable and that investors only care about mean and variance. Both assumptions are wrong in important ways. But the framework provides a clean baseline — a starting point — for more sophisticated approaches.
+
+3. **CAPM is a special case of the broader framework.** It's a single-factor model that has been shown empirically to be incomplete. The response is multi-factor models, but the underlying logic — that priced risk is what matters and idiosyncratic risk doesn't — survives.
+
+## My Take
+
+What I find most striking about Modern Portfolio Theory, having worked through it, is how much of subsequent portfolio research is responses to its assumptions failing. Every major innovation in portfolio theory of the past 50 years can be read as fixing some specific failure of the original framework:
+
+- Multi-factor models fix CAPM's single-factor specification
+- Black-Litterman fixes the input-sensitivity of mean-variance optimization
+- Risk parity fixes the dominance of equity risk in market-cap-weighted portfolios
+- Behavioral finance fixes the assumption of rational mean-variance investors
+- Robust optimization fixes the assumption of known parameter values
+
+This is not a criticism of the original framework — it is a tribute to its durability that subsequent research is mostly extension rather than rejection. The mean-variance framework remains the *language* in which portfolio decisions are discussed. Even when practitioners are doing something quite different, they are usually framing it as a deviation from mean-variance for some specific reason.
+
+The discipline I am trying to keep, working through these foundations, is to understand the framework well enough that I can recognize what each subsequent innovation is fixing. The next chapter on risk and return measurement is where the limitations of standard deviation as a risk measure start to come into focus — and where the gap between textbook risk and real risk becomes most apparent.

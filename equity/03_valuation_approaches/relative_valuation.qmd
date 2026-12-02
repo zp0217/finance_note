@@ -1,0 +1,149 @@
+---
+title: "Relative Valuation"
+subtitle: "Comparables, multiples, and selecting peer groups"
+---
+
+## Why Most Valuation Is Relative
+
+Most equity valuation in practice isn't DCF — it's **relative valuation** using multiples. Practitioners use this approach because it's faster, more transparent, and easier to communicate than DCF. A statement like "Apple trades at 28x forward earnings vs. the S&P at 22x" conveys more information in one sentence than a full DCF analysis would in pages of detail.
+
+Relative valuation works by comparing the company under analysis to similar companies on standardized ratios (multiples). The implicit logic: if comparable companies trade at average P/E of 20x, and the company under analysis has similar growth and risk characteristics but trades at 15x, it's relatively cheap. The question becomes whether the discount is justified by some factor the market is missing or appropriate given some risk the multiples are reflecting.
+
+The chapter walks through the major multiples and the discipline of applying them rigorously. The main multiples themselves are covered in detail in the [financial ratios section](../04_financial_ratios/financial_ratios.qmd); this page focuses on how to use them in valuation.
+
+## The Major Multiples
+
+Five multiples dominate practical equity valuation:
+
+**Price-to-Earnings (P/E)**: market cap divided by net earnings. The most-cited multiple, useful for profitable companies with stable earnings. Sensitive to accounting choices (depreciation methods, restructuring charges, tax rates).
+
+**Enterprise Value to EBITDA (EV/EBITDA)**: enterprise value divided by earnings before interest, taxes, depreciation, and amortization. Less affected by capital structure and accounting choices than P/E. Standard for M&A and cross-company comparisons.
+
+**Price-to-Book (P/B)**: market cap divided by book value of equity. Most useful for asset-heavy businesses (banks, real estate). Less useful for asset-light businesses where book value undermeasures economic capital.
+
+**Price-to-Sales (P/S)**: market cap divided by revenue. Useful for unprofitable companies where earnings-based multiples can't be computed. Common in software and biotech.
+
+**Price-to-Earnings Growth (PEG)**: P/E divided by expected earnings growth rate. Adjusts P/E for growth expectations. PEG below 1 is sometimes interpreted as cheap; above 2 as expensive.
+
+::: {.practitioner-note}
+**A multiples comparison example**
+
+Three software-as-a-service companies, all in similar markets:
+
+| Company | Revenue Growth | Operating Margin | EV/Revenue | EV/EBITDA | P/E |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| Company A | 30% | 15% | 12x | 80x | 95x |
+| Company B | 20% | 25% | 10x | 40x | 50x |
+| Company C | 12% | 30% | 6x | 20x | 25x |
+
+Each company has different multiples reflecting its different growth-margin combination. Company A has the highest growth but lowest current margin; Company B is balanced; Company C is mature with the highest margin but slowest growth.
+
+The "right" multiple depends on what's being valued. If you believe the market is correctly pricing growth-vs.-margin tradeoffs, all three companies are "fairly" priced relative to each other. If you think growth is being overrewarded, Company C looks cheap. If you think growth durability is undervalued, Company A looks cheap.
+
+Multiples don't tell you the absolute right price. They tell you the relative pricing of comparable companies. The analytical work is in deciding which company's setup is most attractive given your view of which characteristics will be rewarded.
+:::
+
+## What Multiples Actually Measure
+
+A multiple is a compressed summary of expectations about future cash flows. The Gordon Growth equation tells us that for a stable-growth company:
+
+$$
+P/E = \frac{1}{r - g} \times \text{Payout Ratio}
+$$
+
+A higher multiple corresponds to either lower discount rate (less risk) or higher growth (more cash flow growth) or higher payout ratio (more cash to shareholders). Different companies trade at different multiples for these reasons.
+
+This means that comparing multiples across companies implicitly compares their underlying *combinations* of growth, risk, and payout. Two companies can have the same P/E for very different reasons:
+
+- Company X: high growth, high risk, low current payout — P/E of 20
+- Company Y: low growth, low risk, high payout — P/E of 20
+
+The same multiple, but very different businesses. Saying "both are fairly valued" is meaningless without specifying which growth-risk-payout combination is implied.
+
+## Selecting Comparables
+
+The most consequential decision in relative valuation is choosing the comparable set. Different comparables produce different "fair" multiples, and the choice often determines the conclusion.
+
+The criteria for good comparables:
+
+**Same industry**: must be in the same business. Apple's comparables are not just "tech companies" — they're consumer electronics manufacturers with software ecosystems.
+
+**Similar size**: small companies typically trade at different multiples than large companies in the same industry. Comparing a $1B company to $100B peers can produce misleading conclusions.
+
+**Similar growth profile**: a 25%-growing company shouldn't be compared to a 5%-growing company in multiples even within the same industry. The growth difference dominates.
+
+**Similar capital intensity**: companies with very different capital expenditure patterns have very different cash flow profiles and shouldn't be directly compared on EBITDA multiples.
+
+**Similar geographic exposure**: domestic-only companies often trade at different multiples than global ones.
+
+**Similar capital structure**: leverage affects equity multiples (P/E, P/B) but not enterprise value multiples (EV/EBITDA). When peer leverage varies, EV-based multiples are usually preferred.
+
+::: {.misconception}
+**Bad comparables produce confidently wrong valuations**
+
+A common pattern in retail equity analysis: take a company, find its industry's average P/E, conclude that the company is cheap or expensive relative to that average. This produces confidently wrong conclusions when the comparable set is poorly chosen.
+
+The classic example: comparing Amazon to "retailers" in the early 2010s would have produced multiples that suggested Amazon was massively overvalued. Amazon traded at P/E of 100+ when traditional retailers traded at 12-15x. By that comparison, Amazon was wildly expensive.
+
+The flaw was in the comparison set. Amazon was a different kind of business — its growth profile, business model, and competitive structure had little to do with traditional retail. Comparing it to retail peers produced multiples that seemed too high but were actually consistent with Amazon's underlying economics.
+
+The disciplined approach is to ask: what is this company *actually* doing, and which other companies are doing roughly the same thing? Sometimes the answer is that there are no good comparables, and you have to fall back on DCF or other methods. That's an acknowledgment of analytical limits, not a license to use bad comparables anyway.
+:::
+
+## Forward vs. Trailing Multiples
+
+Multiples can be calculated using either historical data (trailing) or estimated future data (forward).
+
+**Trailing multiples** use the last 12 months of actual results. They're objective (no estimates required) but may not reflect current conditions if recent results were unusually strong or weak.
+
+**Forward multiples** use analyst estimates of next 12 months' results. They reflect current expectations but depend on the accuracy of those estimates.
+
+For a stable, mature company, trailing and forward multiples are usually similar. For growing companies, forward multiples are typically lower (because expected earnings are higher than current earnings). For declining companies, forward multiples are higher.
+
+Most market commentary uses forward multiples because they incorporate expected business changes. The S&P 500's "P/E" quoted in financial media is almost always the forward P/E based on next 12 months' estimated earnings. Confusion between trailing and forward multiples is a common source of analytical error.
+
+## When Multiples Mislead
+
+Several patterns produce systematically misleading multiples:
+
+**Cyclical earnings**: companies whose earnings vary substantially with the business cycle look cheap on trailing P/E at peak earnings (when E is high) and expensive at trough earnings (when E is low). The multiple is exactly backwards from where it should be. Steel, automakers, and most other cyclicals exhibit this pattern.
+
+**One-time items**: a company with a large gain or loss in the last twelve months will have a distorted P/E that reflects the one-time event rather than ongoing earnings power. Analysts adjust for this with "core" or "underlying" earnings, but the adjustments themselves are judgment calls.
+
+**Negative earnings**: companies with negative earnings have undefined or negative P/E ratios. EV/Sales or EV/EBITDA can sometimes substitute, but valuing unprofitable companies via multiples is generally unreliable.
+
+**Mismeasured growth**: PEG ratios depend on growth estimates. Optimistic growth estimates make stocks look cheap on PEG even when they're not. The same forward P/E with 10% growth vs. 20% growth produces very different PEG conclusions, and which growth rate is "right" is itself contested.
+
+::: {.practitioner-note}
+**A cyclical earnings example**
+
+US Steel reports earnings in two scenarios:
+
+**Scenario A — peak cycle**: Steel prices have been high for two years. EPS = $5. Stock at $50 → P/E = 10. Looks cheap.
+
+**Scenario B — trough cycle**: Steel prices have collapsed. EPS = $0.50. Stock at $20 → P/E = 40. Looks expensive.
+
+The "true" earnings power across the cycle might be $2.50 per share. The peak-cycle P/E (10) understates the cyclically-adjusted valuation; the trough-cycle P/E (40) overstates it.
+
+The right framework for cyclicals is **mid-cycle earnings** — what the company would earn at average industry conditions. Stock price / mid-cycle EPS = mid-cycle P/E, which is the comparable framework. This requires more analytical work than just looking at trailing P/E, but it's the difference between useful and misleading analysis for cyclical industries.
+
+Buying steel companies on "low P/E" at peak earnings is a classic value trap. The earnings are high; they're about to fall; and the apparent cheapness is illusory.
+:::
+
+## What I Took Away From This Page
+
+Three things stuck with me:
+
+1. **Multiples are compressed expectations, not absolute values.** A P/E of 20 doesn't mean the stock is worth 20x earnings — it reflects implicit assumptions about discount rates, growth, and payout. Different multiples for different companies reflect different combinations of these.
+
+2. **Comparable selection determines conclusions.** Bad comparables produce confidently wrong valuations. The most consequential choice in relative valuation is which peer group to use, and getting that right requires real industry knowledge.
+
+3. **Cyclical earnings make multiples backwards.** Cyclical companies look cheap on trailing P/E at the peak and expensive at the trough — exactly the opposite of when they're actually attractive. Mid-cycle adjustments are necessary for these industries.
+
+## My Take
+
+What I find most useful about working through relative valuation is the discipline it imposes on comparing apples to apples. A P/E of 25 is meaningless in isolation. It's only meaningful in comparison to specific other companies or to historical norms for the same company. The analytical work is in setting up the right comparison, not in computing the multiple.
+
+For my own use, I treat multiples as the primary valuation framework with DCF as a sanity check. The reason is honesty about analytical capability: I can't reliably forecast cash flows 10 years out, but I can identify which companies look cheap or expensive relative to their reasonable peers. The relative comparison is something I can actually do; the absolute valuation requires me to forecast things I can't forecast accurately.
+
+This is a different framing than the textbook treatment, which often presents DCF as the gold standard and multiples as a shortcut. The honest version is that multiples *are* the primary tool because they reflect realistic forecasting capabilities, and DCF is a useful supplement when the comparable set is weak or when you want to stress-test specific assumptions. The order of priority depends on the question being asked and the data available — and on the analyst being honest about what they can actually estimate accurately.

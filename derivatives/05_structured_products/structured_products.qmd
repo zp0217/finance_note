@@ -1,0 +1,98 @@
+---
+title: "5. Structured Products"
+subtitle: "How derivatives are combined into engineered payoffs"
+---
+
+## What a Structured Product Actually Is
+
+A **structured product** is a packaged investment whose payoff is engineered by combining a debt instrument with one or more derivatives. The combination is sold as a single product, usually by an investment bank, to retail or institutional investors who want a payoff profile that doesn't exist as a standalone security.
+
+The simplest way I've found to think about structured products is: take the derivatives I've already covered in this section (forwards, options, swaps), wrap them in a bond-like wrapper, and sell the package as if it were a single security. The investor sees the headline payoff. Underneath, the issuer has built it from pieces I now know how to identify.
+
+This chapter is short because the building blocks are already covered. The point is to show how those blocks are recombined, who buys the combinations, and what's hidden in the combination that the headline doesn't show.
+
+## A Canonical Example: The Capital-Protected Note
+
+The most common structured product is a **capital-protected note** (sometimes called a principal-protected note, or PPN). The pitch is straightforward and persuasive: invest $\$100$, and at maturity you'll get *at least* your $\$100$ back, plus some upside if the underlying index rises.
+
+How is this constructed? The issuer takes the investor's $\$100$ and splits it:
+
+1. **A zero-coupon bond.** The issuer buys (or issues) a zero-coupon bond that will mature at $\$100$ on the same date as the note. If interest rates are 5% over a 5-year horizon, this zero costs around $\$78.35$ today.
+
+2. **A call option on the index.** The remaining $\$100 - \$78.35 = \$21.65$ is used to buy at-the-money call options on the index. These options provide the upside if the index rises.
+
+::: {.practitioner-note}
+**Numerical example**
+
+A 5-year capital-protected note linked to the S&P 500. Risk-free rate is 5%. Issuer's mechanics on each $\$100$ raised:
+
+- $\$78.35$ goes into a zero-coupon bond that returns $\$100$ at maturity. (Mathematically: $100 / 1.05^5 = 78.35$.)
+- $\$21.65$ is the *option budget* — used to buy call options on the S&P 500.
+
+Suppose 5-year ATM calls on the index cost $\$15$ per $\$100$ of index notional. Then $\$21.65$ buys $21.65 / 15 = 144\%$ of index notional in calls.
+
+The investor's payoff at maturity:
+
+- Index falls or stays flat: zero pays $\$100$, calls expire worthless. Investor gets $\$100$ back.
+- Index rises 30%: zero pays $\$100$, calls pay $1.44 \times 30\% = 43.2\%$ on the original $\$100$. Total: $\$143.20$.
+
+The marketing pitch — "100% of capital protected, with $1.44\times$ participation in S&P upside" — is mathematically what the structure delivers.
+:::
+
+But here are the things the pitch leaves out:
+
+- **Forgone yield.** The $\$78.35$ in the zero is locked up for 5 years earning the risk-free rate. The investor has given up the option to invest that money elsewhere.
+- **Forgone dividends.** The S&P returns are ex-dividend in option markets. If the index pays 1.5% per year, that is 7-8% over five years that the investor isn't getting.
+- **Issuer credit risk.** The bond isn't actually a Treasury — it's a debt obligation of the issuing bank. If the bank fails (think Lehman 2008), the "capital protection" disappears. The "protected" in capital-protected only applies if the issuer is solvent.
+- **Issuer margin.** The $\$21.65$ is not all spent on options. Some of it is the bank's profit margin on the structure. If the actual option cost is $\$18$, the bank pockets $\$3.65$ per $\$100$ raised, and the investor's effective participation rate falls.
+
+## Reverse-Engineering the Marketing
+
+The exercise that taught me the most about structured products is **reverse-engineering** them. Take the headline terms and figure out what derivatives are inside. Once I started doing this, the pricing of these products started to feel transparent.
+
+A few common structures:
+
+**Reverse Convertible.** "Earn 8% coupon, but get repaid in stock if the underlying falls below 80% of initial." Decomposition: bond + short OTM put. The investor is being paid the put premium (which shows up as the elevated coupon) in exchange for the obligation to buy the stock at 80% strike if it falls below. This is structurally a short-volatility position.
+
+**Auto-Callable Note.** "Coupon paid each year if the underlying is above 95% of initial; called automatically if it goes above 105%." Decomposition: bond + short complex options (often called *down-and-in* puts, plus call provisions). The math gets more complex, but the principle is the same: every "high coupon" is being paid for by the investor selling some option.
+
+**Dual-Currency Deposit.** "Earn 7% in USD, but get repaid in JPY at a fixed exchange rate if JPY weakens past a certain level." Decomposition: USD deposit + short FX put on JPY. The depositor is selling FX volatility.
+
+In every case, the elevated yield, the high participation rate, or the unusual upside is being paid for by some option or volatility position the investor is taking — whether they realize it or not. *There is no free lunch in structured products.* What looks like an enhanced return is always a transformed risk.
+
+## The Pricing Question
+
+Pricing a structured product is, in principle, just summing the values of its component pieces. Take the bond component, value it at current rates. Take the option components, value them at current implied vols. Add up. That is the *fair value* of the structure.
+
+The issuer's *offered price* is almost always higher than the fair value — the difference is the issuer's structuring fee. Estimates of this fee for retail-distributed structured products typically range from 2% to 6% of notional, sometimes more for complex structures. The fee is usually not disclosed.
+
+For an institutional investor with the resources to break down the components, the fair-value calculation is feasible and gives a real check on whether the structured product is offered at a reasonable price. For a retail investor, the components are usually opaque enough that this check is not practically possible — which is part of why these products are profitable for issuers.
+
+## What the Curriculum Is Trying to Get Across
+
+The CFA treatment of structured products focuses on the building blocks, and I think this is the right focus. The instruments themselves come and go — every cycle has its hot new structure, marketed as something fundamentally novel — but the underlying mathematics is always the same. A few specific structures I worked through:
+
+- **Credit-linked notes** — bonds whose principal repayment is tied to the performance of a credit reference. Decomposition: bond + short CDS protection.
+- **Equity-linked notes** — bonds with returns tied to equity performance. Decomposition: bond + equity options.
+- **Inflation-linked structures** — payoffs tied to inflation indices. Decomposition: bonds + inflation swaps.
+- **Hybrid bonds** — fixed-income securities with embedded equity options or convertibility features.
+
+In each case, the curriculum points out that the product is not a fundamentally new instrument. It is a *combination* of instruments already covered, packaged for a specific use case.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **Structured products are repackagings.** Every structured product is some combination of bonds, swaps, and options. Once I learned the building blocks, the products themselves became transparent — and the marketing pitches stopped feeling like magic.
+
+2. **The investor is almost always selling something.** When a structured product offers an "enhanced" return, the investor is selling some option, some piece of volatility, some embedded protection. The enhanced yield is the premium the investor is being paid for taking on a risk that may not be obvious.
+
+3. **The fees are real and usually invisible.** Structured products are profitable for issuers in part because the embedded fees are difficult for buyers to observe. A 4% structuring fee on a 5-year note is a meaningful drag on returns, and most retail buyers have no way to know it's there.
+
+## My Take
+
+Structured products are the area of derivatives where I am most cautious about my own ability to evaluate them. The math is straightforward in principle — sum the components, compare to the offered price — but the actual practice requires real-time access to derivative pricing, which most retail investors don't have. This is the asymmetry that keeps the business profitable for issuers.
+
+The case for structured products, in their best form, is that they let investors access exposures (e.g., capital-protected equity participation) that would be expensive to construct themselves. The case against them, in their worst form, is that they are vehicles for opaque fees and hidden short-volatility positions sold to investors who don't realize what they own.
+
+Both cases are real. The dividing line is whether the investor understands the components or not. If they do, the structure can be a useful tool. If they don't, the structure is mostly a way for the issuer to convert investor confusion into fees. The harder I work to identify the components in any given product, the more often the latter case turns out to be the right description. That is the lens I will be carrying into the [next chapter](../06_hedging_applications/hedging_applications.qmd), where I look at how derivatives are actually used by sophisticated institutions — who, unlike retail buyers, generally do know what's inside the package.

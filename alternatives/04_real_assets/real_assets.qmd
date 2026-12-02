@@ -1,0 +1,138 @@
+---
+title: "4. Real Assets"
+subtitle: "Real estate, infrastructure, commodities, and natural resources"
+---
+
+## What Real Assets Are
+
+Real assets are tangible, physical assets that derive their value from their intrinsic properties — usefulness, scarcity, productivity — rather than from contractual claims on someone else's cash flows. A bond is a financial asset (a contractual claim on coupon and principal payments). A share of stock is a financial asset (a residual claim on a corporation's cash flows). A piece of farmland, an office tower, a copper mine, a solar farm — these are real assets. Their value comes from what they physically produce or provide.
+
+The category is unified by a shared set of investment characteristics:
+
+- **Inflation linkage** — real asset values tend to track inflation more closely than financial assets, because the underlying goods and services they produce are themselves part of the inflation basket.
+- **Long duration** — most real assets have very long economic lives (decades for buildings; centuries for forests; perpetually for land).
+- **Heavy capital intensity** — they require large upfront investment and ongoing maintenance.
+- **Illiquidity** — real assets transact infrequently and at high cost, with no continuous public market.
+
+The four major sub-categories are real estate, infrastructure, commodities, and natural resources. Each has its own dynamics, but the structural reasons institutional investors hold them are similar across the category.
+
+## Real Estate
+
+Real estate is the largest real-asset category by global market value, estimated at $300+ trillion globally — larger than the combined value of all global stocks and bonds. It is also the real asset that most retail investors have direct exposure to through home ownership, even when they don't think of themselves as real-asset investors.
+
+**Investable forms:**
+
+- **Direct property ownership** — buying buildings, land, or homes outright
+- **Real estate investment trusts (REITs)** — publicly traded companies that own portfolios of real estate, distributing most of their income as dividends
+- **Private real estate funds** — closed-end funds, similar to private equity, that invest in property over multi-year holding periods
+- **Real estate debt** — loans secured by property (mortgages, CMBS)
+
+The major property types — office, retail, industrial, residential, hotel, specialty (data centers, cell towers, healthcare) — have different risk and return profiles, and their relative attractiveness shifts dramatically with macroeconomic conditions and structural change.
+
+::: {.practitioner-note}
+**A simplified real estate return decomposition**
+
+A real estate investment's total return is typically decomposed into three components:
+
+1. **Income return** — rental income net of operating costs, divided by property value. For a stabilized commercial building this is typically 4-8% annually.
+2. **Appreciation** — the change in property value over time, driven by NOI (net operating income) growth and changes in cap rates.
+3. **Leverage effect** — most institutional real estate is held with 50-70% debt; the leverage amplifies both income and appreciation returns (and losses).
+
+Worked example: a $10M property purchased with $3M equity and $7M debt at 5% interest.
+- Year 1 NOI: $600K (6% cap rate)
+- Interest expense: $350K
+- Cash income to equity: $250K, or 8.3% on $3M equity
+- Property appreciates 3% to $10.3M; equity value rises to $3.3M
+- Total equity return: $250K cash + $300K appreciation = $550K, or 18.3% on $3M
+
+The leverage transforms a 9% unlevered return ($600K + $300K on $10M) into an 18% levered return on the equity. This is the basic arithmetic of real estate investment — and it is why downturns in property values are so painful: the same leverage that amplifies returns in good years amplifies losses in bad years.
+:::
+
+## The Cap Rate Framework
+
+The single most important valuation concept in real estate is the **capitalization rate** (cap rate):
+
+$$
+\text{Cap Rate} = \frac{\text{Net Operating Income (NOI)}}{\text{Property Value}}
+$$
+
+A property with $600K of NOI selling for $10M trades at a 6% cap rate. Conceptually, the cap rate is roughly the unlevered yield on the property — what the buyer earns annually as a fraction of the price paid.
+
+Cap rates compress when investors are willing to pay higher prices for the same NOI (signaling optimism about future growth, low competing yields, or strong capital flows into real estate). They expand when investors demand more income relative to the price (signaling pessimism, rising rates, or weakening fundamentals).
+
+The relationship between cap rates and interest rates is loose but real. When interest rates fall, cap rates tend to fall too — because the alternative (bond yields) is less attractive, and because lower borrowing costs allow buyers to bid more for the same property. When rates rise, cap rates tend to expand. This is one of the cleanest real-asset linkages to broader monetary conditions.
+
+## Infrastructure
+
+Infrastructure investing means buying or building long-lived physical assets that provide essential services — toll roads, airports, seaports, power generation, water utilities, pipelines, telecom towers, fiber networks. The category has grown substantially over the past two decades as governments have shifted from owning these assets directly to leasing or selling them to private investors.
+
+The investment thesis is structural. Infrastructure assets typically have:
+
+- **Long contracted cash flows** — many infrastructure assets operate under regulated tariffs or long-term contracts, providing predictable income for 20-30+ years.
+- **Inflation pass-through** — most regulatory frameworks index tariffs to inflation, so infrastructure income rises with the price level.
+- **Limited competition** — it's hard to build a competing toll road next to an existing one.
+- **High entry barriers** — the capital required to enter the asset class deters most non-institutional capital.
+
+These characteristics make infrastructure attractive to long-horizon institutions like pension funds and sovereign wealth funds, which need durable cash flows that match their long-dated liabilities. The category is dominated by institutional capital — Australian and Canadian pension funds, in particular, have been pioneers in direct infrastructure investing.
+
+::: {.misconception}
+**Infrastructure isn't always "boring and stable"**
+
+The marketing case for infrastructure presents it as low-risk, bond-like, with stable inflation-linked cash flows. The reality varies considerably:
+
+- **Regulated utilities** approximately fit the description — predictable returns within tight bands.
+- **Demand-based infrastructure** — toll roads, airports — have substantial economic sensitivity. Toll road traffic in the 2008 recession fell 10-20%; airport passenger numbers in 2020 collapsed 60%+.
+- **Greenfield projects** (building from scratch) are venture-like in their risk profile — construction overruns, regulatory delays, and demand uncertainty can make returns highly variable.
+
+Lumping these together under "infrastructure" obscures very different risk profiles. The "stable" portion of infrastructure is a subset, and it is the smallest and most expensive sub-category.
+:::
+
+## Commodities
+
+Commodities are the most volatile and most specialized of the real asset categories. They include energy (oil, natural gas), metals (gold, copper, aluminum), agricultural products (wheat, corn, soybeans), and other tangible inputs to production.
+
+Direct ownership of commodities is operationally difficult — you can't easily store crude oil in your portfolio. Most commodity exposure is gained through futures contracts, ETFs that hold futures, or equity in companies that produce commodities. Each has its own challenges:
+
+- **Futures-based exposure** suffers from "roll yield" issues. When the futures curve is in contango (longer-dated contracts more expensive than near-dated), each rollover is a small loss. For oil in particular, this has historically eroded long-only commodity returns substantially.
+- **ETF exposure** inherits the same roll-yield problem if the ETF holds futures.
+- **Producer-equity exposure** is correlated with commodity prices but also exposed to operational, financial, and managerial factors of the specific companies.
+
+::: {.practitioner-note}
+**Why long oil futures hasn't worked over the long run**
+
+Crude oil prices have risen substantially over the past 30 years, but a long-only futures position in crude has not. The reason is the structural cost of rolling futures contracts.
+
+Oil futures spend most of the time in contango — meaning a contract for delivery 6 months out costs more than the spot price. Each time a long-only investor rolls their position from the expiring contract to the next one, they sell low and buy high, paying the contango "tax."
+
+Over 30 years, this roll cost has compounded to wipe out most of the spot-price gains. The S&P GSCI commodity index, which tracks long-only commodity futures positions, has substantially underperformed long-only equities despite the headline rise in commodity prices.
+
+The lesson: there is no straightforward way to "buy and hold" commodities. The structural costs of futures-based exposure are large, and producer-equity exposure carries equity risk on top of commodity risk.
+:::
+
+## Natural Resources
+
+Natural resources include timberland, farmland, mining royalties, water rights — productive assets that derive value from biological or geological growth over long periods. The category overlaps with commodities (which they ultimately produce) but has different investment characteristics because the assets themselves are durable.
+
+Timberland is the canonical institutional example. A pension fund that owns 100,000 acres of pine forest earns income from periodic harvests (typically every 30-50 years for timber), but the trees themselves grow physically over time, increasing the volume of harvestable wood by 4-8% per year. The biological return is real — and largely independent of financial markets.
+
+Farmland has similar characteristics. Returns come from a combination of cash rent (farmers paying to use the land) and land appreciation, both of which have historically outpaced inflation over long horizons.
+
+These categories are too small to materially affect most portfolios, and the investable supply is limited (most of the world's farmland is held by individual farmers; most timberland by paper companies or governments). They are most relevant as a small specialized allocation for very large institutional investors with deep operational expertise — TIAA, the Yale endowment, large sovereign wealth funds — rather than as a mainstream asset-class allocation.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **Real assets are inflation-linked, but only loosely.** The textbook claim that real assets hedge inflation is true on long horizons but fails over shorter ones. The cap-rate compression that drives real estate returns in low-rate environments can reverse rapidly when rates rise — even if inflation is also rising.
+
+2. **The label hides large differences.** "Real estate" includes office, retail, industrial, residential, and specialty types with very different fundamentals. "Infrastructure" includes regulated utilities and demand-based assets with vastly different risk profiles. The category is too broad to be useful for asset allocation; the subcategories matter more.
+
+3. **Commodities are operationally difficult to own.** Long-only commodity exposure via futures has historically delivered poor returns due to roll yield. The cleanest way to get commodity exposure is via producer equities, which carries its own equity-market exposure. There is no "buy and hold" commodity strategy that has worked well historically.
+
+## My Take
+
+What I find most interesting about real assets, having worked through them, is how much of the case for them turns on *long horizons*. The inflation-linkage argument, the illiquidity premium argument, the diversification argument — all become much stronger when the investor has decades to wait out cycles, and much weaker when the horizon is shorter.
+
+This is, again, the endowment-model framework I keep coming back to. Real assets work best for investors with effectively perpetual horizons (endowments, sovereign wealth funds), reasonable funding stability (so they don't have to liquidate during cyclical downturns), and the operational expertise to manage illiquid holdings. For everyone else, the case is weaker — and retail-accessible real-asset products (REIT funds, commodity ETFs, infrastructure mutual funds) typically capture a sanitized version of the asset class with much of the illiquidity premium stripped out.
+
+The honest framing is: real assets are an asset class for sophisticated, long-horizon investors. The marketing of "inflation hedges" and "diversification" to retail investors usually oversells what these products can actually deliver. The category is real and useful — but only for investors equipped to use it.

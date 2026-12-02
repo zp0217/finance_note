@@ -1,0 +1,160 @@
+---
+title: "2. Parity Conditions"
+subtitle: "Interest rate parity, purchasing power parity, and the Fisher effect"
+---
+
+## Why These Get a Whole Chapter
+
+The parity conditions are the closest thing FX has to first-principles theory. They are a small set of equilibrium relationships that, in principle, tie spot rates, forward rates, interest rates, and inflation rates together. Each one is a no-arbitrage or equilibrium argument that says *given* the values of certain other variables, the exchange rate must be at a particular level.
+
+I am going to walk through three: covered interest rate parity, uncovered interest rate parity, and purchasing power parity. The first one holds reliably and is the basis for forward FX pricing. The other two are equilibrium conditions that hold *on average over long periods* but fail dramatically over shorter ones. The gap between what the theory says and what the market does is itself one of the most interesting things about FX.
+
+## Covered Interest Rate Parity (CIP)
+
+Covered interest rate parity is the FX version of the no-arbitrage argument from [derivatives foundations](../../derivatives/01_foundations/foundations.qmd). It says: a forward exchange rate is determined entirely by the spot rate and the interest rate differential between the two currencies.
+
+The argument. Suppose I have $1 today and want to lock in some amount of euros for a year from now. I have two ways to do it:
+
+**Strategy A**. Convert dollars to euros at spot today. Invest in euro-denominated bonds at the European interest rate $r_{EUR}$. After one year, I have $\dfrac{1}{S} \cdot (1 + r_{EUR})$ euros, where $S$ is today's spot EUR/USD rate.
+
+**Strategy B**. Invest $1 in dollar-denominated bonds at $r_{USD}$. After one year, convert to euros at the forward rate $F$ that I locked in today. I have $\dfrac{1 + r_{USD}}{F}$ euros.
+
+Both strategies start with $1 and produce a known number of euros in one year. By no-arbitrage, the two amounts must be equal:
+
+$$
+\frac{1 + r_{EUR}}{S} = \frac{1 + r_{USD}}{F}
+$$
+
+Solving for $F$:
+
+$$
+F = S \cdot \frac{1 + r_{USD}}{1 + r_{EUR}}
+$$
+
+This is **covered interest rate parity**. It is the formula that determines forward FX prices in every textbook and almost all of practice.
+
+::: {.practitioner-note}
+**Numerical example**
+
+Spot EUR/USD = 1.1000. US 1-year rate = 5%. Eurozone 1-year rate = 3%. What is the 1-year forward?
+
+$$
+F = 1.10 \times \frac{1.05}{1.03} = 1.10 \times 1.01942 = 1.1214
+$$
+
+The forward is at 1.1214 — about 214 pips above spot. The euro is at a forward premium against the dollar, because dollar interest rates are higher.
+
+The intuition: if I lend dollars at 5% and lend euros at 3%, my dollar return is 2 percentage points higher. To prevent arbitrage, the dollar must be expected to *depreciate* against the euro by exactly that 2 percentage points over the year, locked in via the forward. The forward is set so that no riskless excess return exists.
+:::
+
+A useful approximation, when interest rates are not too high:
+
+$$
+\frac{F - S}{S} \approx r_{USD} - r_{EUR}
+$$
+
+The forward premium roughly equals the interest rate differential. Higher-yielding currencies trade at a *forward discount* — they are expected to weaken in the forward market by exactly the rate differential.
+
+## Why CIP Holds Tightly (Most of the Time)
+
+Covered interest rate parity holds extremely tightly under normal conditions. The reason is that any deviation creates a riskless arbitrage that any bank can execute: borrow in one currency, lend in the other, lock in the exchange rate via a forward. If CIP doesn't hold, this trade makes money for free, and competitive pressure closes the gap.
+
+The exceptions are revealing. CIP broke down severely during the 2008 financial crisis and again in March 2020. The cause was not a failure of the math but a failure of bank balance sheets — banks were too capital-constrained to borrow heavily in one currency to lend in another, even at apparent risk-free profit margins. The persistent post-2008 deviation in CIP, sometimes called the **cross-currency basis**, is now a permanent feature of FX markets and reflects the cost of bank balance sheet capacity rather than any market mispricing in the textbook sense.
+
+This is one of those cases where I had to update my mental model. CIP is *not* a pure no-arbitrage condition in modern markets. It is a no-arbitrage condition *conditional on bank balance sheet capacity being available*. When that capacity is constrained, CIP can deviate persistently.
+
+## Uncovered Interest Rate Parity (UIP)
+
+Uncovered interest rate parity is the cousin of CIP, but it makes a much stronger claim. It says that the *expected* spot exchange rate, $E[S_{t+1}]$, equals the forward rate:
+
+$$
+E[S_{t+1}] = F = S \cdot \frac{1 + r_{USD}}{1 + r_{EUR}}
+$$
+
+In other words: high-interest-rate currencies are expected to depreciate by exactly the interest rate differential, on average. The yield advantage from holding the high-rate currency is offset by an expected depreciation that wipes out the advantage.
+
+If UIP holds, there is no expected return to investing in a high-yielding currency. The interest income gained equals the FX loss expected.
+
+## Why UIP Fails
+
+UIP is the equilibrium condition that, empirically, most often does not hold. The famous **forward premium puzzle** documents that, on average, high-interest-rate currencies tend to *appreciate* in the short run rather than depreciate as UIP predicts. This is the basis for the carry trade — which I cover in detail in [chapter 4](../04_carry_and_hedging/carry_and_hedging.qmd).
+
+The empirical evidence is clear. Studies dating back to the 1980s have documented that, over horizons of 1 month to 1 year, high-yielding currencies have historically delivered positive excess returns, not zero. Why does this happen?
+
+Several explanations have been proposed:
+
+1. **Risk premium.** Holding a high-yielding currency is risky — it can crash suddenly. Investors demand a positive expected excess return to compensate for that risk. UIP fails because it assumes risk-neutrality.
+
+2. **Peso problem.** The historical sample doesn't include all the disastrous outcomes that *could* have happened. If the bad scenarios are rare but catastrophic, they show up in average returns over long-enough periods, but they look like a UIP violation in the meantime.
+
+3. **Slow-moving capital.** Capital doesn't flow fast enough between currencies to fully arbitrage interest rate differentials, especially in shorter time frames.
+
+The answer is probably some combination of all three. The practical consequence, though, is that UIP is *not* a reliable forecast of FX moves. The forward rate is not the market's best guess about the future spot rate. It is just the rate at which forwards must trade to prevent CIP arbitrage.
+
+## Purchasing Power Parity (PPP)
+
+Purchasing power parity is the long-run equilibrium condition. It says exchange rates should adjust so that a basket of goods costs the same in two countries when measured in a common currency.
+
+**Absolute PPP**. If a Big Mac costs $5 in the US and €4 in France, then EUR/USD should equal $5/€4 = 1.25. Otherwise, arbitrageurs could buy Big Macs in the cheaper country, ship them to the more expensive one, and profit. (The Economist's "Big Mac Index" is essentially absolute PPP applied to one product, used as a quick measure of currency over- or undervaluation.)
+
+**Relative PPP**. Less restrictive: it says the *change* in exchange rates over time should equal the difference in inflation rates between two countries. If US inflation is 3% and eurozone inflation is 1%, the dollar should depreciate against the euro by about 2% per year on average to keep purchasing power equal.
+
+$$
+\frac{\Delta S}{S} \approx \pi_{USD} - \pi_{EUR}
+$$
+
+::: {.practitioner-note}
+**Numerical example: relative PPP**
+
+In 2020, EUR/USD = 1.10. Over the next 5 years, US cumulative inflation is 18%, eurozone cumulative inflation is 12%.
+
+Relative PPP predicts the dollar should depreciate by about $18\% - 12\% = 6\%$ over five years.
+
+Predicted EUR/USD in 2025: $1.10 \times 1.06 = 1.166$.
+
+The actual rate may be very different — and usually is, in the short and medium run. PPP is a long-run benchmark, not a five-year forecast.
+:::
+
+## Why PPP Fails Over Short Horizons
+
+PPP is the textbook example of an equilibrium that holds in some asymptotic sense but is not useful for short-term forecasting. Several reasons:
+
+1. **Most goods aren't tradable.** A haircut, a hospital visit, a restaurant meal, real estate — most of GDP is non-tradable services. Their prices don't get arbitraged across borders, so they can drift apart from the law of one price for years.
+
+2. **Trade has costs.** Even tradable goods face shipping costs, tariffs, regulations. The "frictionless trade" PPP assumes is an idealization.
+
+3. **Different consumption baskets.** Inflation in the US measures a US consumption basket; inflation in France measures a French basket. Even if both inflation rates are calculated correctly, comparing them as if they measured the same thing introduces error.
+
+The consensus in academic FX research is that PPP holds *over very long horizons* (decades) but not over the horizons most market participants care about. A trader with a 6-month view cannot rely on PPP. A pension fund with a 30-year horizon for currency hedging arguably can.
+
+## The Fisher Effect (and Its International Version)
+
+The **Fisher effect** is not strictly an FX condition but it ties the parity conditions together. It says that the nominal interest rate equals the real interest rate plus expected inflation:
+
+$$
+r_{nominal} = r_{real} + E[\pi]
+$$
+
+The **international Fisher effect** then combines Fisher with UIP and relative PPP to argue that:
+
+- High-inflation countries have high nominal interest rates (Fisher).
+- High-inflation countries have weakening currencies (relative PPP).
+- High-interest-rate currencies are expected to depreciate (UIP).
+
+If all three hold, currency depreciation, inflation differentials, and interest rate differentials are all consistent — which is convenient theoretically. In practice, since UIP and PPP both fail in the short run, the international Fisher effect is more of a long-run check on consistency than a forecasting tool.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **CIP is a hard arbitrage condition. UIP and PPP are equilibrium conditions.** This is the most important distinction in the chapter. CIP holds because banks will arbitrage any deviation. UIP and PPP only hold "on average" or "in the long run" — and they fail systematically over the horizons that matter for most market participants.
+
+2. **The forward rate is not a forecast.** This took me a while to internalize. The forward is what CIP says it must be, given spot and rates. It contains no information about where the spot will actually go.
+
+3. **Parity violations are themselves trade opportunities.** Most active FX strategies are bets on parity conditions failing in particular ways. Carry trades bet on UIP failing. Macro funds bet on PPP-implied valuations being wrong over a multi-year horizon. Understanding which parity is being violated, why, and for how long, is much of what FX trading actually consists of.
+
+## My Take
+
+The parity conditions are interesting because they are the cleanest example I've seen in finance of *theory that is right in spirit but wrong in practice*. CIP holds. UIP and PPP, in their textbook forms, fail predictably. Yet they are still useful as benchmarks — the failures are systematic enough that they define profitable trading strategies, and the long-run averages pull market prices back toward the theoretical predictions over very long horizons.
+
+The takeaway I keep coming back to is that exchange rates are *path-dependent*. The fact that PPP and UIP hold over very long horizons and fail over short ones means that whether you make money on FX depends critically on the time horizon you're operating at, the leverage you're using, and your ability to survive the periods when the equilibrium is violated. That is a different kind of investment thesis from "this stock is undervalued" — and it requires a different kind of risk management. The next chapter, on what actually moves currencies in real time, gets into how to think about that path more concretely.

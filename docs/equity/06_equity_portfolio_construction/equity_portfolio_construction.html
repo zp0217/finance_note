@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Zoo Un Park">
+
+<title>6. Equity Portfolio Construction – Notes on Finance</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Notes on Finance</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fixed_income/index.html"> 
+<span class="menu-text">Fixed Income</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../equity/index.html"> 
+<span class="menu-text">Equity</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../derivatives/index.html"> 
+<span class="menu-text">Derivatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../alternatives/index.html"> 
+<span class="menu-text">Alternatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../portfolio_management/index.html"> 
+<span class="menu-text">Portfolio Management</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fx/index.html"> 
+<span class="menu-text">FX</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#why-construction-is-a-separate-question" id="toc-why-construction-is-a-separate-question" class="nav-link active" data-scroll-target="#why-construction-is-a-separate-question">Why Construction Is a Separate Question</a></li>
+  <li><a href="#active-vs.-passive" id="toc-active-vs.-passive" class="nav-link" data-scroll-target="#active-vs.-passive">Active vs.&nbsp;Passive</a></li>
+  <li><a href="#how-many-stocks-to-hold" id="toc-how-many-stocks-to-hold" class="nav-link" data-scroll-target="#how-many-stocks-to-hold">How Many Stocks to Hold</a></li>
+  <li><a href="#style-vs.-style-growth-value-and-quality" id="toc-style-vs.-style-growth-value-and-quality" class="nav-link" data-scroll-target="#style-vs.-style-growth-value-and-quality">Style vs.&nbsp;Style — Growth, Value, and Quality</a></li>
+  <li><a href="#sector-and-geographic-allocation" id="toc-sector-and-geographic-allocation" class="nav-link" data-scroll-target="#sector-and-geographic-allocation">Sector and Geographic Allocation</a></li>
+  <li><a href="#the-role-of-cash" id="toc-the-role-of-cash" class="nav-link" data-scroll-target="#the-role-of-cash">The Role of Cash</a></li>
+  <li><a href="#what-i-took-away-from-this-chapter" id="toc-what-i-took-away-from-this-chapter" class="nav-link" data-scroll-target="#what-i-took-away-from-this-chapter">What I Took Away From This Chapter</a></li>
+  <li><a href="#my-take" id="toc-my-take" class="nav-link" data-scroll-target="#my-take">My Take</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">6. Equity Portfolio Construction</h1>
+<p class="subtitle lead">Active vs.&nbsp;passive, concentration, and style</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Zoo Un Park </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="why-construction-is-a-separate-question" class="level2">
+<h2 class="anchored" data-anchor-id="why-construction-is-a-separate-question">Why Construction Is a Separate Question</h2>
+<p>The previous chapters covered how to analyze individual stocks. This chapter is different — it’s about how to combine those individual analyses into a coherent portfolio. The questions are:</p>
+<ul>
+<li>How many stocks should I hold?</li>
+<li>How concentrated or diversified should the portfolio be?</li>
+<li>Active management or passive indexing?</li>
+<li>What style or strategy approach makes sense?</li>
+</ul>
+<p>These questions don’t have universal answers. They depend on the investor’s edge (or lack of it), risk tolerance, time horizon, and circumstances. But there are frameworks for thinking about them rigorously, and there are common errors to avoid. This chapter walks through both.</p>
+</section>
+<section id="active-vs.-passive" class="level2">
+<h2 class="anchored" data-anchor-id="active-vs.-passive">Active vs.&nbsp;Passive</h2>
+<p>The first decision is whether to actively pick stocks or to passively hold an index. The empirical evidence is fairly conclusive on the aggregate question:</p>
+<p><strong>Most active equity managers underperform passive benchmarks after fees.</strong> The SPIVA reports (S&amp;P Indices Versus Active) consistently show that 70-90% of active equity managers fail to beat their benchmarks over 10-year periods. This isn’t because most managers have negative skill — it’s because their fees often exceed whatever skill they have, and because the dispersion in outcomes makes most managers’ nominally positive alpha statistically indistinguishable from luck (covered in the <a href="../../portfolio_management/04_performance_measurement/performance_measurement.html">performance measurement chapter</a>).</p>
+<p><strong>The case for passive is the strongest single argument in equity investing.</strong> For investors without genuine analytical edge, the rational default is to hold a low-cost index fund. This isn’t a controversial claim among informed observers — it’s the consensus position of academic finance and most thoughtful investment professionals.</p>
+<div class="misconception">
+<p><strong>The case for passive doesn’t mean active is impossible</strong></p>
+<p>A common misreading of the passive case: “since most active managers fail, active management is hopeless and shouldn’t be attempted.”</p>
+<p>This is too strong. Several things are true simultaneously:</p>
+<ul>
+<li>Most active managers underperform passive benchmarks after fees (true)</li>
+<li>A minority of active managers consistently outperform (also true)</li>
+<li>Identifying which managers will outperform in advance is difficult (also true)</li>
+<li>Some forms of active management have stronger empirical support than others (also true)</li>
+</ul>
+<p>The reasonable conclusion is: passive is the right default for most investors, but active can work for investors with genuine analytical edge or who can identify managers with edge. The practical question is whether <em>you</em> (or whoever you’d select to manage your money) is in the small minority that has demonstrable edge — and whether you can identify that edge before the fact rather than just observing it after.</p>
+<p>For most retail investors, the answer is no, and passive indexing is the correct choice. For professional investors with deep analytical resources, sustained focus, and demonstrated discipline, active management can produce real value. Both can be true; the framework should match the investor.</p>
+</div>
+</section>
+<section id="how-many-stocks-to-hold" class="level2">
+<h2 class="anchored" data-anchor-id="how-many-stocks-to-hold">How Many Stocks to Hold</h2>
+<p>For investors who do choose active management, the next question is portfolio concentration. The trade-off:</p>
+<p><strong>More concentrated portfolios</strong> (10-30 stocks): - Larger positions in your highest-conviction ideas - Higher dispersion of returns vs.&nbsp;benchmark - Less diversification, more idiosyncratic risk - Larger potential outperformance and larger potential underperformance</p>
+<p><strong>More diversified portfolios</strong> (50-200 stocks): - Smaller positions; lower idiosyncratic risk - More benchmark-like behavior (lower tracking error) - Less reliance on any single stock decision - Lower potential outperformance but also lower potential underperformance</p>
+<p>Academic research suggests that diversification benefits decline rapidly after about 20-30 holdings. A portfolio of 30 well-chosen stocks captures most of the diversification benefit available from US equities. Going from 30 to 100 holdings adds little additional diversification but substantially dilutes positions in the highest-conviction ideas.</p>
+<p>The implication: investors with genuine analytical edge benefit from concentrated portfolios. Their best ideas should drive returns. Investors without edge should diversify more — concentration without analytical conviction is just risk-taking, not informed investing.</p>
+<div class="practitioner-note">
+<p><strong>Position sizing in a concentrated portfolio</strong></p>
+<p>A 25-stock portfolio. Equal-weighted positions would be 4% each.</p>
+<p>In practice, position sizing reflects conviction:</p>
+<ul>
+<li>Highest conviction (5-7 ideas): 6-8% positions</li>
+<li>Medium conviction (10-15 ideas): 3-5% positions<br>
+</li>
+<li>Smaller positions (3-5 ideas): 2-3% positions</li>
+</ul>
+<p>This kind of asymmetric weighting concentrates risk in the highest-conviction ideas while still maintaining diversification. The risk is calibrated to the analyst’s confidence, not just to the number of holdings.</p>
+<p>Common errors in position sizing:</p>
+<ul>
+<li><strong>Anchoring on round numbers</strong> (5%, 10%) without thinking about underlying conviction</li>
+<li><strong>Letting winners drift to oversized positions</strong> without rebalancing — a 4% position that becomes 12% may need trimming</li>
+<li><strong>Loss-averse trimming</strong> — selling winners while holding losers, which is the opposite of what good investors do</li>
+<li><strong>“Conviction” not really meaning conviction</strong> — taking large positions without doing the work to justify them</li>
+</ul>
+<p>The disciplined approach: explicit position-sizing rules tied to conviction, regular rebalancing to maintain target sizes, and willingness to trim winners (and add to losers if the thesis still holds) to maintain the intended portfolio shape.</p>
+</div>
+</section>
+<section id="style-vs.-style-growth-value-and-quality" class="level2">
+<h2 class="anchored" data-anchor-id="style-vs.-style-growth-value-and-quality">Style vs.&nbsp;Style — Growth, Value, and Quality</h2>
+<p>Within active equity investing, several major style approaches exist:</p>
+<p><strong>Value investing</strong>: buying stocks that trade at low multiples relative to earnings, book value, or cash flow. The premise: these stocks have been overlooked or underestimated by the market and will revert toward fair value.</p>
+<p><strong>Growth investing</strong>: buying stocks of companies with above-average revenue or earnings growth, often at higher multiples. The premise: superior growth justifies premium prices, and the long-term compounding of growth produces strong returns.</p>
+<p><strong>Quality investing</strong>: focusing on companies with high returns on capital, strong balance sheets, and durable competitive advantages, regardless of valuation level. The premise: business quality dominates over long horizons.</p>
+<p><strong>GARP (Growth At a Reasonable Price)</strong>: combining elements of growth and value. Looking for growing companies that aren’t priced as if their growth is permanent.</p>
+<p>Each style has had periods of strong performance and periods of weakness. Value substantially underperformed growth from 2009-2020 — the longest sustained value drawdown in modern history. Growth then underperformed value briefly in 2022 before resuming leadership in 2023-2024. Style returns are heavily regime-dependent.</p>
+<p>The honest reading: no single style consistently dominates. Different styles work in different environments. Successful investors typically have a coherent style preference but recognize when conditions are unfavorable for their style and adjust expectations accordingly.</p>
+</section>
+<section id="sector-and-geographic-allocation" class="level2">
+<h2 class="anchored" data-anchor-id="sector-and-geographic-allocation">Sector and Geographic Allocation</h2>
+<p>Beyond stock picking, portfolio construction involves decisions about sector and geographic exposure.</p>
+<p><strong>Sector allocation</strong>: should the portfolio be balanced across sectors or concentrated in particular ones? A sector-balanced portfolio reduces sector-specific risk but may dilute exposure to the sectors where the analyst has the most insight. A concentrated portfolio leverages analytical edge but takes more sector risk.</p>
+<p><strong>Geographic allocation</strong>: should the portfolio be home-biased or globally diversified? US investors typically over-weight US equities in their portfolios — the so-called “home bias.” Whether this is rational or behavioral is debated. The case for home bias: lower information asymmetry about domestic companies, currency risk avoidance, tax considerations. The case against: foreign markets provide diversification and access to opportunities domestic markets don’t have.</p>
+<p>In practice, most US institutional portfolios hold 60-70% in US equities — heavily home-biased relative to the US share of global market cap (about 60% in 2024). For non-US investors, home bias is typically even more pronounced.</p>
+<div class="misconception">
+<p><strong>Geographic diversification provides less benefit than it used to</strong></p>
+<p>A common framing of geographic allocation: international equities provide meaningful diversification benefit. The empirical evidence is mixed.</p>
+<p>Cross-country equity correlations have risen substantially since the 1990s. Globalization, common monetary policy responses, and the dominance of multinational companies have produced equity markets that move together more than they used to. Major equity drawdowns (2008, 2020, 2022) hit US, European, and most Asian equity markets simultaneously.</p>
+<p>The correlation of US and developed-market equities is now roughly 0.85 over rolling 5-year periods — meaningful diversification, but much less than the 0.5-0.6 correlations of the 1990s. Emerging markets provide somewhat more diversification but also expose investors to currency and political risk that often dominates.</p>
+<p>The honest reading: international equity diversification still provides some benefit, but it’s smaller than textbook claims suggest. The bigger argument for international exposure is access to specific opportunities (Asian tech innovators, European luxury brands) that aren’t available domestically — not pure diversification benefit.</p>
+</div>
+</section>
+<section id="the-role-of-cash" class="level2">
+<h2 class="anchored" data-anchor-id="the-role-of-cash">The Role of Cash</h2>
+<p>A often-overlooked dimension of portfolio construction is cash. Most discussions of equity portfolios assume fully invested positions. In practice, holding cash has several legitimate purposes:</p>
+<p><strong>Optionality</strong>: cash provides the ability to take advantage of future opportunities. During market downturns, cash is the only asset that can be deployed at attractive prices. Investors who maintain cash reserves have purchased optionality on future market declines.</p>
+<p><strong>Risk management</strong>: holding 5-10% in cash reduces portfolio volatility without dramatically reducing expected returns. For investors approaching retirement or with shorter time horizons, this can be a sensible trade-off.</p>
+<p><strong>Behavioral discipline</strong>: cash on the sidelines makes it easier to stick with the strategy through drawdowns. Investors who are fully invested often panic-sell at market lows; investors with cash reserves are less prone to this.</p>
+<p>The textbook framework discourages cash holdings (they earn less than equities long-term). The behavioral and optional-value perspective is more friendly to cash. The right answer for any specific investor depends on their psychology, time horizon, and need for opportunity capital.</p>
+</section>
+<section id="what-i-took-away-from-this-chapter" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-took-away-from-this-chapter">What I Took Away From This Chapter</h2>
+<p>Three things stuck with me:</p>
+<ol type="1">
+<li><p><strong>Passive is the right default.</strong> Most investors don’t have analytical edge over the market, and most active managers don’t deliver alpha after fees. For the majority of retail investors, low-cost index funds are the rational choice. Active management is for investors with genuine edge, and identifying those investors in advance is hard.</p></li>
+<li><p><strong>Concentration should match conviction.</strong> Investors with edge benefit from concentrated portfolios; investors without edge should diversify. Position sizing should reflect actual conviction, not arbitrary equal weights or round numbers.</p></li>
+<li><p><strong>Style works regime-dependently.</strong> Value, growth, and quality each have favorable and unfavorable environments. Successful investors typically have a coherent style preference but recognize when conditions favor or disadvantage their approach.</p></li>
+</ol>
+</section>
+<section id="my-take" class="level2">
+<h2 class="anchored" data-anchor-id="my-take">My Take</h2>
+<p>What I find most useful about working through equity portfolio construction is the recognition that the <em>meta-decisions</em> (active vs.&nbsp;passive, concentrated vs.&nbsp;diversified, what style to pursue) often matter more than the individual stock decisions. An investor who chooses passive over active gets 90% of the right outcome with much less effort than an active investor who picks great stocks but pays excessive fees.</p>
+<p>For my own framework, I try to be honest about which kinds of edge I might or might not have. I don’t have analytical infrastructure comparable to large institutional shops; I can’t track quarterly developments across hundreds of companies; I don’t have access to management teams or industry experts. These are real disadvantages compared to professional investors. They argue for either passive indexing or for active investing in narrow areas where my circumstances actually provide advantages (long time horizon, willingness to be contrarian, ability to ignore short-term volatility).</p>
+<p>The deeper takeaway is that portfolio construction is itself a form of analytical work that requires the same rigor as individual stock analysis. The questions of how many stocks to hold, what styles to pursue, how to size positions — these are not just preferences. They have right answers for any specific investor, and the right answers depend on facts about that investor’s situation that should be specified explicitly. The discipline of equity investing, in this sense, isn’t just about picking the right stocks. It’s about constructing the portfolio that matches the investor’s actual edge, time horizon, and circumstances — and being honest when that means passive indexing rather than active stock-picking.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/c2db6c1e-8136-40b0-8fe1-da5d16f39c51\.netlify\.app\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Notes on Finance — Zoo Un Park</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

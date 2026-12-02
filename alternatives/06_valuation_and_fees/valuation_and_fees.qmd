@@ -1,0 +1,130 @@
+---
+title: "6. Valuation and Fees"
+subtitle: "How alternatives are marked, the 2-and-20 model, and what fees actually buy"
+---
+
+## Why This Chapter Matters Most
+
+Of all the chapters in this section, this is the one I think changes how I read the alternatives universe most. The strategy chapters cover *what* alternatives are. This chapter covers what they *cost* — and that is where most of the gap between reported and realized returns to investors actually lives.
+
+The two themes — valuation and fees — are connected because both determine how much of the underlying economic return ends up in investors' hands versus elsewhere. Valuation determines what the *gross* return looks like in any given period. Fees determine how much of that gross return is captured by the fund manager versus the investor. Both are areas where the alternatives industry has structural incentives that work against the investor's interest, and where careful analysis can change the case for the asset class substantially.
+
+## How Alternatives Are Valued
+
+Public market assets are valued by transactions: a stock is worth what it last traded for, a bond is worth its quoted bid-ask midpoint, a future is worth its settlement price. These are noisy in the short term, but they are real prices set by actual buyers and sellers in continuous auction.
+
+Private alternative assets are not valued this way. They cannot be — by construction, they don't trade continuously. Instead, they are valued by some combination of:
+
+- **Manager estimates**: the GP determines the value of each portfolio holding using whatever methodology the fund's offering documents specify
+- **Comparable transactions**: looking at recent sales of similar assets to infer value
+- **Discounted cash flow models**: projecting expected cash flows and discounting them at an assumed rate
+- **Independent appraisals**: hiring third-party valuation firms to provide opinions
+
+Each of these has limitations. Comparable transactions in private markets are infrequent and often non-public. DCF models are sensitive to assumptions about discount rates and growth rates. Independent appraisals are paid for by the fund and have implicit incentives to please the client. Manager estimates have obvious conflicts of interest.
+
+The result: reported NAVs of private alternative funds are *opinions about value*, not *measurements of price*. They smooth out the volatility of underlying economic conditions, lag market movements, and can deviate from realizable value by substantial amounts.
+
+::: {.misconception}
+**Reported alternatives volatility is a measurement artifact**
+
+A common claim about alternatives is that they have "lower volatility than public markets." This is technically true of *reported* returns but largely false of *underlying economic* returns.
+
+Consider private real estate. The S&P 500 has a long-run volatility of roughly 16%. Public REITs (which own real estate but trade in public markets) have similar volatility — roughly 18%. Private real estate funds (which own similar properties but report quarterly appraisal-based NAVs) report volatility of perhaps 8%.
+
+The economic exposure is essentially the same. The difference is that the public REIT is marked to whatever the market says every minute, while the private fund's mark moves slowly through quarterly appraisals. The "lower volatility" of the private fund is a measurement convention, not a true risk reduction.
+
+This matters because asset allocation models that take reported volatility at face value will overweight private alternatives — they look like they reduce portfolio risk when they really don't. This is sometimes called "volatility laundering," and it is one of the most consequential measurement issues in modern asset allocation.
+:::
+
+## Smoothing and Stale Pricing
+
+The smoothing problem extends beyond just volatility. Because private alternatives are marked infrequently, their reported returns *lag* market reality. When public markets crash in Q1, private fund NAVs typically don't fully reflect the change until Q3 or Q4. When public markets rebound, private fund NAVs lag the recovery similarly.
+
+This creates several specific issues for investors:
+
+**Optical diversification.** During a public market crash, an institutional portfolio appears to be holding up because the private alternatives haven't been remarked yet. The investor feels reassured. By the time the private remarks come through (3-6 months later), the public markets have already recovered, and the optical diversification disappears.
+
+**Procyclical capital calls.** When public markets crash, institutional investors need liquidity. Their public stocks and bonds have fallen, but their private fund commitments still need to be funded. They are forced to sell other assets at depressed prices to meet capital calls. The illiquid alternatives, far from cushioning the portfolio, *amplify* the stress on the liquid portion.
+
+**Mispriced rebalancing.** Asset allocation rebalancing rules that depend on reported NAVs can lead to perverse decisions. A portfolio that "should" be 60% public equity and 40% alternatives, when alternatives are reported at stale values, will actually be allocating in ways that are nothing like the policy target.
+
+These issues don't make alternatives bad investments. They do mean that asset allocation frameworks need to account for the measurement structure, not take reported numbers at face value. Sophisticated institutional investors increasingly use *unsmoothed* return series (statistically adjusted to remove the lagging effect) for asset allocation purposes, even though they report on a smoothed basis to stakeholders.
+
+## The 2-and-20 Fee Structure
+
+The standard alternative-fund fee structure has two components:
+
+**Management fee**: typically 2% per year on either committed capital (PE funds) or net asset value (hedge funds).
+
+**Performance fee** (carry): typically 20% of profits above a hurdle rate (often 8% for PE) or above a high-water mark (for hedge funds).
+
+The structure was designed for an environment with much smaller funds and much smaller industry assets. In its current form — applied across the trillions of dollars now invested in alternatives — it generates economics that have made the GPs of major firms among the wealthiest individuals in finance.
+
+::: {.practitioner-note}
+**The economics of a $10B PE fund**
+
+A $10B private equity fund collecting 2% management fees:
+- Annual management fees: $200M
+- Over a 10-year fund life: $2B in management fees alone, *before* any investment performance
+
+If the fund delivers a 15% gross IRR, generating $5B of profit above the 8% hurdle:
+- Carried interest (20% of $5B): $1B
+- Total fees over fund life: ~$3B on $10B of committed capital
+
+The GP captures roughly 30% of the gross profit before LPs see anything. For top-tier funds — where supply is constrained and demand exceeds available commitments — this is the price LPs are willing to pay for access. For mid-tier funds, the same fee structure applied to lower gross returns leaves much less for LPs after fees, and the case for the asset class becomes much harder to defend.
+:::
+
+## What Fees Actually Buy
+
+The question that determines whether 2-and-20 is reasonable is: what does the fee actually buy investors? The honest answer differs across categories:
+
+**For top-tier private equity** — access to the deal flow and operational expertise of GPs that have demonstrated ability to identify and improve portfolio companies. Top-quartile PE funds have historically generated returns that, even after fees, exceed public-equity benchmarks by meaningful margins. The fees, though high, are paying for genuine alpha.
+
+**For median private equity** — much weaker case. Median PE funds have historically delivered net returns roughly in line with or slightly below public equity, with much less liquidity and worse transparency. The fees are paying for access to private markets without the manager skill that justifies the cost.
+
+**For top-tier hedge funds** — payment for genuine specialized strategies (statistical arbitrage, distressed credit, certain macro funds) that retail investors cannot replicate. Top-tier hedge funds have generated alpha consistently over time.
+
+**For median hedge funds** — the case is weak. Aggregate hedge fund returns net of fees have been mediocre for the past 15+ years. The category in aggregate has not justified its fee load.
+
+**For real estate funds, infrastructure funds, private credit funds** — varies widely. The case strongest where managers have specialized origination capabilities or operational expertise; weakest where they are essentially levered passive vehicles charging active fees.
+
+The pattern is consistent across categories: top-quartile managers usually justify their fees; median managers often don't; bottom-quartile managers definitely don't. *Fee structures designed to compensate true skill end up overpaying for skill that often doesn't exist.* This is the central tension in alternatives.
+
+## Fee Innovation and Pressure
+
+Several pressures are pushing fee structures, slowly, toward investor-friendly forms:
+
+**LP-friendly terms**: Large institutional LPs negotiate fee discounts in exchange for size, early commitments, or concessions on terms. A typical $100M commitment to a $5B PE fund might pay 1.5% management + 15% carry rather than 2-and-20. Very large LPs can negotiate further.
+
+**Co-investment structures**: LPs invest alongside the GP in specific deals, paying lower or zero fees on the co-invested portion. This allows large LPs to effectively reduce their blended fee rate.
+
+**Specialized lower-fee structures**: Some PE managers have launched lower-fee structures targeting more passive strategies. These typically deliver lower expected returns but at much lower fee loads.
+
+**Listed alternatives**: Public BDCs (private credit), listed PE firms, and infrastructure REITs offer some access to alternatives exposure without the traditional fund fee load. These are imperfect substitutes — they trade with their own market frictions — but they have grown substantially.
+
+The pressure has been real but slow. The 2-and-20 structure has remained durable for 30+ years because the GPs who can charge it have alternative LPs eager to pay it. Until that demand weakens, fee structures will only erode at the margins.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **Reported alternatives volatility is misleading.** Private fund NAVs are smoothed, lagged, and based on appraisal rather than market prices. Asset allocation that takes reported volatility at face value will systematically overweight private alternatives. The right adjustment is non-trivial but matters enormously.
+
+2. **The 2-and-20 fee structure is durable but expensive.** Top-tier managers generate enough gross alpha to justify the fees. Median managers don't. The asset class case stands or falls on whether the LP can access top-tier managers — which most retail and many institutional investors cannot.
+
+3. **Alternatives valuations are opinions, not prices.** Investors who understand this can interpret reported numbers correctly. Those who don't will be regularly surprised by the gap between reported NAVs and realizable values, especially during stress.
+
+## My Take
+
+The valuation-and-fees chapter is where my overall view of alternatives crystallized. The category is genuinely useful for the investors who can use it well — long-horizon institutions with the resources to access top-tier managers, manage illiquidity, and look through smoothed reporting to economic reality. For these investors, the asset class delivers real benefits.
+
+For everyone else, the case is much weaker. Retail-accessible alternatives products typically capture the worst of both worlds: high fees, structural illiquidity, smoothed reporting that obscures real exposure, without the manager quality that justifies the costs. The "democratization of alternatives" is, more often than not, a way for the alternatives industry to expand its fee base without expanding the underlying value proposition.
+
+The framework I've developed for evaluating any alternatives investment, at this point, is simple:
+
+- What is the *underlying economic exposure*? (i.e., strip away the wrapper)
+- What is the *available substitute* in public markets? (i.e., a leveraged equity index, a public REIT, a high-yield bond fund)
+- What does the *fee load and illiquidity premium* add or subtract from that substitute? (i.e., the math of fee drag and illiquidity premium)
+- Is the *manager truly top-quartile*, or is this median manager exposure with top-quartile fees? (i.e., the harshest test)
+
+When I run this framework honestly, the case for alternatives narrows considerably. Not to zero — there are still situations where alternatives are clearly the right tool — but to a much smaller subset of investors and situations than the category's marketing suggests. That's a more conservative conclusion than I expected when I started this chapter, and it's the one I want to keep in mind as I read alternatives marketing in the future.

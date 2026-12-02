@@ -1,0 +1,142 @@
+---
+title: "2. Private Equity"
+subtitle: "Buyouts, venture capital, growth equity, and the LP/GP structure"
+---
+
+## What Private Equity Actually Is
+
+Private equity is investment in the equity of companies that are not traded on public markets. The category is large and heterogeneous — it covers everything from a $10 million seed-stage venture investment in a two-person startup to a $20 billion leveraged buyout of a Fortune 500 company. The unifying feature is that the equity is privately held, illiquid, and accessed through specialized investment funds with multi-year lock-ups.
+
+I'll cover the three major sub-strategies — leveraged buyouts, venture capital, and growth equity — but I want to start with the structure that all of them share, because that structure is what makes private equity a coherent category in the first place.
+
+## The Limited Partnership Structure
+
+Almost all private equity is invested through **limited partnerships** with a specific legal and economic structure that has barely changed since the industry's modern form took shape in the 1980s.
+
+**The General Partner (GP)** is the private equity firm itself — Blackstone, KKR, Carlyle, the smaller specialists. The GP raises a fund, sources deals, manages the investments, and eventually returns capital to investors. The GP commits its own capital to the fund (usually 1-5%) but its main economic interest comes from fees and carry on the larger fund.
+
+**The Limited Partners (LPs)** are the investors — pension funds, endowments, sovereign wealth funds, family offices, fund-of-funds. They commit capital to the fund but have limited involvement in investment decisions. Their liability is capped at their committed capital, which is the legal protection that makes the structure attractive to institutional investors.
+
+**The Fund** itself is a 10-12 year vehicle. The first 4-5 years (the "investment period") is when the GP calls capital and makes investments. The remainder (the "harvest period") is when those investments are exited and capital is returned to LPs. There is no daily NAV, no redemption rights, and no liquid market for LP interests (though a secondary market does exist, at substantial discounts during stress).
+
+::: {.practitioner-note}
+**The J-curve**
+
+A characteristic feature of private equity returns is the **J-curve**: in the early years of a fund, returns are negative because management fees are being charged against capital that hasn't yet been deployed productively. Returns turn positive as investments are made and start to mature, then accelerate as exits begin in years 5-8.
+
+For an investor evaluating a 3-year-old fund's reported return of -5%, this is not necessarily a bad outcome — it may be the J-curve playing out exactly as expected. The metric to watch is the comparison of the fund's J-curve to similar-vintage peers, not the absolute return number alone.
+
+This is also why measuring private equity performance is harder than measuring public-market performance: the appropriate benchmark is *vintage-year cohort*, not a calendar-year return comparison.
+:::
+
+## Leveraged Buyouts (LBOs)
+
+A leveraged buyout is the acquisition of a company using a combination of equity and a substantial amount of debt, where the debt is secured against the assets and cash flows of the acquired company itself. The LBO is the largest sub-category of private equity by capital invested.
+
+The mechanics. A PE fund identifies a target company with stable cash flows. It acquires the company at a negotiated price, financing the purchase with perhaps 50-70% debt and 30-50% equity from the fund. The target company then uses its operating cash flows to service the debt over a holding period of typically 4-7 years. At the end, the company is sold — to a strategic buyer, to another PE fund (a "secondary buyout"), or via IPO — and the equity proceeds are distributed back to LPs.
+
+::: {.practitioner-note}
+**A simplified LBO numerical example**
+
+A PE fund acquires a company with $100M in EBITDA at 8x EBITDA = $800M enterprise value.
+
+**Initial structure:**
+- Total purchase price: $800M
+- Debt financed: $480M (60% of EV, 4.8x EBITDA)
+- Equity invested: $320M (40% of EV, from the PE fund)
+
+**Over 5 years**, the company:
+- Grows EBITDA from $100M to $130M (3% annual growth, modestly above industry)
+- Pays down $200M of debt using free cash flow
+- New debt level: $280M
+
+**Exit at year 5**, sold at the same 8x EBITDA multiple:
+- Enterprise value: $130M × 8 = $1,040M
+- Less remaining debt: $280M
+- Equity proceeds: $760M
+
+**Return on equity**: $760M / $320M = 2.4x in 5 years, or roughly 19% IRR.
+
+The key drivers of this return:
+1. **EBITDA growth** (operations): contributed about $30M × 8 = $240M of the $440M equity gain
+2. **Debt paydown** (financial engineering): contributed $200M
+3. **Multiple expansion**: zero in this example (multiple held constant)
+
+If the multiple had expanded from 8x to 9x ("multiple arbitrage"), the equity return would jump to roughly $890M, or 2.8x — and that gain came purely from the entry/exit pricing, not from operational improvement.
+:::
+
+The decomposition above is the source of one of the most common critiques of buyout returns: how much of the return is **operational improvement** versus how much is **leverage** and **multiple expansion**?
+
+Empirical work on LBO returns suggests the breakdown is roughly:
+- 40-50% from operational improvement (margin expansion, growth)
+- 30-40% from financial engineering (leverage, debt paydown)
+- 10-20% from multiple expansion or contraction
+
+This is more flattering to the operational case than critics suggest, but also less flattering than GPs' marketing materials. The "value creation" is real but is mixed with substantial leverage exposure that retail investors can replicate themselves with margin loans on small-cap value indexes.
+
+## Venture Capital
+
+Venture capital is investment in early-stage and growth-stage private companies, generally without the use of leverage. The economic structure is the same LP/GP form, but the investment philosophy is fundamentally different.
+
+VC investments are made in small amounts (often $1-50M) across many companies, expecting that most will fail outright, some will return their cost, and a small number will produce outsized returns that drive the entire fund. This is the famous **power-law distribution** of VC returns: in a typical fund of 30-50 investments, perhaps 1-3 deals will generate 80%+ of all returns.
+
+::: {.misconception}
+**VC returns are not normal — they're extreme**
+
+The instinct to think about VC the way one thinks about public equity — average return, volatility, diversification — fails badly because the return distribution is not even approximately normal.
+
+Empirical data on venture capital fund returns shows enormous dispersion:
+- Top quartile VC funds have historically returned 25%+ IRR
+- Bottom quartile VC funds have returned negative IRR
+- The median is around 8-10% IRR — comparable to, or slightly below, public equity
+
+Almost all of the value in venture capital is concentrated in top-quartile managers. Picking the wrong manager doesn't get you a slightly worse outcome — it gets you a substantially worse outcome. This is why "access to top-tier funds" is the single most important factor in venture capital investing, and why retail-accessible VC products struggle to deliver the headline returns of the asset class.
+:::
+
+The strategy bet underneath venture capital is that very few innovations create most of the economic value, and the funds that can identify and back those innovations early can capture extraordinary returns. This bet has worked over multi-decade horizons — venture capital has historically produced strong returns for top-tier funds — but the distribution of those returns across funds is so wide that aggregate performance numbers are misleading.
+
+## Growth Equity
+
+Growth equity sits between buyouts and venture capital. The investments are typically minority stakes in established, profitable, growing companies — usually expanding into new markets or making strategic acquisitions. Growth equity uses less leverage than buyouts and takes less existential risk than venture capital.
+
+The economics are intermediate: lower target returns than VC (typically 20-25% gross IRR vs. 30%+), lower risk, more predictable outcomes. Growth equity has been the fastest-growing segment of private equity over the past decade, partly because the supply of mature companies willing to take on debt-heavy LBO structures has tightened, and partly because LPs have demanded strategies with more consistent return profiles.
+
+## Fees and the Net-of-Fees Question
+
+The standard private equity fee structure is **2-and-20**: a 2% annual management fee on committed capital, plus a 20% share of profits above a "hurdle rate" (typically 8%). This is, in absolute terms, an enormous fee load.
+
+::: {.practitioner-note}
+**The real cost of 2-and-20**
+
+Consider a 10-year fund that grosses 15% IRR before fees:
+
+- Annual management fee: 2% per year on committed capital, accumulating over the fund's life. This costs roughly 2 percentage points off the gross return.
+- Carry: 20% of profits above an 8% hurdle. On a 15% gross return, that's 20% of 7 percentage points = 1.4 percentage points.
+- Net IRR: roughly 15% - 2% - 1.4% = 11.6%
+
+The fund's GP captured roughly 23% of the gross return (3.4 percentage points out of 15). The LP earned 11.6% on their capital — still attractive, but a far cry from the 15% gross.
+
+The fee structure is what gives PE its reputation as expensive. The implicit argument for it is that top-tier GPs can deliver gross returns high enough that even after this fee load, net returns beat the public-equity alternative. Empirically, this has been true for top-quartile managers and false for bottom-quartile managers — which is why manager selection is so consequential.
+:::
+
+The criticism of 2-and-20 has intensified in recent years. Several forces are pushing fees lower at the margins: large institutional LPs negotiating fee discounts in exchange for larger commitments, growing competition from passive private equity products (replication strategies, listed PE), and increasing transparency requirements that force fee disclosure.
+
+The structure has been remarkably durable nonetheless, partly because the GPs who can charge it are the ones with strong track records — and LPs are willing to pay premium fees for premium access. The fee structure is, in some ways, a *signal* of quality: GPs who can fill funds at full fees are by definition in higher demand.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **PE returns are a stack of three things: operations, leverage, and multiple expansion.** Decomposing reported returns into these three components is the most useful analytical frame. It tells you what the GP is actually being paid for.
+
+2. **The dispersion in PE manager performance is enormous.** Top-quartile and bottom-quartile funds within the same vintage and strategy can have 15+ percentage point differences in net IRR. Manager selection matters more than asset class selection.
+
+3. **2-and-20 is a real cost.** Even successful PE funds give up roughly 25-30% of their gross returns to fees. The case for PE is not "higher returns" — it is "higher returns *net of fees* via the illiquidity premium and access to top-tier managers." Both qualifications matter.
+
+## My Take
+
+What I find most striking about private equity, having worked through it carefully, is how much of the analytical work depends on data that LPs don't have access to in real time. Reported returns lag by 6-12 months. Manager track records are heavily curated by selection bias (failed funds are quietly closed; successful ones are heavily marketed). True economic exposures are obscured by the illiquidity of the underlying assets.
+
+This is the part of finance where institutional knowledge matters most. A sophisticated LP at a large endowment, with relationships across the GP universe, has access to information about manager quality, deal flow, and emerging strategies that no public-markets investor has. They can also negotiate access to funds that are not open to other investors. Their advantage is partly informational, partly relational, and largely durable.
+
+For everyone else — and especially for retail investors looking at "democratized" PE products — the relevant question is whether the available products provide access to *that same information advantage*, and the honest answer is usually no. The case for retail PE access is much weaker than the marketing suggests. The case for institutional PE allocations, executed well, is much stronger than skeptics claim. Both can be true at the same time, and reconciling them is most of what understanding the asset class consists of.

@@ -1,0 +1,131 @@
+---
+title: "4. Swaps"
+subtitle: "Interest rate swaps, currency swaps, and credit default swaps"
+---
+
+## Why Swaps Are Worth a Whole Chapter
+
+Of all the derivatives in this section, swaps are the ones the public knows the least about and the ones that move the most money. Global interest rate swap notional outstanding is in the hundreds of trillions of dollars — far larger than the global stock market. Most of that volume is invisible to retail. Swaps are the plumbing that lets banks, corporations, pension funds, and governments manage their interest rate, currency, and credit exposures, and most of it happens in OTC markets that don't show up in headlines.
+
+A swap is an agreement to exchange one stream of cash flows for another over a specified period of time. That definition sounds bland, but the implications are large: by exchanging cash flows, two parties can effectively transform one type of exposure into another without selling or buying the underlying assets.
+
+I think of a swap as a *strip of forwards*. An interest rate swap is a series of forward agreements on interest rates, all priced together. A currency swap is a series of forward FX exchanges. Once that frame is in place, the no-arbitrage logic from the [foundations chapter](../01_foundations/foundations.qmd) extends naturally.
+
+## Interest Rate Swaps
+
+The most common swap is the **plain vanilla interest rate swap**: one party pays a fixed rate, the other pays a floating rate (typically a benchmark like SOFR), both calculated on the same notional principal. The notional itself is never exchanged — it is just a reference amount used to compute the cash flows.
+
+::: {.practitioner-note}
+**Numerical example**
+
+Two parties agree to a 5-year swap on a $\$100$ million notional. The fixed leg pays 4% annually. The floating leg pays SOFR (whatever it resets to each period). Payments are exchanged annually.
+
+- **Year 1**: SOFR resets to 5%. Floating leg owes $\$5$M, fixed leg owes $\$4$M. Net: floating-payer pays $\$1$M to fixed-payer.
+- **Year 2**: SOFR resets to 3%. Floating leg owes $\$3$M, fixed leg owes $\$4$M. Net: fixed-payer pays $\$1$M to floating-payer.
+- **Year 3**: SOFR resets to 4%. Both legs owe $\$4$M. Net: $\$0$.
+
+And so on. The notional principal of $\$100$M never changes hands. Only the net difference of the interest legs is exchanged each period.
+:::
+
+**Why anyone uses these.** Suppose I am a corporate borrower with $\$100$M of floating-rate debt at SOFR + 1%, and I want certainty about my future interest expense. I can enter into the swap above as the fixed-rate payer. My total payment becomes:
+
+- I pay SOFR + 1% to my lenders
+- I pay 4% fixed to the swap counterparty
+- I receive SOFR from the swap counterparty
+
+Net: I pay 4% + 1% = 5% fixed, regardless of what SOFR does. The swap has *converted* my floating-rate debt into fixed-rate debt without me having to refinance the underlying loan.
+
+Banks do the opposite all the time. A bank that has issued fixed-rate certificates of deposit but lends at floating rates uses swaps to align the two — paying fixed via the swap, receiving floating, neutralizing the rate mismatch.
+
+## Pricing a Swap at Inception
+
+The fixed rate on a vanilla swap is set so that the swap has zero value at inception. The argument is the same no-arbitrage logic that has appeared throughout this section.
+
+The fixed leg is equivalent to a stream of fixed coupon payments. The floating leg is equivalent to a stream of floating coupon payments. By setting the fixed rate equal to the **par swap rate** — the rate at which the present values of the two streams are equal — neither party has to pay the other anything to enter the trade.
+
+Mathematically:
+
+$$
+PV(\text{fixed leg}) = PV(\text{floating leg})
+$$
+
+For a swap with annual payments and the same payment dates on both legs:
+
+$$
+\sum_{t=1}^{N} \frac{C_{\text{fixed}}}{(1+r_t)^t} = \sum_{t=1}^{N} \frac{F_t}{(1+r_t)^t}
+$$
+
+where $C_{\text{fixed}}$ is the fixed payment, $F_t$ is the expected floating payment at time $t$ (which can be derived from the forward curve), and $r_t$ is the discount rate to time $t$.
+
+The fixed rate that makes this equation hold is the swap rate, and it tracks closely with government bond yields of equivalent maturity (with a spread reflecting credit and liquidity differences).
+
+## Valuing an Existing Swap
+
+After a swap is entered, market rates move, and the swap takes on positive or negative value to one side.
+
+The value of a swap at any point in time is just the difference between the present value of the leg you receive and the present value of the leg you pay. If rates have risen since I entered as the fixed-rate payer, my fixed payments are below current market rates, the floating payments I am receiving have risen — the swap has positive value to me. If rates have fallen, the swap has negative value.
+
+This is the same mark-to-market logic as for a forward. Swaps are essentially a strip of forwards, and they revalue the same way.
+
+## Currency Swaps
+
+A **currency swap** exchanges interest payments and (usually) principal in two different currencies. Unlike interest rate swaps, the principal *is* exchanged — at the start, at the end, or both.
+
+A common setup: a US company that wants to issue debt in Europe, or a European company that wants to fund a US subsidiary, can each issue debt in their home currency (where they have better credit recognition) and then swap into the other currency.
+
+::: {.practitioner-note}
+**Numerical example**
+
+A US company wants $\$100$M in EUR funding. A French company wants $\$100$M-equivalent in USD funding. Each issues bonds in their home currency at favorable local rates. They then enter a currency swap:
+
+- Initial exchange (at spot rate of $1 \text{EUR} = \$1.10$): US company gives $\$100$M to French company, receives $\$\$90.91$M in EUR (= 100/1.10).
+- Periodic interest payments: each pays the other the local-currency interest on the principal received.
+- Final exchange: principals are returned at the original exchange rate.
+
+Each company ends up with funding in the currency it actually wanted, at rates close to what the *other* company would have paid in that currency directly. Both parties save on financing costs by exploiting their relative-credit advantages in their home markets.
+:::
+
+Currency swaps are the workhorse of cross-border corporate finance. They are also a major tool for central banks managing FX reserves and for financial institutions hedging foreign-currency assets and liabilities.
+
+## Credit Default Swaps
+
+A **credit default swap (CDS)** is a contract where one party (the protection buyer) pays a regular premium to the other (the protection seller) in exchange for a payoff if a specified reference entity has a "credit event" — typically a bond default or restructuring.
+
+CDS look like insurance, and the analogy is largely correct, with one important twist: you do not need to own the underlying bond to buy CDS protection on it. This means CDS can be used to take pure speculative views on credit, not just to hedge.
+
+::: {.practitioner-note}
+**Numerical example**
+
+I buy 5-year CDS protection on $\$10$M notional of a corporation's debt. The CDS spread is 200 basis points (2%). I pay $\$200{,}000$ per year (typically quarterly) to the protection seller.
+
+- If the company doesn't default: I pay $\$200{,}000 \times 5 = \$1$M total, get nothing back. The CDS expires.
+- If the company defaults in year 3: the protection seller pays me $\$10$M minus the recovery rate on the defaulted bonds (typically 30-40%). If recovery is 40%, I receive $\$10\text{M} \times (1 - 0.40) = \$6$M. I have paid 3 years of premium = $\$600{,}000$. Net: I gain $\$5.4$M.
+:::
+
+CDS spreads are watched closely as a market-implied measure of credit risk. A widening CDS spread on a country or corporation signals that the market is pricing in higher default risk. When sovereign CDS spreads on Greek debt blew out in 2010, that was the market saying default was becoming a real possibility — and it was a leading indicator that headline news caught up to weeks later.
+
+CDS were also at the center of the 2008 financial crisis. AIG had sold massive amounts of CDS protection on mortgage-backed securities, without holding adequate capital against the possibility of widespread defaults. When defaults arrived, AIG faced collateral calls it couldn't meet, and required a federal bailout to avoid bringing down the entire CDS market with it. The lesson is not that CDS are bad — they are useful instruments — but that selling protection without capitalization is the same as selling insurance without reserves, and the consequences are similar.
+
+## Why Swaps Get Cleared Now
+
+Before 2008, almost all swaps were bilateral OTC contracts. A bank and a corporation would enter a swap and remain counterparties to each other for the life of the contract — meaning each party had counterparty exposure to the other for potentially decades.
+
+After 2008, most standardized swaps (especially interest rate swaps) are required to be **centrally cleared**: both parties face a central counterparty (CCP) instead of each other. The CCP collects margin from both sides and stands as the buyer to every seller and the seller to every buyer. If one side defaults, the CCP makes the other side whole, drawing on margin and a default fund.
+
+This is why interest rate swap markets are not the systemic-risk story they once were. The instruments are still OTC in the sense that they are negotiated bilaterally, but the counterparty structure has been industrialized along the lines of futures markets. CDS clearing has lagged behind, partly because of the more complex risk profile, but the direction of regulatory pressure is the same.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **Swaps are strips of forwards.** Once that frame is in place, the pricing logic, the mark-to-market behavior, and the risk profile all follow naturally from the forward chapter.
+
+2. **Swaps are infrastructure, not speculation.** Most swap notional outstanding is being used to align cash flows — converting fixed to floating or vice versa, swapping currencies, hedging credit exposures. The speculative use cases exist but are a small share of total volume.
+
+3. **Counterparty risk is the real risk in swaps.** The market risk of a swap can be measured and hedged. The risk that the counterparty defaults — especially over a 30-year swap — is harder to hedge and is what almost brought the system down in 2008. Central clearing exists precisely to socialize that risk.
+
+## My Take
+
+Swaps are the part of derivatives where the contrast between the textbook treatment and the real world is largest. The textbook treats a swap as a clean exchange of cash flows, priced cleanly off discount curves. The real-world swap involves credit valuation adjustments, funding valuation adjustments, collateral agreements, optional break clauses, and a stack of legal documentation that runs to hundreds of pages. None of that complexity changes the basic economics, but it does change who can do what kinds of trades and at what cost.
+
+The thing I find most interesting about swaps, though, is how they reveal the *integrated* nature of modern finance. A US pension fund's choice of bond duration depends on swap markets. A European bank's lending decisions depend on cross-currency basis spreads. A corporation's choice of debt issuance currency depends on the shape of the cross-currency swap curve. Swaps are not a separate market — they are the connective tissue that lets all the other markets talk to each other. Understanding them is what made me realize how much of finance is plumbing rather than investment thesis.

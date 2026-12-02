@@ -1,0 +1,161 @@
+---
+title: "4. Carry and Hedging"
+subtitle: "The carry trade, FX hedging strategies, and the trade-offs each one makes"
+---
+
+## Two Sides of the Same Coin
+
+This chapter covers two topics that look unrelated but are actually mirror images of each other. The **carry trade** is a strategy of being deliberately exposed to FX risk in pursuit of an interest-rate differential. **FX hedging** is the practice of removing FX exposure from a position that has it as a byproduct. The first wants currency risk. The second wants to eliminate it. Both are built on the same underlying mechanics — and both can be analyzed with the parity conditions from [chapter 2](../02_parity_conditions/parity_conditions.qmd).
+
+I'll cover the carry trade first, because it's the more vivid use case, and then turn to the more mundane but more economically important question of hedging.
+
+## The Carry Trade
+
+The carry trade is the simplest unhedged strategy in FX. The trader borrows in a low-yielding currency, converts to a high-yielding currency, and earns the interest rate differential. As long as the high-yielding currency doesn't depreciate by more than the differential, the trade is profitable.
+
+The classic example is borrowing yen at near-zero rates, converting to Australian dollars at 4% yields, and pocketing the spread. The trader makes the carry as long as AUD/JPY stays roughly flat, makes more if AUD appreciates, and loses if AUD weakens by more than the carry.
+
+::: {.practitioner-note}
+**Numerical example**
+
+A trader borrows ¥100 million at 0.5% to fund a 1-year position in AUD at 4.5% interest. AUD/JPY spot = 100.
+
+Convert: ¥100M / 100 = AUD 1,000,000.
+Invest at 4.5%: AUD 1,045,000 at year-end.
+Cost of yen borrowing: ¥100M × 1.005 = ¥100.5M to repay.
+
+**Scenario A**: AUD/JPY unchanged at 100 in 1 year.
+- AUD 1,045,000 × 100 = ¥104,500,000
+- Repay ¥100,500,000
+- Profit: ¥4,000,000 (≈4% on the original borrowing)
+
+**Scenario B**: AUD weakens to AUD/JPY = 95.
+- AUD 1,045,000 × 95 = ¥99,275,000
+- Repay ¥100,500,000
+- Loss: ¥1,225,000
+
+**Scenario C**: AUD strengthens to AUD/JPY = 105.
+- AUD 1,045,000 × 105 = ¥109,725,000
+- Repay ¥100,500,000
+- Profit: ¥9,225,000
+
+The trade is profitable as long as AUD doesn't depreciate by more than about 4% — the breakeven matches the interest rate differential, exactly as UIP would predict.
+:::
+
+## Why Carry Trades Have Worked
+
+If uncovered interest rate parity held, the carry trade would have zero expected return. The high-yielding currency would, on average, depreciate by exactly the interest rate differential.
+
+Empirically, this is not what happens. Across major currencies, decades of data show that high-yielding currencies have, on average, *not* depreciated by the full interest rate differential. The carry trade has historically produced positive expected returns. This is the **forward premium puzzle** I introduced in chapter 2.
+
+Why the puzzle exists is contested. The most-cited explanations:
+
+1. **The carry trade is actually risky.** Returns aren't really "free money" — they compensate for the risk of sudden currency crashes. High-yielders tend to crash hard during global stress events, when carry-trade unwinds happen all at once.
+
+2. **Slow capital adjustment.** It takes time for capital to flow to higher-yielding currencies in volumes large enough to push their values up to UIP-implied levels.
+
+3. **Survivorship in the data.** The currencies that have stayed liquid and tradable enough to study have, by selection, been the ones that didn't crash badly. Currencies that did crash are dropped from datasets.
+
+Whatever the reason, the carry trade has been a real source of returns for systematic FX strategies, with a long-run Sharpe ratio of roughly 0.5 — comparable to equity index investing. But the return distribution is highly skewed. The trade earns small positive returns most months and then loses several years of carry in a few weeks during crisis periods.
+
+::: {.misconception}
+**"Picking up nickels in front of a steamroller"**
+
+The phrase comes up often in carry-trade discussions because the analogy is apt. The strategy generates small, steady gains for long periods, punctuated by occasional sharp drawdowns. The 2008 financial crisis was a textbook carry-trade unwind: AUD/JPY fell from 105 to 60 in a few months, wiping out years of accumulated carry returns.
+
+The same pattern repeated, in smaller form, during the 2015 Swiss franc unpegging, the 2018 EM crisis, and the 2020 COVID shock. The empirical regularity of high-yielders crashing during global stress is one of the few things that *is* well-documented in FX.
+:::
+
+## The Carry Trade as a Vol Position
+
+A useful reframe: a carry trade is structurally **short volatility**. The trade earns its returns slowly during calm periods and loses suddenly during stress. The P&L profile is identical to selling out-of-the-money options.
+
+This is not coincidence. Carry trades and short-volatility strategies are exposed to the same underlying risk factor — the willingness of capital to take on tail risk. In calm markets, that willingness is high, and both carry trades and option sellers earn premium. In stressed markets, the willingness vanishes, and both lose money simultaneously.
+
+For a portfolio manager, this means *don't double-count diversification*. A portfolio that is long carry, short equity volatility, and long high-yield credit looks diversified across asset classes but is concentrated in a single risk factor. The 2008 crisis demonstrated this in real time — all three strategies lost money at the same time, in roughly the same pattern.
+
+## FX Hedging — The Other Side
+
+FX hedging is the practice of removing FX exposure from a position that has currency risk as a byproduct of some other investment decision. The hedger isn't trying to make money on FX; they want to neutralize it.
+
+The classic case is a US-based asset manager holding international equities. The portfolio's total return in dollars depends on both the local-currency equity return and the FX return. If the manager believes their edge is in equity selection, not currency forecasting, they may want to hedge out the FX leg.
+
+::: {.practitioner-note}
+**Numerical example: hedged vs. unhedged international equity**
+
+A US fund holds €100 million in European stocks at the start of the year. EUR/USD spot is 1.10. Initial USD value: $110M.
+
+**Unhedged scenario**: European stocks return +10% in euros over the year. EUR/USD falls to 1.00.
+- Final EUR value: €110M
+- Final USD value: $110M
+- USD return: 0%
+
+The euro fall has fully offset the equity gain. The unhedged investor earned the equity return and paid the currency cost.
+
+**Hedged scenario**: At the start of the year, the manager sells €100M forward at a 1-year forward rate of, say, 1.105.
+- Equity gain: €10M = $11.05M at the forward rate
+- Forward contract delivers €100M at 1.105 → $110.5M
+- Total USD value: $121.55M (vs. $110M starting)
+- USD return: 10.5%
+
+The hedged investor captures the equity return plus the small forward premium, with no FX P&L.
+:::
+
+## The Three Main Hedging Methods
+
+**Forward hedging.** The most common approach. The investor sells the foreign currency forward at the start of the period, locking in the dollar value of the foreign holdings. The hedge needs to be rolled (reset) periodically — typically monthly or quarterly — as the underlying portfolio value changes.
+
+**Pros**: Simple, liquid, low transaction cost for major currency pairs.
+
+**Cons**: Locks in only the *initial* value of the holdings. As the underlying portfolio appreciates, the unhedged portion grows. Frequent rolling addresses this but adds operational complexity and cost.
+
+**FX swap hedging.** Functionally similar to forwards, but structured as an exchange of currencies at the start and a reverse exchange at the end. Slightly different operational characteristics for institutional users.
+
+**Options-based hedging.** The investor buys put options on the foreign currency to protect against depreciation while keeping upside if the currency appreciates. This is asymmetric protection — like buying insurance.
+
+**Pros**: Protects against currency loss while preserving currency upside. Useful when the investor has a directional view (i.e., expects the currency might appreciate but wants to protect against the downside).
+
+**Cons**: Significantly more expensive than forward hedging. The options premium can erode return substantially.
+
+## The Hedging Cost Question
+
+Hedging is not free. Even forward hedging — often described as "free" because no premium is paid upfront — has a real cost in the form of the **forward premium or discount**.
+
+When the foreign currency is at a forward discount (meaning it trades lower in the forward market than spot), hedging is *positive carry* for the investor — they earn a small spread by being short the discounted forward. When the foreign currency is at a forward premium, hedging is *negative carry* — they pay the premium.
+
+For a US investor hedging eurozone exposure, the cost depends on the rate differential:
+
+- If US rates are higher than eurozone rates, the euro trades at a forward premium against the dollar. Hedging costs the rate differential.
+- If US rates are lower, the euro is at a forward discount. Hedging earns the differential.
+
+This dynamic was visible in the 2010s. When the Fed raised rates above eurozone rates, the cost of hedging European equities for US investors rose sharply, leading some funds to leave their international exposures unhedged. When the relationship reversed during pandemic-era policy actions, hedging became cheaper again.
+
+## What the Right Hedge Ratio Is
+
+Once an investor decides to hedge, the next question is: how much? Common answers:
+
+- **Fully hedged (100%)**. Eliminates FX P&L volatility entirely. The cleanest implementation.
+- **Unhedged (0%)**. Accepts full FX exposure. Common for emerging-market investments where hedging is expensive or impractical.
+- **Partial hedge (e.g., 50%)**. Reduces but doesn't eliminate FX volatility. Sometimes argued for on the grounds that *some* unhedged FX exposure provides diversification (though the diversification benefits are modest and uncertain).
+
+The empirical research suggests that for *equity* portfolios, FX hedging modestly reduces total volatility, with the benefit larger over short horizons and smaller over long ones. For *bond* portfolios, hedging matters much more — unhedged international bonds have FX volatility that often exceeds the underlying bond volatility, swamping the actual fixed-income return.
+
+This is why fixed-income investors almost universally hedge their international exposures, while equity investors are more divided. The signal-to-noise ratio of FX is much higher relative to bonds than relative to stocks.
+
+## What I Took Away From This Chapter
+
+Three things stuck with me:
+
+1. **The carry trade is a short-volatility strategy.** This is the deepest insight in the chapter. The carry trade's return profile is structurally identical to selling out-of-the-money puts. Anyone running a carry strategy is exposed to the same tail risk as a short-options book.
+
+2. **Hedging cost equals the interest rate differential.** This is just CIP applied to the hedging decision. There is no way to hedge currency risk without paying or earning the differential — and which side of that you're on depends on which two currencies are involved.
+
+3. **Hedging matters more for bonds than for equities.** The relative volatility of FX vs. the underlying asset is the key consideration. For bond portfolios, FX often dominates total volatility. For equity portfolios, it's usually a smaller share. This drives different hedging policies for different asset classes.
+
+## My Take
+
+What I find most useful about this chapter is the recognition that FX is *always* in the picture for international investing — it's just a matter of whether you're explicit about it or not. An "unhedged" international equity position is implicitly a long-currency bet. A "hedged" position is implicitly a short-currency bet (or, more precisely, a flat-currency position with a long-rate-differential bet baked in).
+
+The discipline I am trying to keep is to identify, for any international investment, what currency exposure is being taken, what the cost of changing that exposure is, and whether the investment thesis justifies the implicit FX bet. Most of the time, the answer is that the investor has not explicitly thought about it — and the FX exposure is incidental, not intentional. That's a position worth being uncomfortable with, even if the right answer often turns out to be "leave it unhedged because the cost of hedging is too high." The discomfort is the point.
+
+The next chapter, on central bank intervention, looks at the players who can deliberately and forcefully change exchange rates — and at how often that actually works.

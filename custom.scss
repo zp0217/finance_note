@@ -1,0 +1,371 @@
+/*-- scss:defaults --*/
+
+// Color palette — restrained, editorial, financial-document feel
+$body-bg:        #fbfaf7;
+$body-color:     #1a1a1a;
+$link-color:     #8b3a1f;     // muted terracotta accent
+$link-hover-color: #5c2614;
+$navbar-bg:      #fbfaf7;
+$navbar-fg:      #1a1a1a;
+$sidebar-bg:     #f4f1ea;
+$code-bg:        #f4f1ea;
+$code-color:     #5c2614;
+$border-color:   #d8d2c4;
+
+// Typography
+$font-family-sans-serif: "Source Sans 3", "Helvetica Neue", sans-serif;
+$font-family-serif:      "Source Serif 4", "Iowan Old Style", Georgia, serif;
+$font-family-monospace:  "JetBrains Mono", ui-monospace, monospace;
+$headings-font-family:   "Source Serif 4", Georgia, serif;
+$headings-font-weight:   600;
+
+/*-- scss:rules --*/
+
+// Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+body {
+  font-feature-settings: "kern", "liga", "onum";
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+}
+
+// Headings
+h1, h2, h3, h4, h5 {
+  font-family: "Source Serif 4", Georgia, serif;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+h1.title {
+  font-size: 2.6rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-style: italic;
+  color: #6b6353;
+  font-size: 1.15rem;
+  margin-bottom: 2rem;
+  letter-spacing: 0.01em;
+}
+
+h2 {
+  font-size: 1.75rem;
+  margin-top: 2.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid $border-color;
+}
+
+h3 {
+  font-size: 1.35rem;
+  margin-top: 2rem;
+  color: #2a2a2a;
+}
+
+// Display first letter style for landing
+.lede::first-letter {
+  font-size: 3.2em;
+  font-weight: 700;
+  float: left;
+  line-height: 0.9;
+  margin: 0.05em 0.08em 0 0;
+  font-family: "Source Serif 4", Georgia, serif;
+  color: #5c2614;
+}
+
+// Hero on landing
+.hero {
+  padding: 4rem 0 2rem 0;
+  border-bottom: 1px solid $border-color;
+  margin-bottom: 3rem;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.hero .tag {
+  display: inline-block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8b3a1f;
+  margin-bottom: 1rem;
+}
+
+// Topic grid on landing
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin: 3rem 0;
+}
+
+.topic-card {
+  border: 1px solid $border-color;
+  background: #fff;
+  padding: 1.6rem 1.4rem;
+  text-decoration: none;
+  color: $body-color;
+  transition: all 0.15s ease;
+  display: block;
+}
+
+.topic-card:hover {
+  border-color: #8b3a1f;
+  background: #fffefb;
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(92, 38, 20, 0.08);
+}
+
+.topic-card .num {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #8b3a1f;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.topic-card h3 {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem 0;
+  border: none;
+  padding: 0;
+}
+
+.topic-card p {
+  font-size: 0.92rem;
+  color: #5a5347;
+  margin: 0;
+  line-height: 1.55;
+}
+
+// Callout boxes (Misconception / Practitioner Note)
+.callout-misconception, .misconception {
+  border-left: 3px solid #8b3a1f;
+  background: #fdf6f0;
+  padding: 1rem 1.2rem;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+}
+
+.callout-misconception::before, .misconception::before {
+  content: "Common Misconception";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8b3a1f;
+  margin-bottom: 0.5rem;
+}
+
+.practitioner-note {
+  border-left: 3px solid #2c5d3f;
+  background: #f0f5f1;
+  padding: 1rem 1.2rem;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+}
+
+.practitioner-note::before {
+  content: "Practitioner Note";
+  display: block;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #2c5d3f;
+  margin-bottom: 0.5rem;
+}
+
+// Big questions (used in section indexes)
+.big-question {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  border-left: 2px solid #8b3a1f;
+  padding-left: 1rem;
+  margin: 1rem 0 1rem 0;
+  color: #2a2a2a;
+}
+
+// Page meta
+.page-meta {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #8b3a1f;
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+
+// Code blocks
+pre, code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+pre {
+  background-color: #f4f1ea !important;
+  border-left: 3px solid #d8d2c4;
+  padding: 1rem !important;
+  font-size: 0.85rem;
+}
+
+code:not(pre code) {
+  color: #5c2614;
+  background: #f4f1ea;
+  padding: 0.1em 0.35em;
+  border-radius: 2px;
+  font-size: 0.88em;
+}
+
+// Sidebar
+.sidebar {
+  border-right: 1px solid $border-color;
+}
+
+.sidebar-item-text {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 0.9rem;
+}
+
+.sidebar-section {
+  font-family: "Source Sans 3", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+// Navbar
+.navbar-title {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: 1.1rem;
+}
+
+.navbar {
+  border-bottom: 1px solid $border-color;
+}
+
+// Tables
+table {
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+}
+
+table th {
+  background: #f4f1ea;
+  font-family: "Source Sans 3", sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #5a5347;
+  border-bottom: 2px solid $border-color !important;
+}
+
+table td, table th {
+  padding: 0.6rem 0.8rem !important;
+}
+
+// Footer
+.page-footer {
+  border-top: 1px solid $border-color;
+  font-size: 0.85rem;
+  color: #6b6353;
+  padding: 2rem 0;
+  margin-top: 4rem;
+}
+
+// Inline references / superscripts
+sup {
+  font-size: 0.7em;
+  color: #8b3a1f;
+  font-weight: 600;
+}
+
+// Section index landing structure
+.section-overview {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin: 1.5rem 0 2.5rem 0;
+}
+
+// Page map
+.page-map {
+  border: 1px solid $border-color;
+  background: #fff;
+  padding: 1.4rem 1.6rem;
+  margin: 2rem 0;
+}
+
+.page-map h4 {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8b3a1f;
+  margin: 0 0 1rem 0;
+  border: none;
+}
+
+.page-map ol {
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.page-map li {
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+// Market view template stub
+.mv-section {
+  margin: 1.8rem 0;
+  padding: 1.2rem 0;
+  border-top: 1px dashed $border-color;
+}
+
+.mv-section h3 {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8b3a1f;
+  margin-top: 0;
+}
+
+.mv-placeholder {
+  font-style: italic;
+  color: #8a8170;
+  font-size: 0.95rem;
+}
+
+// Drop emphasis on TOC
+.sidebar-navigation .active {
+  color: #8b3a1f !important;
+  font-weight: 600;
+}
+
+// Better reading width
+main {
+  max-width: 820px;
+}

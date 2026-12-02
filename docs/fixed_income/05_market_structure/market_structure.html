@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Zoo Un Park">
+
+<title>5. How the Market Actually Works – Notes on Finance</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Notes on Finance</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fixed_income/index.html"> 
+<span class="menu-text">Fixed Income</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../equity/index.html"> 
+<span class="menu-text">Equity</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../derivatives/index.html"> 
+<span class="menu-text">Derivatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../alternatives/index.html"> 
+<span class="menu-text">Alternatives</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../portfolio_management/index.html"> 
+<span class="menu-text">Portfolio Management</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../fx/index.html"> 
+<span class="menu-text">FX</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#why-market-structure-matters" id="toc-why-market-structure-matters" class="nav-link active" data-scroll-target="#why-market-structure-matters">Why Market Structure Matters</a></li>
+  <li><a href="#primary-vs.-secondary-markets" id="toc-primary-vs.-secondary-markets" class="nav-link" data-scroll-target="#primary-vs.-secondary-markets">Primary vs.&nbsp;Secondary Markets</a></li>
+  <li><a href="#the-otc-structure" id="toc-the-otc-structure" class="nav-link" data-scroll-target="#the-otc-structure">The OTC Structure</a></li>
+  <li><a href="#the-repo-market" id="toc-the-repo-market" class="nav-link" data-scroll-target="#the-repo-market">The Repo Market</a></li>
+  <li><a href="#why-repo-matters" id="toc-why-repo-matters" class="nav-link" data-scroll-target="#why-repo-matters">Why Repo Matters</a></li>
+  <li><a href="#the-major-participants" id="toc-the-major-participants" class="nav-link" data-scroll-target="#the-major-participants">The Major Participants</a></li>
+  <li><a href="#what-i-took-away-from-this-chapter" id="toc-what-i-took-away-from-this-chapter" class="nav-link" data-scroll-target="#what-i-took-away-from-this-chapter">What I Took Away From This Chapter</a></li>
+  <li><a href="#my-take" id="toc-my-take" class="nav-link" data-scroll-target="#my-take">My Take</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">5. How the Market Actually Works</h1>
+<p class="subtitle lead">Issuance, trading, primary vs.&nbsp;secondary markets, repo, and who buys what</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Zoo Un Park </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="why-market-structure-matters" class="level2">
+<h2 class="anchored" data-anchor-id="why-market-structure-matters">Why Market Structure Matters</h2>
+<p>The pricing and risk frameworks from earlier chapters tell you what a bond is <em>worth</em>. They don’t tell you how the market actually delivers that value to participants — how bonds are issued, who buys them, how they trade, and how the financial plumbing supports the whole edifice. These are not mere operational details. The structure of bond markets shapes who can participate, who has informational advantages, and where the systemic risks live.</p>
+<p>This chapter covers the major structural features of fixed income markets: primary issuance, secondary trading, the dealer-driven OTC structure, repo markets, and the major participants. Some of this is mechanical; some of it is consequential for how prices form and how stresses propagate.</p>
+</section>
+<section id="primary-vs.-secondary-markets" class="level2">
+<h2 class="anchored" data-anchor-id="primary-vs.-secondary-markets">Primary vs.&nbsp;Secondary Markets</h2>
+<p>The <strong>primary market</strong> is where new bonds are issued and sold to initial buyers. The proceeds go to the issuer (the company or government raising capital). Primary issuance happens through several mechanisms:</p>
+<p><strong>Auctions</strong> are the standard mechanism for sovereign debt. The US Treasury auctions Treasuries on a regular schedule — weekly for short-dated bills, monthly or quarterly for notes and bonds. Bidders submit bids specifying yield (for competitive bids) or simply quantity (for non-competitive bids). The Treasury accepts bids starting from the most aggressive (lowest yield) until the issue is filled. This is a transparent, market-clearing mechanism.</p>
+<p><strong>Underwriting</strong> is the standard mechanism for corporate bonds. The issuer hires investment banks to manage the issuance. The banks “build a book” of investor demand, quote a price range, and adjust based on demand. On pricing day, the banks formally underwrite the bonds — agreeing to buy them from the issuer at a specified price — and immediately resell to the lined-up institutional buyers. The banks earn a fee (the “underwriting spread”) for taking the risk between buying and reselling.</p>
+<p><strong>Private placements</strong> are issuance directly to a small group of institutional buyers without a public offering. Used for niche issues, smaller companies, or when issuers want to avoid the disclosure requirements of public offerings.</p>
+<p>The <strong>secondary market</strong> is where bonds trade between investors after issuance. The original issuer is no longer involved. Secondary trading is what determines current market prices, yields, and spreads. It is also where most of the “interesting” market activity happens — primary issuance is calendar-driven and procedural, while secondary markets respond continuously to economic conditions, news, and investor positioning.</p>
+</section>
+<section id="the-otc-structure" class="level2">
+<h2 class="anchored" data-anchor-id="the-otc-structure">The OTC Structure</h2>
+<p>Unlike equities, bonds rarely trade on centralized exchanges. The vast majority of bond trading happens <strong>over-the-counter (OTC)</strong>, meaning bilateral trades between institutional investors and dealer banks. There is no central order book. Prices are typically negotiated, often by phone or via electronic chat platforms.</p>
+<p>This structure has several consequences:</p>
+<p><strong>Dealers play a central role.</strong> A small number of large banks act as market-makers in bonds, holding inventory and quoting two-sided prices to clients. The largest bond dealers (JPMorgan, Goldman, Citi, Bank of America, Morgan Stanley, etc.) handle most of the trading volume. They earn the bid-ask spread on each trade and profit (or lose) on the inventory they hold.</p>
+<p><strong>Pricing is less transparent.</strong> A given bond may trade at slightly different prices for different investors at the same time. Best execution is harder to verify. Smaller investors generally pay wider spreads than large institutions because they have less leverage with dealers.</p>
+<p><strong>Liquidity varies dramatically by bond.</strong> On-the-run Treasuries (the most recently issued in each maturity) have very tight bid-ask spreads — a few basis points. Off-the-run Treasuries have wider spreads. Corporate bonds, especially older issues from smaller issuers, can have spreads of 50-100 basis points or more, and may not trade for days at a time.</p>
+<div class="misconception">
+<p><strong>Bond markets are not “deeper” than equity markets in any useful sense</strong></p>
+<p>A common claim is that bond markets are “deeper” or “more liquid” than equity markets because of their massive notional size. This is misleading.</p>
+<p>By daily <em>trading volume</em>, equity markets are far more liquid than corporate bond markets. The S&amp;P 500 trades roughly $250 billion in shares daily across all 500 stocks. The entire US corporate bond market — with thousands of separate issues — trades less than $40 billion daily, and most of that volume is concentrated in a small number of large benchmark issues.</p>
+<p>For the typical corporate bond, daily trading volume is essentially zero. A pension fund trying to sell $20 million of an off-the-run BBB-rated corporate bond may face days of negotiation and meaningful price concessions. The same fund could sell $20 million of any S&amp;P 500 stock in seconds at posted prices.</p>
+<p>This matters for portfolio management. The illiquidity of individual corporate bonds means that bond fund managers face real liquidity constraints in stress scenarios. The 2020 March stress in corporate bond ETFs — where ETFs traded at substantial discounts to NAV — was a direct manifestation of this underlying illiquidity.</p>
+</div>
+</section>
+<section id="the-repo-market" class="level2">
+<h2 class="anchored" data-anchor-id="the-repo-market">The Repo Market</h2>
+<p>The single most important piece of fixed income market plumbing — and the least understood by outsiders — is the <strong>repurchase agreement market</strong>, or repo. Most of the financial system runs on repo, but it is invisible to retail investors.</p>
+<p>A <strong>repo</strong> is a sale of securities with a simultaneous agreement to repurchase them at a slightly higher price the next day (or week, or month). Functionally, it is a <strong>secured loan</strong> where the securities serve as collateral.</p>
+<p>The mechanics: a hedge fund needs to fund a $100 million Treasury position. It enters into a repo with a dealer:</p>
+<ul>
+<li>The hedge fund “sells” the Treasuries to the dealer for $99 million (a small “haircut” against the $100M market value)</li>
+<li>The hedge fund agrees to “repurchase” the Treasuries the next day for $99.01 million</li>
+<li>The $0.01M difference is the implicit interest on the loan (annualized, this is the <strong>repo rate</strong>)</li>
+</ul>
+<p>The dealer has effectively lent $99M to the hedge fund, secured by the $100M of Treasuries. If the hedge fund defaults, the dealer keeps the Treasuries and is whole. If the hedge fund returns the cash on schedule, the dealer earns the small interest spread.</p>
+<p>This single mechanism allows enormous leverage in fixed income markets. A hedge fund with $5M of equity capital can buy $100M of Treasuries by repoing them out. The same Treasuries can be repoed multiple times through chains of intermediaries. Trillions of dollars of repo activity happens daily — the US repo market is roughly $5 trillion in size.</p>
+</section>
+<section id="why-repo-matters" class="level2">
+<h2 class="anchored" data-anchor-id="why-repo-matters">Why Repo Matters</h2>
+<p>Repo is invisible plumbing, but it is consequential for several reasons:</p>
+<p><strong>It allows leveraged bond investing.</strong> Without repo, it would be very expensive for hedge funds, banks, and other levered investors to maintain large bond positions. Repo allows them to fund those positions cheaply, with the cost being the repo rate (typically very close to the overnight risk-free rate).</p>
+<p><strong>It makes the bond market function.</strong> Dealers fund their inventory through repo. The ability to finance positions cheaply is what allows them to make markets continuously. When repo markets dysfunction, dealers reduce inventory, bid-ask spreads widen, and overall market liquidity dries up.</p>
+<p><strong>It is a stress amplifier.</strong> When repo “haircuts” rise (the dealer demands more collateral for the same loan amount), levered investors face margin calls. They must either post additional collateral or unwind positions. In stress scenarios, this can cause forced selling that further widens spreads — a self-reinforcing dynamic that has caused multiple bond market crises.</p>
+<p>The most famous example of repo dysfunction was the September 2019 “repo spike” in the US, when overnight repo rates suddenly jumped from around 2% to 10% briefly, before the Federal Reserve intervened with massive liquidity injections. The cause was a confluence of corporate tax payments, Treasury settlements, and reduced bank willingness to lend in repo, all hitting at once. The episode was a wake-up call about how fragile the modern repo market had become — and the Fed has since had to maintain a standing repo facility to prevent recurrences.</p>
+<div class="practitioner-note">
+<p><strong>A simplified repo arithmetic example</strong></p>
+<p>A hedge fund holds $50M of 10-year Treasuries (yielding 4%). It funds the position via overnight repo at 5% (rates have inverted; overnight rates exceed 10-year yields).</p>
+<p>The fund’s daily interest income from the bonds: $50M × 4% / 365 = $5,479 The fund’s daily repo cost: $50M × 5% / 365 = $6,849</p>
+<p>Net daily P&amp;L from carry: −$1,370 per day, or about $500K per year on $50M notional.</p>
+<p>This is <strong>negative carry</strong> — the fund is paying more to fund the position than it earns from holding it. Why hold the position at all? Because the fund expects price appreciation (yields to fall, prices to rise) to more than offset the negative carry. If 10-year yields fall by 50bp over a year, the bond’s price gains roughly $50M × 8 (duration) × 0.5% = $2M, far exceeding the $500K of negative carry.</p>
+<p>The same fund in a normal positive-carry environment (10-year yields above overnight rates) would earn carry plus any price appreciation. The trade-off between carry and capital gains is one of the basic dimensions of bond positioning.</p>
+</div>
+</section>
+<section id="the-major-participants" class="level2">
+<h2 class="anchored" data-anchor-id="the-major-participants">The Major Participants</h2>
+<p>Bond markets have a different participant base than equity markets, and the differences matter for how prices form.</p>
+<p><strong>Central banks</strong> are the largest participants in their own currencies’ bond markets. The Federal Reserve holds roughly $5 trillion of Treasury securities. The European Central Bank, Bank of Japan, and Bank of England all hold massive sovereign debt portfolios accumulated through quantitative easing programs. Central bank buying or selling can move yields meaningfully in the short term and is a major analytical input for bond market participants.</p>
+<p><strong>Pension funds and insurance companies</strong> are the largest private buyers of long-dated bonds. They hold bonds primarily for liability matching — their long-dated obligations require long-dated assets. This creates a structural source of demand for long bonds that is relatively price-insensitive.</p>
+<p><strong>Asset managers</strong> (mutual funds, ETFs, separately managed accounts) hold bonds on behalf of retail and institutional clients. The largest fixed-income asset managers (PIMCO, BlackRock, Vanguard) manage trillions in bond assets. Their flows can drive secondary market prices, especially in corporate and emerging-market debt.</p>
+<p><strong>Banks</strong> hold bonds in their treasury portfolios for liquidity and yield purposes. Banks are particularly important in short-dated and high-quality bonds — they are constrained by capital regulations from holding too many lower-rated or longer-dated bonds.</p>
+<p><strong>Hedge funds</strong> are smaller in absolute size but punch above their weight in market influence. Levered hedge fund strategies (relative value, carry, basis trades) can produce outsized impact on price discovery, especially in less-liquid segments. They are also the participants most exposed to repo market dysfunction.</p>
+<p><strong>Corporate treasuries</strong> hold short-dated bonds as cash management. They are price-sensitive on the short end of the curve.</p>
+<p><strong>Sovereign wealth funds</strong> are large buyers of long-dated, high-quality bonds, often as part of reserve management. The PBOC (People’s Bank of China), GIC (Singapore), Norway’s NBIM, and the Saudi Arabian Monetary Authority all hold substantial Treasury portfolios.</p>
+</section>
+<section id="what-i-took-away-from-this-chapter" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-took-away-from-this-chapter">What I Took Away From This Chapter</h2>
+<p>Three things stuck with me:</p>
+<ol type="1">
+<li><p><strong>Bond markets are dealer-driven OTC markets, not exchange-driven.</strong> This shapes everything — the lower transparency, the variable liquidity, the importance of dealer relationships. It also means that bond market structure is more vulnerable to dealer balance sheet constraints than equity markets are.</p></li>
+<li><p><strong>Repo is the invisible plumbing.</strong> Most of the leverage in fixed income markets is funded through repo, and most of the systemic risks ultimately route through repo too. Understanding repo is necessary for understanding bond market crises.</p></li>
+<li><p><strong>Different participants have different price sensitivities.</strong> Pension funds buy long bonds for liability matching with low price sensitivity. Hedge funds trade actively with high price sensitivity. Central banks buy for policy reasons that may have nothing to do with valuation. The price at any moment reflects the marginal balance of these very different demands.</p></li>
+</ol>
+</section>
+<section id="my-take" class="level2">
+<h2 class="anchored" data-anchor-id="my-take">My Take</h2>
+<p>What I find most valuable about working through bond market structure is the way it changes how I read fixed income news. When I see a headline about Treasury yields rising 20 basis points, the question “why?” can have very different answers depending on which structural force is dominant — central bank policy expectations, pension fund duration changes, hedge fund de-risking, dealer inventory adjustments, or repo market stress. The same yield change can be a clear macro signal or a temporary technical artifact, and the structure of the market is what determines which.</p>
+<p>The other thing this chapter reinforces is how much of finance happens <em>between</em> the named participants — in the repo market, in dealer inventories, in cross-currency basis swaps. The retail-visible portion of bond markets (the daily yields published in newspapers) sits on top of an enormous edifice of institutional plumbing that most outsiders never see. Understanding that plumbing — even superficially — is what separates someone who can read a market story from someone who can interpret one. That’s much of what I’m trying to develop, and the next chapter on securitization is where that institutional knowledge becomes most consequential.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/c2db6c1e-8136-40b0-8fe1-da5d16f39c51\.netlify\.app\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Notes on Finance — Zoo Un Park</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
